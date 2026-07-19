@@ -1,7 +1,8 @@
 // Hardcoded map matching folder paths to your standard CSV file names
 const repositoryManifest = {
     "Physics": ["Kinematics", "Thermodynamics"],
-    "Computer_Science": ["Data_Structures"]
+    "Computer_Science": ["Data_Structures"],
+    "Biology": ["Body_Fluids_and_Circulation"]
 };
 
 let currentDataset = [];
