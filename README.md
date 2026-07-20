@@ -29,5 +29,7 @@ Maintain this exact casing and folder convention to avoid resource resolution br
     │   ├── Kinematics.csv
     │   └── Thermodynamics.csv
     ├── Computer_Science/
-    └── Biology/
-        └── Body_Fluids_and_Circulation.csv
+    ├── Biology/
+    │   └── Body_Fluids_and_Circulation.csv
+    └── Indian Polity/
+        └── Historical_Background.csv

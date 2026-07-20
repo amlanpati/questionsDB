@@ -2,7 +2,8 @@
 const repositoryManifest = {
     "Physics": ["Kinematics", "Thermodynamics"],
     "Computer_Science": ["Data_Structures"],
-    "Biology": ["Body_Fluids_and_Circulation"]
+    "Biology": ["Body_Fluids_and_Circulation"],
+    "Indian_Polity": ["Historical_Background"]
 };
 
 let currentDataset = [];
@@ -19,6 +20,7 @@ const difficultySelect = document.getElementById('select-difficulty');
 const loadBtn = document.getElementById('btn-load');
 const questionCard = document.getElementById('card-question');
 const emptyCard = document.getElementById('card-empty');
+const randomizeChk = document.getElementById('chk-randomize');
 
 // Handle cascading Subject -> Chapter selection
 subjectSelect.addEventListener('change', (e) => {
@@ -26,7 +28,7 @@ subjectSelect.addEventListener('change', (e) => {
     chapterSelect.innerHTML = '<option value="">-- Select Chapter --</option>';
     chapterSelect.disabled = !subject;
     loadBtn.disabled = true;
-    
+
     if (subject && repositoryManifest[subject]) {
         repositoryManifest[subject].forEach(chapter => {
             const opt = document.createElement('option');
@@ -38,8 +40,34 @@ subjectSelect.addEventListener('change', (e) => {
     clearSubFilters();
 });
 
+// NEW FLOW: Selecting a chapter instantly fetches data to populate topics/subtopics BEFORE running the quiz
 chapterSelect.addEventListener('change', (e) => {
-    loadBtn.disabled = !e.target.value;
+    const subject = subjectSelect.value;
+    const chapter = e.target.value;
+    
+    if (!subject || !chapter) {
+        loadBtn.disabled = true;
+        clearSubFilters();
+        return;
+    }
+
+    loadBtn.disabled = false;
+    const targetUrl = `./data/${subject}/${chapter}.csv`;
+
+    Papa.parse(targetUrl, {
+        download: true,
+        header: true,
+        skipEmptyLines: true,
+        complete: function (results) {
+            // Store dataset globally instantly
+            currentDataset = results.data;
+            // Parse topics and subtopics into the UI automatically
+            populateAdvancedFilters(currentDataset);
+        },
+        error: function (err) {
+            alert(`Failed to trace target file structure: ${targetUrl}. Ensure paths match repository layout.`);
+        }
+    });
 });
 
 function clearSubFilters() {
@@ -47,55 +75,51 @@ function clearSubFilters() {
     subtopicSelect.innerHTML = '<option value="">All Sub-Topics</option>';
     topicSelect.disabled = true;
     subtopicSelect.disabled = true;
+    currentDataset = [];
 }
 
-// Fetch and read target CSV data via PapaParse
+// Click listener now strictly acts as the compilation executor trigger
 loadBtn.addEventListener('click', () => {
-    const subject = subjectSelect.value;
-    const chapter = chapterSelect.value;
-    if (!subject || !chapter) return;
-
-    const targetUrl = `./data/${subject}/${chapter}.csv`;
-
-    Papa.parse(targetUrl, {
-        download: true,
-        header: true,
-        skipEmptyLines: true,
-        complete: function(results) {
-            currentDataset = results.data;
-            populateAdvancedFilters(currentDataset);
-            applyFiltersAndCompile();
-        },
-        error: function(err) {
-            alert(`Failed to trace target file structure: ${targetUrl}. Ensure paths and capitalization match your repository.`);
-        }
-    });
+    applyFiltersAndCompile();
 });
 
 // Dynamic configuration of available filter sub-nodes based on data contents
 function populateAdvancedFilters(data) {
     const topics = [...new Set(data.map(q => q.topic).filter(Boolean))];
-    
+
     topicSelect.innerHTML = '<option value="">All Topics</option>';
+    subtopicSelect.innerHTML = '<option value="">All Sub-Topics</option>';
+    subtopicSelect.disabled = true;
+
     if (topics.length > 0) {
         topicSelect.disabled = false;
         topics.forEach(t => {
             const opt = document.createElement('option');
-            opt.value = t; opt.textContent = t;
+            opt.value = t; 
+            opt.textContent = t;
             topicSelect.appendChild(opt);
         });
+    } else {
+        topicSelect.disabled = true;
     }
 
+    // Dynamic binder for sub-topics mapping strictly under selected topic structure
     topicSelect.onchange = () => {
         const selectedTopic = topicSelect.value;
-        const subtopics = [...new Set(data.filter(q => q.topic === selectedTopic).map(q => q.sub_topic).filter(Boolean))];
-        
+        const subtopics = [...new Set(
+            data.filter(q => q.topic === selectedTopic)
+                .map(q => q.sub_topic)
+                .filter(Boolean)
+        )];
+
         subtopicSelect.innerHTML = '<option value="">All Sub-Topics</option>';
+        
         if (subtopics.length > 0 && selectedTopic) {
             subtopicSelect.disabled = false;
             subtopics.forEach(st => {
                 const opt = document.createElement('option');
-                opt.value = st; opt.textContent = st;
+                opt.value = st; 
+                opt.textContent = st;
                 subtopicSelect.appendChild(opt);
             });
         } else {
@@ -104,67 +128,132 @@ function populateAdvancedFilters(data) {
     };
 }
 
+// A global helper to safely catch dynamic updates
+function triggerMathRender() {
+    if (typeof renderMathInElement === 'function') {
+        const questionText = document.getElementById('question-text');
+        const explanationText = document.getElementById('explanation-text');
+        const options = document.querySelectorAll('.opt-text');
+
+        const config = {
+            delimiters: [
+                { left: '$$', right: '$$', display: true },
+                { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false,
+            trust: true
+        };
+
+        if (questionText) renderMathInElement(questionText, config);
+        if (explanationText) renderMathInElement(explanationText, config);
+        options.forEach(opt => {
+            if (opt) renderMathInElement(opt, config);
+        });
+    } else {
+        console.warn("KaTeX engine or auto-render extension is not loaded in the window context yet.");
+    }
+}
+
 // Handle evaluation arrays
 function applyFiltersAndCompile() {
     const targetTopic = topicSelect.value;
     const targetSubtopic = subtopicSelect.value;
     const targetDiff = difficultySelect.value;
 
-    evaluatedQuestions = currentDataset.filter(q => {
+    // 1. Create a true detached deep copy slice of the array to guarantee clean shuffling mechanics
+    let filtered = currentDataset.map(item => ({ ...item })).filter(q => {
         if (targetTopic && q.topic !== targetTopic) return false;
         if (targetSubtopic && q.sub_topic !== targetSubtopic) return false;
         if (targetDiff !== 'all' && q.difficulty.toLowerCase() !== targetDiff.toLowerCase()) return false;
         return true;
     });
 
+    // 2. Perform the shuffle array generation cleanly
+    if (randomizeChk && randomizeChk.checked) {
+        for (let i = filtered.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const temp = filtered[i];
+            filtered[i] = filtered[j];
+            filtered[j] = temp;
+        }
+    }
+
+    evaluatedQuestions = filtered;
     activeIndex = 0;
     renderCurrentQuestion();
+    
+    requestAnimationFrame(() => {
+        triggerMathRender();
+    });
 }
 
 // Display loop details
 function renderCurrentQuestion() {
-    if (evaluatedQuestions.length === 0) {
-        questionCard.classList.add('hidden');
-        emptyCard.classList.remove('hidden');
-        emptyCard.querySelector('p').textContent = "No matching items trace within active sub-filters.";
-        document.getElementById('progress-indicator').textContent = "0 / 0 Loaded";
+    if (!evaluatedQuestions || evaluatedQuestions.length === 0) {
+        if (questionCard) questionCard.classList.add('hidden');
+        if (emptyCard) {
+            emptyCard.classList.remove('hidden');
+            const emptyText = emptyCard.querySelector('p');
+            if (emptyText) emptyText.textContent = "No matching items trace within active sub-filters.";
+        }
+        const progressIndicator = document.getElementById('progress-indicator');
+        if (progressIndicator) progressIndicator.textContent = "0 / 0 Loaded";
         return;
     }
 
-    emptyCard.classList.add('hidden');
-    questionCard.classList.remove('hidden');
+    if (emptyCard) emptyCard.classList.add('hidden');
+    if (questionCard) questionCard.classList.remove('hidden');
     hasAnswered = false;
 
-    document.getElementById('explanation-container').classList.add('hidden');
+    const explanationContainer = document.getElementById('explanation-container');
+    if (explanationContainer) explanationContainer.classList.add('hidden');
 
     const q = evaluatedQuestions[activeIndex];
-    document.getElementById('progress-indicator').textContent = `Question ${activeIndex + 1} of ${evaluatedQuestions.length}`;
 
-    // Meta parsing
-    document.getElementById('question-text').textContent = q.content;
+    const progressIndicator = document.getElementById('progress-indicator');
+    if (progressIndicator) {
+        progressIndicator.textContent = `Question ${activeIndex + 1} of ${evaluatedQuestions.length}`;
+    }
+
+    const targetRawText = q.question || q.content || '';
+
+    document.getElementById('question-text').innerHTML = targetRawText;
     document.getElementById('badge-topic').textContent = q.topic || 'General';
     document.getElementById('badge-subtopic').textContent = q.sub_topic || 'Core';
     document.getElementById('badge-tags').textContent = q.tags || '';
-    
-    const diffBadge = document.getElementById('badge-difficulty');
-    diffBadge.textContent = q.difficulty.toUpperCase();
-    
-    // Style adjustments for indicators
-    diffBadge.className = "px-2 py-0.5 rounded font-semibold text-gray-900 ";
-    if(q.difficulty.toLowerCase() === 'easy') diffBadge.classList.add('bg-green-400');
-    else if(q.difficulty.toLowerCase() === 'hard') diffBadge.classList.add('bg-red-400');
-    else diffBadge.classList.add('bg-yellow-400');
 
-    // Button value mappings
+    const diffBadge = document.getElementById('badge-difficulty');
+    if (diffBadge) {
+        diffBadge.textContent = (q.difficulty || 'MEDIUM').toUpperCase();
+        diffBadge.className = "px-2 py-0.5 rounded font-semibold text-gray-900 ";
+
+        const diffLower = (q.difficulty || 'medium').toLowerCase();
+        if (diffLower === 'easy') diffBadge.classList.add('bg-green-400');
+        else if (diffLower === 'hard') diffBadge.classList.add('bg-red-400');
+        else diffBadge.classList.add('bg-yellow-400');
+    }
+
     const options = ['A', 'B', 'C', 'D'];
     options.forEach(opt => {
         const btn = document.querySelector(`[data-opt="${opt}"]`);
-        btn.querySelector('.opt-text').textContent = q[`option_${opt}`] || '';
-        
-        // Reset base style architecture
-        btn.className = "option-btn w-full text-left bg-gray-900 hover:bg-gray-700 border border-gray-600 rounded-lg p-4 transition flex items-center gap-3";
-        btn.querySelector('span').className = "w-6 h-6 rounded-full bg-gray-700 text-xs font-bold flex items-center justify-center border border-gray-500";
+        if (btn) {
+            const optTextNode = btn.querySelector('.opt-text');
+            if (optTextNode) {
+                optTextNode.innerHTML = q[`option_${opt}`] || '';
+            }
+
+            btn.className = "option-btn w-full text-left bg-gray-900 hover:bg-gray-700 border border-gray-600 rounded-lg p-4 transition flex items-center gap-3";
+            const spanIndicator = btn.querySelector('span');
+            if (spanIndicator) {
+                spanIndicator.className = "w-6 h-6 rounded-full bg-gray-700 text-xs font-bold flex items-center justify-center border border-gray-500";
+            }
+        }
     });
+
+    const explanationBody = document.getElementById('explanation-text');
+    if (explanationBody) {
+        explanationBody.innerHTML = q.explanation || "No explanation document built for this question instance.";
+    }
 }
 
 // Check selected option input values
@@ -185,7 +274,7 @@ function revealCorrectionState(selected, correct) {
     options.forEach(opt => {
         const btn = document.querySelector(`[data-opt="${opt}"]`);
         const indicator = btn.querySelector('span');
-        
+
         if (opt === correct) {
             btn.classList.replace('bg-gray-900', 'bg-emerald-950/80');
             btn.classList.replace('border-gray-600', 'border-emerald-500');
@@ -197,9 +286,13 @@ function revealCorrectionState(selected, correct) {
         }
     });
 
-    // Populate and show explanations
-    document.getElementById('explanation-text').textContent = evaluatedQuestions[activeIndex].explanation || "No explanation document built for this ID.";
+    const explanationTextNode = document.getElementById('explanation-text');
+    if (explanationTextNode) {
+        explanationTextNode.innerHTML = evaluatedQuestions[activeIndex].explanation || "No explanation document built for this ID.";
+    }
     document.getElementById('explanation-container').classList.remove('hidden');
+
+    triggerMathRender();
 }
 
 document.getElementById('btn-reveal').addEventListener('click', () => {
@@ -213,6 +306,10 @@ document.getElementById('btn-next').addEventListener('click', () => {
     if (evaluatedQuestions.length === 0) return;
     activeIndex = (activeIndex + 1) % evaluatedQuestions.length;
     renderCurrentQuestion();
+
+    requestAnimationFrame(() => {
+        triggerMathRender();
+    });
 });
 
 // Eye Comfort Theme Controller Architecture
@@ -221,17 +318,14 @@ if (themeSwitcher) {
     themeSwitcher.addEventListener('click', (e) => {
         const btn = e.target.closest('button');
         if (!btn) return;
-        
+
         const targetTheme = btn.getAttribute('data-mode');
-        
-        // Update root attribute token to rebind CSS rules
         document.documentElement.setAttribute('data-theme', targetTheme);
-        
-        // Reset active style status classes for the switcher layout matrix
+
         themeSwitcher.querySelectorAll('button').forEach(b => {
             b.className = "px-3 py-1 text-xs font-medium rounded-md transition-all duration-150 cursor-pointer text-gray-400 hover:text-emerald-500";
         });
-        
+
         btn.className = "px-3 py-1 text-xs font-medium rounded-md transition-all duration-150 cursor-pointer bg-emerald-600 text-white";
     });
 }
