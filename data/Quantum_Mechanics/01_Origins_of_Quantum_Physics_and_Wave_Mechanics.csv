@@ -1,0 +1,264 @@
+id,type,tags,subject,chapter,topic,sub_topic,content,option_A,option_B,option_C,option_D,correct_option,explanation,marks,difficulty,status
+1,MCQ,CSIR NET,Quantum Mechanics,Origins of Quantum Physics & Wave Mechanics,Operators & Commutators,Commutation Relations,"Let $\hat{x}$ and $\hat{p}$ be the position and momentum operators in one dimension. What is the value of the commutator $[\hat{x}^2, \hat{p}^2]$?","$2i\hbar(\hat{x}\hat{p} + \hat{p}\hat{x})$","$2i\hbar(\hat{x}\hat{p} - \hat{p}\hat{x})$","$i\hbar(\hat{x}\hat{p} + \hat{p}\hat{x})$","$2i\hbar \hat{x}\hat{p}$",A,"Using the commutator identity $[A, BC] = [A, B]C + B[A, C]$, we expand $[\hat{x}^2, \hat{p}^2]$:
+
+$$[\hat{x}^2, \hat{p}^2] = \hat{x}[\hat{x}, \hat{p}^2] + [\hat{x}, \hat{p}^2]\hat{x}$$
+
+Using $[\hat{x}, \hat{p}^2] = 2i\hbar \hat{p}$, we substitute back:
+
+$$[\hat{x}^2, \hat{p}^2] = \hat{x}(2i\hbar \hat{p}) + (2i\hbar \hat{p})\hat{x} = 2i\hbar(\hat{x}\hat{p} + \hat{p}\hat{x})$$",3.5,Medium,active
+2,MCQ,CSIR NET,Quantum Mechanics,Origins of Quantum Physics & Wave Mechanics,Probability Current Density,Continuity Equation,"A one-dimensional particle is described by the wavefunction $\psi(x) = A e^{ikx} + B e^{-ikx}$, where $A$ and $B$ are complex constants. What is the probability current density $J(x)$ associated with this wavefunction?","$\frac{\hbar k}{m}\left(|A|^2 + |B|^2\right)$","$\frac{\hbar k}{m}\left(|A|^2 - |B|^2\right)$","$\frac{\hbar k}{2m}\left(|A|^2 - |B|^2\right)$","$\frac{\hbar k}{m}\text{Re}(A^* B)$",B,"The probability current density in 1D is given by:
+
+$$J(x) = \frac{\hbar}{2im} \left( \psi^* \frac{d\psi}{dx} - \psi \frac{d\psi^*}{dx} \right)$$
+
+For $\psi(x) = A e^{ikx} + B e^{-ikx}$, the derivative is $\frac{d\psi}{dx} = ik(A e^{ikx} - B e^{-ikx})$.
+
+Substituting into $J(x)$ and simplifying gives:
+
+$$J(x) = \frac{\hbar k}{m} \left( |A|^2 - |B|^2 \right)$$
+
+This represents the net probability flux as the forward incident flux minus the reflected flux.",3.5,Medium,active
+3,MCQ,CSIR NET,Quantum Mechanics,Origins of Quantum Physics & Wave Mechanics,Uncertainty Principle,Minimum Uncertainty Wave Packet,"A particle of mass $m$ is in a state represented by a Gaussian wave packet with wavefunction $\psi(x) = \left(\frac{\alpha}{\pi}\right)^{1/4} e^{-\alpha x^2 / 2}$. What is the product of uncertainties in position and momentum $\Delta x \Delta p$?","$\hbar$","$\frac{\hbar}{2}$","$\frac{\hbar}{4}$","$\frac{3\hbar}{2}$",B,"For a Gaussian wavefunction centered at $x=0$ with $\langle x \rangle = 0$ and $\langle p \rangle = 0$:
+
+1. $\langle x^2 \rangle = \int_{-\infty}^{\infty} x^2 |\psi(x)|^2 dx = \frac{1}{2\alpha} \implies \Delta x = \frac{1}{\sqrt{2\alpha}}$
+2. $\langle p^2 \rangle = -\hbar^2 \int_{-\infty}^{\infty} \psi^* \frac{d^2\psi}{dx^2} dx = \frac{\hbar^2 \alpha}{2} \implies \Delta p = \hbar \sqrt{\frac{\alpha}{2}}$
+
+Multiplying the two uncertainties:
+
+$$\Delta x \Delta p = \left(\frac{1}{\sqrt{2\alpha}}\right) \left(\hbar \sqrt{\frac{\alpha}{2}}\right) = \frac{\hbar}{2}$$
+
+Thus, a Gaussian wave packet is a minimum uncertainty wave packet.",3.5,Easy,active
+4,MCQ,CSIR NET,Quantum Mechanics,Origins of Quantum Physics & Wave Mechanics,Wave Packets & Group Velocity,Phase and Group Velocity,"The dispersion relation for deep water waves is given by $\omega(k) = \sqrt{g k}$, where $g$ is the acceleration due to gravity and $k$ is the wavenumber. What is the relation between the group velocity $v_g$ and the phase velocity $v_p$?","$v_g = 2 v_p$","$v_g = v_p$","$v_g = \frac{1}{2} v_p$","$v_g = \frac{1}{4} v_p$",C,"Phase velocity is defined as:
+
+$$v_p = \frac{\omega}{k} = \frac{\sqrt{gk}}{k} = \sqrt{\frac{g}{k}}$$
+
+Group velocity is defined as:
+
+$$v_g = \frac{d\omega}{dk} = \frac{d}{dk}(\sqrt{g} k^{1/2}) = \frac{\sqrt{g}}{2\sqrt{k}} = \frac{1}{2}\sqrt{\frac{g}{k}}$$
+
+Comparing the two expressions:
+
+$$v_g = \frac{1}{2} v_p$$",3.5,Medium,active
+5,MCQ,CSIR NET,Quantum Mechanics,Origins of Quantum Physics & Wave Mechanics,Operators & Commutators,Canonical Commutators,"If $\hat{A}$ and $\hat{B}$ are two operators such that $[\hat{A}, \hat{B}] = \hat{C}$, where $\hat{C}$ commutes with both $\hat{A}$ and $\hat{B}$, what is the value of $[\hat{A}, e^{\lambda \hat{B}}]$ for a scalar parameter $\lambda$?","$\lambda \hat{C} e^{\lambda \hat{B}}$","$\lambda e^{\lambda \hat{B}}$","$\hat{C} e^{\lambda \hat{B}}$","$\lambda [\hat{A}, \hat{B}]$",A,"Using the power series expansion of the exponential operator $e^{\lambda \hat{B}} = \sum_{n=0}^{\infty} \frac{\lambda^n}{n!} \hat{B}^n$:
+
+$$[\hat{A}, e^{\lambda \hat{B}}] = \sum_{n=0}^{\infty} \frac{\lambda^n}{n!} [\hat{A}, \hat{B}^n]$$
+
+Using the commutator identity $[\hat{A}, \hat{B}^n] = n \hat{B}^{n-1} [\hat{A}, \hat{B}] = n \hat{B}^{n-1} \hat{C}$ (since $\hat{C}$ commutes with $\hat{B}$):
+
+$$[\hat{A}, e^{\lambda \hat{B}}] = \sum_{n=1}^{\infty} \frac{\lambda^n}{n!} n \hat{B}^{n-1} \hat{C} = \lambda \hat{C} \sum_{n=1}^{\infty} \frac{\lambda^{n-1}}{(n-1)!} \hat{B}^{n-1} = \lambda \hat{C} e^{\lambda \hat{B}}$$ ",5.0,Hard,active
+6,MCQ,CSIR NET,Quantum Mechanics,Origins of Quantum Physics & Wave Mechanics,Operators & Commutators,Hermitian Conjugates,"If $\hat{A}$ and $\hat{B}$ are two non-commuting Hermitian operators, which of the following operators is guaranteed to be Hermitian?","$\hat{A}\hat{B}$","$\hat{A}\hat{B} - \hat{B}\hat{A}$","$i(\hat{A}\hat{B} - \hat{B}\hat{A})$","$\hat{A}^2 \hat{B}$",C,"To check if an operator $\hat{O}$ is Hermitian, we evaluate its Hermitian conjugate $\hat{O}^\dagger$:
+
+1. $(\hat{A}\hat{B})^\dagger = \hat{B}^\dagger \hat{A}^\dagger = \hat{B}\hat{A} \neq \hat{A}\hat{B}$ (Not Hermitian unless they commute).
+2. $(\hat{A}\hat{B} - \hat{B}\hat{A})^\dagger = \hat{B}\hat{A} - \hat{A}\hat{B} = -(\hat{A}\hat{B} - \hat{B}\hat{A})$ (Anti-Hermitian).
+3. $[i(\hat{A}\hat{B} - \hat{B}\hat{A})]^\dagger = -i (\hat{B}\hat{A} - \hat{A}\hat{B}) = i(\hat{A}\hat{B} - \hat{B}\hat{A})$ (Hermitian).
+
+Thus, $i[\hat{A}, \hat{B}]$ is always Hermitian for two Hermitian operators $\hat{A}$ and $\hat{B}$.",3.5,Medium,active
+7,MCQ,CSIR NET,Quantum Mechanics,Origins of Quantum Physics & Wave Mechanics,Wave Packets & Group Velocity,Relativistic Wave Packets,"A free relativistic particle of rest mass $m_0$ has energy $E = \sqrt{p^2 c^2 + m_0^2 c^4}$. What is the product of its phase velocity $v_p$ and group velocity $v_g$?","$c^2$","$c$","$\frac{c^2}{2}$","$2c^2$",A,"Phase velocity is defined as $v_p = \frac{\omega}{k} = \frac{E}{p}$.
+Group velocity is defined as $v_g = \frac{d\omega}{dk} = \frac{dE}{dp}$.
+
+Differentiating $E^2 = p^2 c^2 + m_0^2 c^4$ with respect to $p$:
+
+$$2E \frac{dE}{dp} = 2p c^2 \implies \frac{dE}{dp} = \frac{p c^2}{E} \implies v_g = \frac{p c^2}{E}$$
+
+Multiplying phase velocity and group velocity gives:
+
+$$v_p v_g = \left(\frac{E}{p}\right) \left(\frac{p c^2}{E}\right) = c^2$$",3.5,Easy,active
+8,MCQ,CSIR NET,Quantum Mechanics,Origins of Quantum Physics & Wave Mechanics,Probability Current Density,3D Current Density,"The normalized wavefunction of a particle in three dimensions is given by $\psi(\vec{r}) = A e^{i \vec{k} \cdot \vec{r}}$. What is the total probability current density vector $\vec{J}$?","$\frac{\hbar \vec{k}}{m} |A|^2$","$\frac{\hbar \vec{k}}{2m} |A|^2$","$\frac{\hbar k}{m} |A|^2 \hat{r}$","$\vec{0}$",A,"In three dimensions, the probability current density vector is given by:
+
+$$\vec{J} = \frac{\hbar}{2im} \left( \psi^* \nabla \psi - \psi \nabla \psi^* \right)$$
+
+For $\psi(\vec{r}) = A e^{i \vec{k} \cdot \vec{r}}$, we have $\nabla \psi = i \vec{k} A e^{i \vec{k} \cdot \vec{r}} = i \vec{k} \psi$.
+Similarly, $\nabla \psi^* = -i \vec{k} \psi^*$.
+
+Substituting these into the expression for $\vec{J}$:
+
+$$\vec{J} = \frac{\hbar}{2im} \left( \psi^* (i \vec{k} \psi) - \psi (-i \vec{k} \psi^*) \right) = \frac{\hbar}{2im} \left( 2i \vec{k} |\psi|^2 \right) = \frac{\hbar \vec{k}}{m} |A|^2$$",3.5,Medium,active
+9,MCQ,CSIR NET,Quantum Mechanics,Origins of Quantum Physics & Wave Mechanics,Expectation Values & Ehrenfest Theorem,Time Evolution of Operators,"For a particle of mass $m$ moving in a 1D potential $V(x)$, what is the value of $\frac{d}{dt}\langle \hat{x} \rangle$ according to Ehrenfest's Theorem?","$\frac{\langle \hat{p} \rangle}{m}$","$-\left\langle \frac{dV}{dx} \right\rangle$","$\frac{\langle \hat{p}^2 \rangle}{2m}$","$0$",A,"According to Heisenberg's equation of motion for the expectation value of an operator $\hat{A}$ with no explicit time dependence:
+
+$$\frac{d}{dt}\langle \hat{A} \rangle = \frac{1}{i\hbar} \langle [\hat{A}, \hat{H}] \rangle$$
+
+For $\hat{A} = \hat{x}$ and Hamiltonian $\hat{H} = \frac{\hat{p}^2}{2m} + V(x)$:
+
+$$[\hat{x}, \hat{H}] = \left[\hat{x}, \frac{\hat{p}^2}{2m} + V(x)\right] = \frac{1}{2m} [\hat{x}, \hat{p}^2] + 0 = \frac{1}{2m} (2i\hbar \hat{p}) = \frac{i\hbar \hat{p}}{m}$$
+
+Substituting back gives:
+
+$$\frac{d}{dt}\langle \hat{x} \rangle = \frac{1}{i\hbar} \left\langle \frac{i\hbar \hat{p}}{m} \right\rangle = \frac{\langle \hat{p} \rangle}{m}$$
+
+This matches the classical relationship $v = \frac{p}{m}$.",3.5,Easy,active
+10,MCQ,CSIR NET,Quantum Mechanics,Origins of Quantum Physics & Wave Mechanics,Operators & Commutators,Function of Operators,"Let $\hat{x}$ and $\hat{p}$ be standard position and momentum operators. What is the outcome of the commutator $[\hat{p}, f(\hat{x})]$ for an arbitrary differentiable function $f(x)$?","$-i\hbar f'(\hat{x})$","$i\hbar f'(\hat{x})$","$-i\hbar f(\hat{x})$","$0$",A,"Let the commutator act on an arbitrary test function $\psi(x)$:
+
+$$[\hat{p}, f(\hat{x})]\psi(x) = \hat{p}(f(x)\psi(x)) - f(x)\hat{p}\psi(x)$$
+
+Using the momentum operator in position representation $\hat{p} = -i\hbar \frac{d}{dx}$:
+
+$$\hat{p}(f(x)\psi(x)) = -i\hbar \frac{d}{dx}\left(f(x)\psi(x)\right) = -i\hbar \left( f'(x)\psi(x) + f(x)\frac{d\psi}{dx} \right)$$
+
+$$f(x)\hat{p}\psi(x) = -i\hbar f(x)\frac{d\psi}{dx}$$
+
+Subtracting the two terms gives:
+
+$$[\hat{p}, f(\hat{x})]\psi(x) = -i\hbar f'(x)\psi(x)$$
+
+Hence, as an operator identity:
+
+$$[\hat{p}, f(\hat{x})] = -i\hbar f'(\hat{x})$$",5.0,Hard,active
+11,MCQ,CSIR NET,Quantum Mechanics,Origins of Quantum Physics & Wave Mechanics,Operators & Commutators,Parity Operator,"Let $\hat{P}$ be the parity operator defined by $\hat{P}\psi(x) = \psi(-x)$. What are the eigenvalues of $\hat{P}$?","$+1, -1$","$0, 1$","$i, -i$","Any complex number of unit magnitude",A,"Applying the parity operator twice to an arbitrary wavefunction $\psi(x)$:
+
+$$\hat{P}^2 \psi(x) = \hat{P}(\psi(-x)) = \psi(x)$$
+
+Thus, $\hat{P}^2 = \hat{I}$, where $\hat{I}$ is the identity operator.
+
+If $\lambda$ is an eigenvalue of $\hat{P}$ with eigenvector $\psi$:
+
+$$\hat{P}\psi = \lambda \psi \implies \hat{P}^2 \psi = \lambda^2 \psi = \psi$$
+
+This implies $\lambda^2 = 1 \implies \lambda = \pm 1$.
+
+States with eigenvalue $+1$ have even parity ($\psi(-x) = \psi(x)$), and states with eigenvalue $-1$ have odd parity ($\psi(-x) = -\psi(x)$).",3.5,Easy,active
+12,MCQ,CSIR NET,Quantum Mechanics,Origins of Quantum Physics & Wave Mechanics,Operators & Commutators,Uncertainty Relation,"For two non-commuting operators $\hat{A}$ and $\hat{B}$, the generalized Uncertainty Principle is given by $\Delta A \Delta B \ge \frac{1}{2} | \langle [\hat{A}, \hat{B}] \rangle |$. What is the minimum uncertainty product $\Delta x \Delta E$ for a free particle of mass $m$ with momentum expectation value $\langle p \rangle$?","$\frac{\hbar \langle p \rangle}{2m}$","$\frac{\hbar \langle p \rangle}{m}$","$\frac{\hbar}{2}$","$\frac{\hbar^2}{2m}$",A,"For a free particle, the Hamiltonian operator is $\hat{H} = \frac{\hat{p}^2}{2m}$.
+
+We compute the commutator $[\hat{x}, \hat{H}]$:
+
+$$[\hat{x}, \hat{H}] = \left[\hat{x}, \frac{\hat{p}^2}{2m}\right] = \frac{1}{2m}[\hat{x}, \hat{p}^2] = \frac{i\hbar \hat{p}}{m}$$
+
+Applying the generalized uncertainty relation to $\hat{x}$ and $\hat{H}$ (where energy $E$ corresponds to operator $\hat{H}$):
+
+$$\Delta x \Delta E \ge \frac{1}{2} |\langle [\hat{x}, \hat{H}] \rangle| = \frac{1}{2} \left| \left\langle \frac{i\hbar \hat{p}}{m} \right\rangle \right| = \frac{\hbar \langle p \rangle}{2m}$$",3.5,Medium,active
+13,MCQ,CSIR NET,Quantum Mechanics,Origins of Quantum Physics & Wave Mechanics,Expectation Values & Ehrenfest Theorem,Second Time Derivative of Position,"For a particle of mass $m$ moving in a 1D potential $V(x)$, what is $\frac{d^2}{dt^2}\langle \hat{x} \rangle$ equal to according to Ehrenfest's theorem?","$-\frac{1}{m} \left\langle \frac{dV}{dx} \right\rangle$","$-\left\langle \frac{dV}{dx} \right\rangle$","$\frac{1}{m} \langle \hat{p} \rangle$","$0$",A,"By Ehrenfest's first theorem:
+
+$$\frac{d}{dt}\langle \hat{x} \rangle = \frac{\langle \hat{p} \rangle}{m}$$
+
+Taking the second time derivative:
+
+$$\frac{d^2}{dt^2}\langle \hat{x} \rangle = \frac{1}{m} \frac{d}{dt}\langle \hat{p} \rangle$$
+
+By Ehrenfest's second theorem, $\frac{d}{dt}\langle \hat{p} \rangle = \frac{1}{i\hbar} \langle [\hat{p}, \hat{H}] \rangle$.
+
+Evaluating $[\hat{p}, V(x)] = -i\hbar \frac{dV}{dx}$, we get:
+
+$$\frac{d}{dt}\langle \hat{p} \rangle = -\left\langle \frac{dV}{dx} \right\rangle$$
+
+Substituting this back yields quantum Newton's second law:
+
+$$\frac{d^2}{dt^2}\langle \hat{x} \rangle = -\frac{1}{m} \left\langle \frac{dV}{dx} \right\rangle$$",3.5,Medium,active
+14,MCQ,CSIR NET,Quantum Mechanics,Origins of Quantum Physics & Wave Mechanics,Operators & Commutators,Translations and Displacement,"The translation operator $\hat{T}(a)$ shifts a spatial wavefunction by a distance $a$, such that $\hat{T}(a)\psi(x) = \psi(x - a)$. What is the explicit operator form of $\hat{T}(a)$ in terms of the momentum operator $\hat{p}_x$?","$e^{-i a \hat{p}_x / \hbar}$","$e^{i a \hat{p}_x / \hbar}$","$e^{-a \hat{p}_x / \hbar}$","$1 - \frac{ia}{\hbar}\hat{p}_x$",A,"Using Taylor series expansion around $x$:
+
+$$\psi(x - a) = \sum_{n=0}^{\infty} \frac{(-a)^n}{n!} \frac{d^n}{dx^n} \psi(x)$$
+
+Since the momentum operator in position space is $\hat{p}_x = -i\hbar \frac{d}{dx} \implies \frac{d}{dx} = \frac{i}{\hbar} \hat{p}_x$:
+
+$$\psi(x - a) = \sum_{n=0}^{\infty} \frac{(-a)^n}{n!} \left(\frac{i}{\hbar} \hat{p}_x\right)^n \psi(x) = \sum_{n=0}^{\infty} \frac{1}{n!} \left(-\frac{ia \hat{p}_x}{\hbar}\right)^n \psi(x)$$
+
+Recognizing the exponential series:
+
+$$\hat{T}(a)\psi(x) = e^{-i a \hat{p}_x / \hbar} \psi(x)$$
+
+Thus, momentum is the generator of spatial translations.",5.0,Hard,active
+15,MCQ,CSIR NET,Quantum Mechanics,Origins of Quantum Physics & Wave Mechanics,Probability Current Density,Superposition of Wavefunctions,"A particle wavefunction is given by $\psi(x) = \frac{1}{\sqrt{2}} \phi_1(x) + \frac{i}{\sqrt{2}} \phi_2(x)$, where $\phi_1(x)$ and $\phi_2(x)$ are purely real normalized wavefunctions. What is the probability current density $J(x)$?","$\frac{\hbar}{2m} \left( \phi_1 \frac{d\phi_2}{dx} - \phi_2 \frac{d\phi_1}{dx} \right)$","$\frac{\hbar}{m} \left( \phi_1 \frac{d\phi_2}{dx} + \phi_2 \frac{d\phi_1}{dx} \right)$","$0$","$\frac{\hbar}{2m} \left( \phi_1 \frac{d\phi_2}{dx} + \phi_2 \frac{d\phi_1}{dx} \right)$",A,"The probability current density expression is:
+
+$$J(x) = \frac{\hbar}{2im} \left( \psi^* \frac{d\psi}{dx} - \psi \frac{d\psi^*}{dx} \right)$$
+
+Given $\psi = \frac{1}{\sqrt{2}}(\phi_1 + i\phi_2)$ with real $\phi_1, \phi_2$:
+
+$$\psi^* = \frac{1}{\sqrt{2}}(\phi_1 - i\phi_2)$$
+$$\frac{d\psi}{dx} = \frac{1}{\sqrt{2}}(\phi_1' + i\phi_2')$$
+$$\frac{d\psi^*}{dx} = \frac{1}{\sqrt{2}}(\phi_1' - i\phi_2')$$
+
+Substituting these into $J(x)$:
+
+$$\psi^* \psi' - \psi (\psi^*)' = \frac{1}{2} \left[ (\phi_1 - i\phi_2)(\phi_1' + i\phi_2') - (\phi_1 + i\phi_2)(\phi_1' - i\phi_2') \right]$$
+
+Expanding terms:
+
+$$= \frac{1}{2} \left[ 2i(\phi_1 \phi_2' - \phi_2 \phi_1') \right] = i (\phi_1 \phi_2' - \phi_2 \phi_1')$$
+
+Plug back into $J(x)$:
+
+$$J(x) = \frac{\hbar}{2im} \cdot i \left( \phi_1 \frac{d\phi_2}{dx} - \phi_2 \frac{d\phi_1}{dx} \right) = \frac{\hbar}{2m} \left( \phi_1 \frac{d\phi_2}{dx} - \phi_2 \frac{d\phi_1}{dx} \right)$$",5.0,Hard,active
+16,MCQ,CSIR NET,Quantum Mechanics,Origins of Quantum Physics & Wave Mechanics,Operators & Commutators,Angular Momentum and Position Commutators,"Let $\hat{L}_z = \hat{x}\hat{p}_y - \hat{y}\hat{p}_x$ be the z-component of orbital angular momentum. What is the commutator $[\hat{L}_z, \hat{x}]$?","$i\hbar \hat{y}$","$-i\hbar \hat{y}$","$i\hbar \hat{x}$","$-i\hbar \hat{x}$",A,"Expanding the commutator $[\hat{L}_z, \hat{x}]$:
+
+$$[\hat{L}_z, \hat{x}] = [\hat{x}\hat{p}_y - \hat{y}\hat{p}_x, \hat{x}] = [\hat{x}\hat{p}_y, \hat{x}] - [\hat{y}\hat{p}_x, \hat{x}]$$
+
+Since operators corresponding to different degrees of freedom commute ($[\hat{x}, \hat{p}_y] = 0$ and $[\hat{x}, \hat{y}] = 0$):
+
+1. $[\hat{x}\hat{p}_y, \hat{x}] = 0$
+2. $[\hat{y}\hat{p}_x, \hat{x}] = \hat{y}[\hat{p}_x, \hat{x}] = \hat{y}(-i\hbar) = -i\hbar \hat{y}$
+
+Substituting back gives:
+
+$$[\hat{L}_z, \hat{x}] = 0 - (-i\hbar \hat{y}) = i\hbar \hat{y}$$",3.5,Medium,active
+17,MCQ,CSIR NET,Quantum Mechanics,Origins of Quantum Physics & Wave Mechanics,Wave Packets & Group Velocity,Group vs Phase Velocity in Non-Relativistic Limit,"A non-relativistic free particle of mass $m$ has kinetic energy $E = \frac{p^2}{2m}$. What is the relationship between its group velocity $v_g$ and its classical particle velocity $v$?","$v_g = v$","$v_g = \frac{1}{2} v$","$v_g = 2v$","$v_g = \sqrt{v}$",A,"For a free particle:
+
+1. Dispersion relation: $\omega = \frac{E}{\hbar} = \frac{\hbar k^2}{2m}$ since $p = \hbar k$.
+2. Group velocity definition:
+
+$$v_g = \frac{d\omega}{dk} = \frac{d}{dk}\left(\frac{\hbar k^2}{2m}\right) = \frac{\hbar k}{m} = \frac{p}{m}$$
+
+Since the classical velocity of a particle of mass $m$ and momentum $p$ is $v = \frac{p}{m}$, we have $v_g = v$.
+
+(Note that the phase velocity is $v_p = \frac{\omega}{k} = \frac{\hbar k}{2m} = \frac{v}{2}$, so $v_g = 2 v_p$).",3.5,Easy,active
+18,MCQ,CSIR NET,Quantum Mechanics,Origins of Quantum Physics & Wave Mechanics,Uncertainty Principle,Energy-Time Uncertainty,"An excited state of an atom has a mean lifetime of $\tau = 10^{-8}\text{ s}$. What is the order of magnitude of the intrinsic uncertainty in the energy $\Delta E$ of the emitted photon?","$6.6 \times 10^{-26}\text{ J}$","$1.05 \times 10^{-26}\text{ J}$","$1.05 \times 10^{-34}\text{ J}$","$6.6 \times 10^{-16}\text{ J}$",B,"According to the energy-time uncertainty relation:
+
+$$\Delta E \cdot \Delta t \ge \frac{\hbar}{2}$$
+
+Taking $\Delta t \approx \tau = 10^{-8}\text{ s}$ and $\hbar = 1.054 \times 10^{-34}\text{ J}\cdot\text{s}$:
+
+$$\Delta E \approx \frac{\hbar}{2 \tau} = \frac{1.054 \times 10^{-34}}{2 \times 10^{-8}} \approx 5.27 \times 10^{-27}\text{ J}$$
+
+Or using the order of magnitude estimate $\Delta E \approx \frac{\hbar}{\tau}$:
+
+$$\Delta E \approx \frac{1.054 \times 10^{-34}\text{ J}\cdot\text{s}}{10^{-8}\text{ s}} = 1.054 \times 10^{-26}\text{ J}$$",3.5,Easy,active
+19,MCQ,CSIR NET,Quantum Mechanics,Origins of Quantum Physics & Wave Mechanics,Operators & Commutators,Commutator Algebra,"If $\hat{A}$, $\hat{B}$, and $\hat{C}$ are three linear operators, which of the following identities represents the Jacobi Identity for commutators?","$[\hat{A}, [\hat{B}, \hat{C}]] + [\hat{B}, [\hat{C}, \hat{A}]] + [\hat{C}, [\hat{A}, \hat{B}]] = 0$","$[\hat{A}, [\hat{B}, \hat{C}]] - [\hat{B}, [\hat{C}, \hat{A}]] + [\hat{C}, [\hat{A}, \hat{B}]] = 0$","$[\hat{A}\hat{B}, \hat{C}] = \hat{A}[\hat{B}, \hat{C}] - [\hat{A}, \hat{C}]\hat{B}$","$[\hat{A}, \hat{B}\hat{C}] = [\hat{A}, \hat{B}]\hat{C} - \hat{B}[\hat{A}, \hat{C}]$",A,"The Jacobi identity is a fundamental property satisfied by operator commutators in quantum mechanics:
+
+$$[\hat{A}, [\hat{B}, \hat{C}]] + [\hat{B}, [\hat{C}, \hat{A}]] + [\hat{C}, [\hat{A}, \hat{B}]] = 0$$
+
+Proof involves expanding each double commutator:
+1. $[\hat{A}, \hat{B}\hat{C} - \hat{C}\hat{B}] = \hat{A}\hat{B}\hat{C} - \hat{A}\hat{C}\hat{B} - \hat{B}\hat{C}\hat{A} + \hat{C}\hat{B}\hat{A}$
+2. Summing all cyclic permutations of $(\hat{A}, \hat{B}, \hat{C})$ results in 12 terms that cancel pairwise identically.",3.5,Easy,active
+20,MCQ,CSIR NET,Quantum Mechanics,Origins of Quantum Physics & Wave Mechanics,Expectation Values & Ehrenfest Theorem,Virial Theorem in Quantum Mechanics,"For a 1D stationary state in a power-law potential $V(x) = V_0 x^k$, what is the relationship between the expectation value of kinetic energy $\langle T \rangle$ and potential energy $\langle V \rangle$?","$2\langle T \rangle = k \langle V \rangle$","$\langle T \rangle = k \langle V \rangle$","$2\langle T \rangle = \frac{1}{k} \langle V \rangle$","$\langle T \rangle = 2k \langle V \rangle$",A,"By the Quantum Virial Theorem, for any stationary state with Hamiltonian $\hat{H} = \hat{T} + V(x)$:
+
+$$\frac{d}{dt}\langle \hat{x}\hat{p} \rangle = \frac{1}{i\hbar} \langle [\hat{x}\hat{p}, \hat{H}] \rangle = 0$$
+
+Evaluating the commutator $[\hat{x}\hat{p}, \hat{H}]$:
+
+$$[\hat{x}\hat{p}, \hat{T} + V] = [\hat{x}\hat{p}, \frac{\hat{p}^2}{2m}] + [\hat{x}\hat{p}, V(x)] = \frac{i\hbar \hat{p}^2}{m} - i\hbar x \frac{dV}{dx} = 2i\hbar \hat{T} - i\hbar x \frac{dV}{dx}$$
+
+Setting the expectation value to zero:
+
+$$2\langle T \rangle = \left\langle x \frac{dV}{dx} \right\rangle$$
+
+For $V(x) = V_0 x^k$, we have $x \frac{dV}{dx} = k V_0 x^k = k V(x)$, which gives:
+
+$$2\langle T \rangle = k \langle V \rangle$$",5.0,Hard,active
+21,MCQ,CSIR NET,Quantum Mechanics,Origins of Quantum Physics & Wave Mechanics,Operators & Commutators,Simultaneous Eigenstates,"Two physical observables $\hat{A}$ and $\hat{B}$ commute, i.e., $[\hat{A}, \hat{B}] = 0$. Which of the following statements is ALWAYS true?","They share a complete set of simultaneous eigenfunctions.","All eigenfunctions of $\hat{A}$ are strictly non-degenerate.","The product $\hat{A}\hat{B}$ is equal to zero.","Their uncertainty product $\Delta A \Delta B$ must be strictly greater than $\frac{\hbar}{2}$.",A,"A fundamental theorem in quantum mechanics states that if two Hermitian operators commute ($[\hat{A}, \hat{B}] = 0$), there exists a complete set of simultaneous eigenfunctions for both operators. This means a system can simultaneously possess well-defined eigenvalues for both observables without any measurement uncertainty between them.",3.5,Easy,active
+22,MCQ,CSIR NET,Quantum Mechanics,Origins of Quantum Physics & Wave Mechanics,Probability Current Density,Plane Wave Flux,"A beam of free particles each of mass $m$ and momentum $p = \hbar k$ moves in the $+x$ direction with wavefunction $\psi(x) = C e^{ikx}$. If the particle flux (number of particles per unit area per second) is $F$, what is the value of $|C|^2$?","$\frac{m F}{\hbar k}$","$\frac{\hbar k F}{m}$","$\frac{F}{m \hbar k}$","$F \hbar k$",A,"The probability current density $J(x)$ represents the particle flux $F$. For a plane wave $\psi(x) = C e^{ikx}$:
+
+$$J(x) = \frac{\hbar k}{m} |C|^2$$
+
+Given $J(x) = F$:
+
+$$F = \frac{\hbar k}{m} |C|^2 \implies |C|^2 = \frac{m F}{\hbar k}$$",3.5,Medium,active
+23,MCQ,CSIR NET,Quantum Mechanics,Origins of Quantum Physics & Wave Mechanics,Uncertainty Principle,Phase-Number Uncertainty,"In quantum optics and macroscopic quantum states, the phase operator $\hat{\phi}$ and particle number operator $\hat{N}$ satisfy an uncertainty relation. What is the lower bound of $\Delta N \Delta \phi$?","$\frac{1}{2}$","$\hbar$","$\frac{\hbar}{2}$","$1$",A,"The particle number operator $\hat{N}$ and phase operator $\hat{\phi}$ are conjugate variables satisfying a commutator $[\hat{N}, \hat{\phi}] = i$. Applying the generalized uncertainty relation:
+
+$$\Delta N \Delta \phi \ge \frac{1}{2} | \langle [\hat{N}, \hat{\phi}] \rangle | = \frac{1}{2}$$",3.5,Medium,active
+24,MCQ,CSIR NET,Quantum Mechanics,Origins of Quantum Physics & Wave Mechanics,Operators & Commutators,Scale Transformation Operator,"The dilatation (or scaling) operator $\hat{D}$ acts on a spatial wavefunction as $\hat{D}\psi(x) = \sqrt{e^a} \psi(e^a x)$ for a real parameter $a$. What is the infinitesimal generator of this spatial scaling transformation?","$\frac{1}{2\hbar}(\hat{x}\hat{p} + \hat{p}\hat{x})$","$\frac{1}{\hbar}\hat{x}\hat{p}$","$\frac{1}{\hbar}\hat{p}\hat{x}$","$\frac{i}{\hbar}\hat{x}^2$",A,"An infinitesimal scale shift $e^a \approx 1 + a$ expands $\psi(e^a x)$ as:
+
+$$\psi(x + ax) \approx \psi(x) + ax \frac{d\psi}{dx}$$
+
+Including the normalization factor $\sqrt{e^a} \approx 1 + \frac{a}{2}$:
+
+$$\hat{D}\psi(x) \approx \left(1 + \frac{a}{2}\right)\left(\psi(x) + ax \frac{d\psi}{dx}\right) \approx \psi(x) + a \left( x \frac{d}{dx} + \frac{1}{2} \right) \psi(x)$$
+
+Using $\hat{p} = -i\hbar \frac{d}{dx} \implies \frac{d}{dx} = \frac{i}{\hbar}\hat{p}$:
+
+$$x \frac{d}{dx} + \frac{1}{2} = \frac{i}{\hbar} \hat{x}\hat{p} + \frac{1}{2} = \frac{i}{2\hbar}(\hat{x}\hat{p} + \hat{p}\hat{x})$$
+
+Thus, the symmetric Hermitian operator $\frac{1}{2}(\hat{x}\hat{p} + \hat{p}\hat{x})$ acts as the generator of dilations.",5.0,Hard,active
+25,MCQ,CSIR NET,Quantum Mechanics,Origins of Quantum Physics & Wave Mechanics,Wave Packets & Group Velocity,Dispersive Medium,"A wave packet propagates in a medium with dispersion relation $\omega(k) = a k^2 + b$. What is the ratio of group velocity $v_g$ to phase velocity $v_p$ as $k \to \infty$?","$2$","$1$","$\frac{1}{2}$","$0$",A,"The phase velocity is $v_p = \frac{\omega}{k} = a k + \frac{b}{k}$.
+The group velocity is $v_g = \frac{d\omega}{dk} = 2a k$.
+
+Taking the ratio:
+
+$$\frac{v_g}{v_p} = \frac{2a k}{a k + \frac{b}{k}} = \frac{2 a}{a + \frac{b}{k^2}}$$
+
+In the limit $k \to \infty$, $\frac{b}{k^2} \to 0$, yielding $\frac{v_g}{v_p} = \frac{2a}{a} = 2$.",3.5,Medium,active

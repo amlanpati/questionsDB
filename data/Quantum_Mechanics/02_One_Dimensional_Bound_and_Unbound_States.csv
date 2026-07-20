@@ -1,0 +1,360 @@
+id,type,tags,subject,chapter,topic,sub_topic,content,option_A,option_B,option_C,option_D,correct_option,explanation,marks,difficulty,status
+1,MCQ,CSIR NET,Quantum Mechanics,One-Dimensional Bound & Unbound States,Infinite Potential Well,Energy Eigenvalues,"A particle of mass $m$ is confined in a 1D infinite square well of width $a$ extending from $x = 0$ to $x = a$. What is the probability of finding the particle in the region $0 \le x \le \frac{a}{4}$ when it is in the first excited state ($n=2$)?","$\frac{1}{4}$","$\frac{1}{2}$","$\frac{1}{8}$","$\frac{1}{3}$",A,"The wavefunction for the $n$-th stationary state in an infinite well from $x=0$ to $x=a$ is:
+
+$$\psi_n(x) = \sqrt{\frac{2}{a}} \sin\left(\frac{n\pi x}{a}\right)$$
+
+For the first excited state ($n=2$):
+
+$$\psi_2(x) = \sqrt{\frac{2}{a}} \sin\left(\frac{2\pi x}{a}\right)$$
+
+The probability of finding the particle in $0 \le x \le \frac{a}{4}$ is:
+
+$$P = \int_0^{a/4} |\psi_2(x)|^2 dx = \frac{2}{a} \int_0^{a/4} \sin^2\left(\frac{2\pi x}{a}\right) dx$$
+
+Using $\sin^2\theta = \frac{1 - \cos(2\theta)}{2}$ with $\theta = \frac{2\pi x}{a}$:
+
+$$P = \frac{2}{a} \int_0^{a/4} \frac{1 - \cos\left(\frac{4\pi x}{a}\right)}{2} dx = \frac{1}{a} \left[ x - \frac{a}{4\pi}\sin\left(\frac{4\pi x}{a}\right) \right]_0^{a/4}$$
+
+$$P = \frac{1}{a} \left[ \frac{a}{4} - \frac{a}{4\pi}\sin(\pi) \right] = \frac{1}{a} \cdot \frac{a}{4} = \frac{1}{4}$$",3.5,Easy,active
+2,MCQ,CSIR NET,Quantum Mechanics,One-Dimensional Bound & Unbound States,Harmonic Oscillator,Ladder Operators,"Let $\hat{a}$ and $\hat{a}^\dagger$ be the annihilation and creation operators for a 1D simple harmonic oscillator of mass $m$ and frequency $\omega$. What is the matrix element $\langle n+1 | \hat{x}^2 | n-1 \rangle$, where $|n\rangle$ represents the $n$-th energy eigenstate?","$\frac{\hbar}{2m\omega} \sqrt{n(n+1)}$","$\frac{\hbar}{2m\omega} \sqrt{n(n-1)}$","$\frac{\hbar}{m\omega} \sqrt{n(n+1)}$","$\frac{\hbar}{2m\omega} (2n+1)$",B,"The position operator in terms of ladder operators is:
+
+$$\hat{x} = \sqrt{\frac{\hbar}{2m\omega}} (\hat{a} + \hat{a}^\dagger)$$
+
+Squaring the operator:
+
+$$\hat{x}^2 = \frac{\hbar}{2m\omega} (\hat{a}^2 + \hat{a}\hat{a}^\dagger + \hat{a}^\dagger \hat{a} + (\hat{a}^\dagger)^2)$$
+
+We evaluate $\langle n+1 | \hat{x}^2 | n-1 \rangle$. The only operator term that increases the state index by $+2$ (matching $|n-1\rangle \to |n+1\rangle$) is $(\hat{a}^\dagger)^2$:
+
+$$(\hat{a}^\dagger)^2 |n-1\rangle = \hat{a}^\dagger \sqrt{n} |n\rangle = \sqrt{n(n+1)} |n+1\rangle$$
+
+Taking the inner product with $\langle n+1|$:
+
+$$\langle n+1 | \hat{x}^2 | n-1 \rangle = \frac{\hbar}{2m\omega} \sqrt{n(n+1)}$$",3.5,Medium,active
+3,MCQ,CSIR NET,Quantum Mechanics,One-Dimensional Bound & Unbound States,Potential Step & Barriers,Quantum Tunneling,"A particle of energy $E$ is incident from the left on a potential step $V(x) = 0$ for $x < 0$ and $V(x) = V_0$ for $x \ge 0$. If $E > V_0$, what is the reflection coefficient $R$?","$\left(\frac{k_1 - k_2}{k_1 + k_2}\right)^2$","$\left(\frac{2k_1}{k_1 + k_2}\right)^2$","$\frac{4k_1 k_2}{(k_1 + k_2)^2}$","$\frac{k_1 - k_2}{k_1 + k_2}$",A,"For $x < 0$, the wave vector is $k_1 = \frac{\sqrt{2mE}}{\hbar}$.
+For $x \ge 0$, the wave vector is $k_2 = \frac{\sqrt{2m(E - V_0)}}{\hbar}$.
+
+The wavefunctions are:
+* Region I ($x < 0$): $\psi_I(x) = e^{ik_1 x} + R_A e^{-ik_1 x}$
+* Region II ($x \ge 0$): $\psi_{II}(x) = T_A e^{ik_2 x}$
+
+Applying boundary conditions for continuity of $\psi(x)$ and $\frac{d\psi}{dx}$ at $x=0$:
+1. $1 + R_A = T_A$
+2. $ik_1(1 - R_A) = ik_2 T_A \implies k_1(1 - R_A) = k_2(1 + R_A)$
+
+Solving for the reflection amplitude $R_A$:
+
+$$R_A = \frac{k_1 - k_2}{k_1 + k_2}$$
+
+The reflection coefficient $R$ is the square of the magnitude of the reflection amplitude:
+
+$$R = |R_A|^2 = \left(\frac{k_1 - k_2}{k_1 + k_2}\right)^2$$",3.5,Easy,active
+4,MCQ,CSIR NET,Quantum Mechanics,One-Dimensional Bound & Unbound States,Delta Potential Well,Bound States,"A particle of mass $m$ moves in a 1D attractive delta-function potential given by $V(x) = -\alpha \delta(x)$, where $\alpha > 0$. How many bound states does this potential support, and what is the ground state energy $E_0$?","Exactly one bound state with $E_0 = -\frac{m\alpha^2}{2\hbar^2}$","Two bound states with $E_0 = -\frac{m\alpha^2}{\hbar^2}$","Infinitely many bound states with $E_0 = -\frac{m\alpha^2}{2\hbar^2}$","Exactly one bound state with $E_0 = -\frac{m\alpha^2}{\hbar^2}$",A,"A 1D attractive delta-function potential $V(x) = -\alpha \delta(x)$ supports **exactly one** bound state ($E < 0$).
+
+For $E = -|E|$, the wavefunctions in the two regions are:
+* $x < 0$: $\psi(x) = A e^{\kappa x}$
+* $x > 0$: $\psi(x) = A e^{-\kappa x}$
+
+where $\kappa = \frac{\sqrt{2m|E|}}{\hbar}$.
+
+Integrating the Schrödinger equation across $x=0$ gives the derivative discontinuity:
+
+$$\left. \frac{d\psi}{dx} \right|_{0^+} - \left. \frac{d\psi}{dx} \right|_{0^-} = -\frac{2m\alpha}{\hbar^2} \psi(0)$$
+
+$$-\kappa A - \kappa A = -\frac{2m\alpha}{\hbar^2} A \implies 2\kappa = \frac{2m\alpha}{\hbar^2} \implies \kappa = \frac{m\alpha}{\hbar^2}$$
+
+Solving for energy $|E|$:
+
+$$|E| = \frac{\hbar^2 \kappa^2}{2m} = \frac{\hbar^2}{2m} \left(\frac{m\alpha}{\hbar^2}\right)^2 = \frac{m\alpha^2}{2\hbar^2} \implies E_0 = -\frac{m\alpha^2}{2\hbar^2}$$",3.5,Medium,active
+5,MCQ,CSIR NET,Quantum Mechanics,One-Dimensional Bound & Unbound States,Harmonic Oscillator,Virial Theorem,"For a 1D simple harmonic oscillator in its $n$-th energy eigenstate $|n\rangle$ with energy $E_n = \left(n + \frac{1}{2}\right)\hbar\omega$, what are the expectation values of potential energy $\langle V \rangle$ and kinetic energy $\langle T \rangle$?","$\langle V \rangle = \langle T \rangle = \frac{E_n}{2}$","$\langle V \rangle = 2\langle T \rangle = \frac{2E_n}{3}$","$\langle T \rangle = 2\langle V \rangle = \frac{2E_n}{3}$","$\langle V \rangle = E_n, \langle T \rangle = 0$",A,"By the Quantum Virial Theorem, for a power-law potential $V(x) \propto x^k$, the expectation values satisfy $2\langle T \rangle = k \langle V \rangle$.
+
+For a harmonic oscillator, $V(x) = \frac{1}{2}m\omega^2 x^2$, so $k = 2$:
+
+$$2\langle T \rangle = 2\langle V \rangle \implies \langle T \rangle = \langle V \rangle$$
+
+Since total energy expectation value is $E_n = \langle T \rangle + \langle V \rangle$:
+
+$$\langle T \rangle + \langle T \rangle = E_n \implies \langle T \rangle = \langle V \rangle = \frac{E_n}{2} = \frac{1}{2}\left(n + \frac{1}{2}\right)\hbar\omega$$",3.5,Easy,active
+6,MCQ,CSIR NET,Quantum Mechanics,One-Dimensional Bound & Unbound States,Finite Potential Well,Parity and Bound States,"A particle of mass $m$ moves in a symmetric finite square well $V(x) = -V_0$ for $|x| \le a$ and $V(x) = 0$ for $|x| > a$, where $V_0 > 0$. What is the minimum depth $V_0$ required to support at least ONE bound state?","$0$ (Any $V_0 > 0$ supports at least one bound state)","$\frac{\pi^2 \hbar^2}{8 m a^2}$","$\frac{\pi^2 \hbar^2}{32 m a^2}$","$\frac{\hbar^2}{2 m a^2}$",A,"For a symmetric 1D finite potential well, the graphical transcendental equation for even-parity bound states is:
+
+$$\eta = \xi \tan \xi$$
+
+where $\xi = \frac{a}{\hbar}\sqrt{2m(V_0 - |E|)}$ and $\eta = \frac{a}{\hbar}\sqrt{2m|E|}$, satisfying $\xi^2 + \eta^2 = \frac{2m V_0 a^2}{\hbar^2}$.
+
+Since $\tan\xi \to 0$ as $\xi \to 0$, there is always at least one intersection for the lowest even state, no matter how small or shallow $V_0 > 0$ is. Therefore, a 1D symmetric finite square well always possesses at least one bound state.",3.5,Medium,active
+7,MCQ,CSIR NET,Quantum Mechanics,One-Dimensional Bound & Unbound States,Harmonic Oscillator,Coherent States,"A simple harmonic oscillator is prepared in a coherent state $|\alpha\rangle$, which is an eigenstate of the destruction operator $\hat{a}$ with complex eigenvalue $\alpha$. What is the expectation value of position $\langle x \rangle$ in this state?","$\sqrt{\frac{2\hbar}{m\omega}} \text{Re}(\alpha)$","$\sqrt{\frac{\hbar}{2m\omega}} \text{Re}(\alpha)$","$\sqrt{\frac{2\hbar}{m\omega}} \text{Im}(\alpha)$","$\sqrt{\frac{\hbar}{m\omega}} |\alpha|$",A,"The position operator in terms of annihilation and creation operators is:
+
+$$\hat{x} = \sqrt{\frac{\hbar}{2m\omega}} (\hat{a} + \hat{a}^\dagger)$$
+
+Taking the expectation value in the coherent state $|\alpha\rangle$:
+
+$$\langle x \rangle = \langle \alpha | \hat{x} | \alpha \rangle = \sqrt{\frac{\hbar}{2m\omega}} \left( \langle \alpha | \hat{a} | \alpha \rangle + \langle \alpha | \hat{a}^\dagger | \alpha \rangle \right)$$
+
+Since $\hat{a}|\alpha\rangle = \alpha |\alpha\rangle$ and $\langle \alpha|\hat{a}^\dagger = \alpha^* \langle \alpha|$:
+
+$$\langle x \rangle = \sqrt{\frac{\hbar}{2m\omega}} (\alpha + \alpha^*) = \sqrt{\frac{\hbar}{2m\omega}} (2 \text{Re}(\alpha)) = \sqrt{\frac{2\hbar}{m\omega}} \text{Re}(\alpha)$$",3.5,Medium,active
+8,MCQ,CSIR NET,Quantum Mechanics,One-Dimensional Bound & Unbound States,Infinite Potential Well,Perturbation or Symmetric Well,"A particle is in the ground state of an infinite square well of width $L$ extending from $x = 0$ to $x = L$. The potential barrier is suddenly modified so that the width doubles to $2L$, with the well now extending from $x = 0$ to $x = 2L$. What is the probability that the particle is found in the ground state of the new expanded well?","$\frac{8}{3\pi}$","$\frac{32}{9\pi^2}$","$\frac{1}{2}$","$\frac{16}{9\pi^2}$",B,"Initial wavefunction in $0 \le x \le L$:
+
+$$\psi_1(x) = \sqrt{\frac{2}{L}} \sin\left(\frac{\pi x}{L}\right)$$
+
+Final ground state wavefunction in $0 \le x \le 2L$:
+
+$$\phi_1(x) = \sqrt{\frac{2}{2L}} \sin\left(\frac{\pi x}{2L}\right) = \frac{1}{\sqrt{L}} \sin\left(\frac{\pi x}{2L}\right)$$
+
+The probability amplitude $c_1$ is the overlap integral over $0 \le x \le L$:
+
+$$c_1 = \int_0^L \psi_1(x) \phi_1(x) dx = \frac{\sqrt{2}}{L} \int_0^L \sin\left(\frac{\pi x}{L}\right) \sin\left(\frac{\pi x}{2L}\right) dx$$
+
+Using $\sin(2\theta) = 2\sin\theta\cos\theta$ with $\theta = \frac{\pi x}{2L}$:
+
+$$c_1 = \frac{2\sqrt{2}}{L} \int_0^L \sin^2\left(\frac{\pi x}{2L}\right) \cos\left(\frac{\pi x}{2L}\right) dx = \frac{2\sqrt{2}}{L} \left[ \frac{2L}{3\pi} \sin^3\left(\frac{\pi x}{2L}\right) \right]_0^L = \frac{4\sqrt{2}}{3\pi}$$
+
+The probability is $P = |c_1|^2 = \left(\frac{4\sqrt{2}}{3\pi}\right)^2 = \frac{32}{9\pi^2}$.",5.0,Hard,active
+9,MCQ,CSIR NET,Quantum Mechanics,One-Dimensional Bound & Unbound States,Potential Step & Barriers,Resonant Tunneling / Double Delta,"A 1D potential consists of two identical attractive delta functions: $V(x) = -\alpha \delta(x + a) - \alpha \delta(x - a)$ with $\alpha > 0$. What is the transcendental equation that determines the energy $E = -\frac{\hbar^2 \kappa^2}{2m}$ of the EVEN parity bound states?","$e^{-2\kappa a} = \frac{2\hbar^2 \kappa}{m\alpha} - 1$","$e^{-2\kappa a} = 1 - \frac{2\hbar^2 \kappa}{m\alpha}$","$e^{-2\kappa a} = \frac{\hbar^2 \kappa}{m\alpha} - 1$","$e^{-2\kappa a} = 1 + \frac{\hbar^2 \kappa}{m\alpha}$",A,"For even parity, the bound state wavefunction is:
+* $x > a$: $\psi(x) = A e^{-\kappa x}$
+* $-a \le x \le a$: $\psi(x) = B \cosh(\kappa x)$
+* $x < -a$: $\psi(x) = A e^{\kappa x}$
+
+Continuity of $\psi(x)$ at $x = a$:
+
+$$A e^{-\kappa a} = B \cosh(\kappa a)$$
+
+Derivative boundary condition across the delta potential at $x = a$:
+
+$$\left.\frac{d\psi}{dx}\right|_{a^+} - \left.\frac{d\psi}{dx}\right|_{a^-} = -\frac{2m\alpha}{\hbar^2} \psi(a)$$
+
+$$-\kappa A e^{-\kappa a} - \kappa B \sinh(\kappa a) = -\frac{2m\alpha}{\hbar^2} A e^{-\kappa a}$$
+
+Dividing by $A e^{-\kappa a} = B \cosh(\kappa a)$:
+
+$$-\kappa - \kappa \tanh(\kappa a) = -\frac{2m\alpha}{\hbar^2} \implies 1 + \tanh(\kappa a) = \frac{2m\alpha}{\hbar^2 \kappa}$$
+
+Using $1 + \tanh(\kappa a) = \frac{2}{1 + e^{-2\kappa a}}$:
+
+$$\frac{2}{1 + e^{-2\kappa a}} = \frac{2m\alpha}{\hbar^2 \kappa} \implies 1 + e^{-2\kappa a} = \frac{\hbar^2 \kappa}{m\alpha} \implies e^{-2\kappa a} = \frac{2\hbar^2 \kappa}{m\alpha} - 1$$",5.0,Hard,active
+10,MCQ,CSIR NET,Quantum Mechanics,One-Dimensional Bound & Unbound States,Harmonic Oscillator,Number Operator,"If $|n\rangle$ is a normalized energy eigenstate of a 1D simple harmonic oscillator, what is the value of $\Delta x \cdot \Delta p$ in state $|n\rangle$?","$\left(n + \frac{1}{2}\right)\hbar$","$\frac{\hbar}{2}\sqrt{2n + 1}$","$n\hbar$","$\frac{\hbar}{2}(n + 1)$",A,"For the $n$-th state of a 1D harmonic oscillator:
+
+1. Position variance: $\langle x \rangle = 0$, so $(\Delta x)^2 = \langle x^2 \rangle = \frac{\hbar}{2m\omega}(2n + 1)$
+2. Momentum variance: $\langle p \rangle = 0$, so $(\Delta p)^2 = \langle p^2 \rangle = \frac{m\hbar\omega}{2}(2n + 1)$
+
+Multiplying variances:
+
+$$(\Delta x)^2 (\Delta p)^2 = \left(\frac{\hbar}{2m\omega}(2n + 1)\right) \left(\frac{m\hbar\omega}{2}(2n + 1)\right) = \frac{\hbar^2}{4}(2n + 1)^2$$
+
+Taking the square root:
+
+$$\Delta x \cdot \Delta p = \frac{\hbar}{2}(2n + 1) = \left(n + \frac{1}{2}\right)\hbar$$
+
+Notice that for the ground state ($n=0$), this reduces to the minimum uncertainty product $\frac{\hbar}{2}$.",3.5,Medium,active
+11,MCQ,CSIR NET,Quantum Mechanics,One-Dimensional Bound & Unbound States,Half Infinite Well,Asymmetric Infinite Well,"A particle of mass $m$ moves in a semi-infinite potential well defined by $V(x) = \infty$ for $x \le 0$ and $V(x) = 0$ for $0 < x < a$, with $V(x) = \infty$ for $x \ge a$. What are the allowed energy eigenvalues $E_n$ for this system?","$\frac{n^2 \pi^2 \hbar^2}{2m a^2}, \quad n = 1, 2, 3, \dots$","$\frac{(2n-1)^2 \pi^2 \hbar^2}{8m a^2}, \quad n = 1, 2, 3, \dots$","$\frac{n^2 \pi^2 \hbar^2}{8m a^2}, \quad n = 1, 2, 3, \dots$","$\frac{(n+1/2)^2 \pi^2 \hbar^2}{2m a^2}, \quad n = 0, 1, 2, \dots$",A,"The potential is zero in $0 < x < a$ and infinite elsewhere, which is the standard 1D infinite square well of width $a$.
+
+Boundary conditions require $\psi(0) = 0$ and $\psi(a) = 0$.
+
+The general solution inside the well is $\psi(x) = A \sin(kx) + B \cos(kx)$.
+
+1. $\psi(0) = 0 \implies B = 0$.
+2. $\psi(a) = 0 \implies \sin(ka) = 0 \implies ka = n\pi$ for $n = 1, 2, 3, \dots$
+
+Solving for energy $E_n$:
+
+$$E_n = \frac{\hbar^2 k^2}{2m} = \frac{n^2 \pi^2 \hbar^2}{2m a^2}, \quad n = 1, 2, 3, \dots$$",3.5,Easy,active
+12,MCQ,CSIR NET,Quantum Mechanics,One-Dimensional Bound & Unbound States,Harmonic Oscillator,Time Evolution of Expectation Values,"A particle of mass $m$ in a 1D harmonic oscillator potential $V(x) = \frac{1}{2}m\omega^2 x^2$ is prepared in a linear combination of the ground state $|0\rangle$ and first excited state $|1\rangle$: $|\Psi(0)\rangle = \frac{1}{\sqrt{2}}|0\rangle + \frac{1}{\sqrt{2}}|1\rangle$. What is the expectation value of position $\langle x \rangle(t)$ at time $t$?","$\sqrt{\frac{\hbar}{2m\omega}} \cos(\omega t)$","$\sqrt{\frac{\hbar}{m\omega}} \cos(\omega t)$","$\sqrt{\frac{2\hbar}{m\omega}} \sin(\omega t)$","$\sqrt{\frac{\hbar}{2m\omega}} \cos(2\omega t)$",B,"The time-dependent state vector is:
+
+$$|\Psi(t)\rangle = \frac{1}{\sqrt{2}} e^{-i E_0 t / \hbar} |0\rangle + \frac{1}{\sqrt{2}} e^{-i E_1 t / \hbar} |1\rangle$$
+
+The energy difference is $E_1 - E_0 = \hbar\omega$.
+
+Computing the expectation value $\langle \Psi(t) | \hat{x} | \Psi(t) \rangle$:
+
+$$\langle x \rangle(t) = \frac{1}{2} \langle 0 | \hat{x} | 0 \rangle + \frac{1}{2} \langle 1 | \hat{x} | 1 \rangle + \frac{1}{2} e^{-i(E_1 - E_0)t/\hbar} \langle 0 | \hat{x} | 1 \rangle + \frac{1}{2} e^{i(E_1 - E_0)t/\hbar} \langle 1 | \hat{x} | 0 \rangle$$
+
+Using $\hat{x} = \sqrt{\frac{\hbar}{2m\omega}}(\hat{a} + \hat{a}^\dagger)$:
+1. $\langle 0 | \hat{x} | 0 \rangle = \langle 1 | \hat{x} | 1 \rangle = 0$
+2. $\langle 0 | \hat{x} | 1 \rangle = \sqrt{\frac{\hbar}{2m\omega}} = \langle 1 | \hat{x} | 0 \rangle$
+
+Substituting these values into the equation:
+
+$$\langle x \rangle(t) = \frac{1}{2} \sqrt{\frac{\hbar}{2m\omega}} \left( e^{-i\omega t} + e^{i\omega t} \right) = \sqrt{\frac{\hbar}{2m\omega}} \cos(\omega t)$$",3.5,Medium,active
+13,MCQ,CSIR NET,Quantum Mechanics,One-Dimensional Bound & Unbound States,Potential Step & Barriers,Tunneling Probability,"A particle of mass $m$ and energy $E$ encounters a rectangular potential barrier of height $V_0$ ($V_0 > E$) and width $a$. In the limit of a high and wide barrier ($\kappa a \gg 1$, where $\kappa = \sqrt{2m(V_0 - E)}/\hbar$), what is the transmission probability $T$?","$16 \frac{E}{V_0} \left(1 - \frac{E}{V_0}\right) e^{-2\kappa a}$","$4 \frac{E}{V_0} e^{-2\kappa a}$","$e^{-2\kappa a}$","$16 \left(1 - \frac{E}{V_0}\right) e^{-\kappa a}$",A,"The exact transmission probability through a rectangular potential barrier for $E < V_0$ is given by:
+
+$$T = \frac{1}{1 + \frac{V_0^2}{4E(V_0 - E)} \sinh^2(\kappa a)}$$
+
+In the limit $\kappa a \gg 1$, $\sinh(\kappa a) \approx \frac{1}{2} e^{\kappa a}$, so $\sinh^2(\kappa a) \approx \frac{1}{4} e^{2\kappa a} \gg 1$:
+
+$$T \approx \frac{1}{\frac{V_0^2}{16 E (V_0 - E)} e^{2\kappa a}} = 16 \frac{E(V_0 - E)}{V_0^2} e^{-2\kappa a} = 16 \frac{E}{V_0} \left(1 - \frac{E}{V_0}\right) e^{-2\kappa a}$$",3.5,Medium,active
+14,MCQ,CSIR NET,Quantum Mechanics,One-Dimensional Bound & Unbound States,Periodic Potential,Kronig-Penney Model,"In the Kronig-Penney model with attractive delta-function potentials $V(x) = -\alpha \sum_{n=-\infty}^{\infty} \delta(x - n a)$, what condition determines the allowed energy bands for $E > 0$ (with $k = \sqrt{2mE}/\hbar$ and crystal momentum $K$)?","$\cos(Ka) = \cos(ka) - \frac{m\alpha}{\hbar^2 k} \sin(ka)$","$\cos(Ka) = \cos(ka) + \frac{m\alpha}{\hbar^2 k} \sin(ka)$","$\sin(Ka) = \sin(ka) - \frac{m\alpha}{\hbar^2 k} \cos(ka)$","$\cos(Ka) = \frac{m\alpha}{\hbar^2 k} \cos(ka)$",A,"For periodic delta potentials $V(x) = -\alpha \sum_n \delta(x - na)$, Bloch's theorem states $\psi(x + a) = e^{i Ka} \psi(x)$.
+
+Applying the boundary conditions at $x = 0$ (continuity of wavefunction and discontinuity of derivative proportional to potential strength $-\alpha$):
+
+1. $\psi(0^+) = \psi(0^-)$
+2. $\psi'(0^+) - \psi'(0^-) = -\frac{2m\alpha}{\hbar^2} \psi(0)$
+
+Solving the system of linear equations for coefficients yields the standard dispersion relation for a delta comb:
+
+$$\cos(Ka) = \cos(ka) - \frac{m\alpha}{\hbar^2 k} \sin(ka)$$
+
+Allowed bands occur where the right-hand side has a magnitude less than or equal to $1$.",5.0,Hard,active
+15,MCQ,CSIR NET,Quantum Mechanics,One-Dimensional Bound & Unbound States,Infinite Potential Well,Superposition State Properties,"A particle of mass $m$ is in an infinite square well of width $a$ ($0 \le x \le a$). At $t=0$, its state is $\Psi(x,0) = A \left[ \sin\left(\frac{\pi x}{a}\right) + \sin\left(\frac{3\pi x}{a}\right) \right]$. What is the normalization constant $A$ and the expectation value of energy $\langle E \rangle$?","$A = \frac{1}{\sqrt{a}}, \quad \langle E \rangle = \frac{5\pi^2 \hbar^2}{2m a^2}$","$A = \sqrt{\frac{2}{a}}, \quad \langle E \rangle = \frac{5\pi^2 \hbar^2}{m a^2}$","$A = \frac{1}{\sqrt{a}}, \quad \langle E \rangle = \frac{10\pi^2 \hbar^2}{2m a^2}$","$A = \sqrt{\frac{1}{2a}}, \quad \langle E \rangle = \frac{2.5\pi^2 \hbar^2}{m a^2}$",A,"Expressing $\Psi(x,0)$ in terms of normalized stationary states $\psi_n(x) = \sqrt{\frac{2}{a}} \sin\left(\frac{n\pi x}{a}\right)$:
+
+$$\Psi(x,0) = A \sqrt{\frac{a}{2}} \psi_1(x) + A \sqrt{\frac{a}{2}} \psi_3(x)$$
+
+1. Normalization condition:
+
+$$|c_1|^2 + |c_3|^2 = 1 \implies \left|A \sqrt{\frac{a}{2}}\right|^2 + \left|A \sqrt{\frac{a}{2}}\right|^2 = 1 \implies A^2 a = 1 \implies A = \frac{1}{\sqrt{a}}$$
+
+Thus $c_1 = \frac{1}{\sqrt{2}}$ and $c_3 = \frac{1}{\sqrt{2}}$.
+
+2. Expectation value of energy:
+
+$$\langle E \rangle = |c_1|^2 E_1 + |c_3|^2 E_3 = \frac{1}{2} E_1 + \frac{1}{2} E_3$$
+
+Since $E_n = n^2 E_1$ with $E_1 = \frac{\pi^2 \hbar^2}{2m a^2}$:
+
+$$\langle E \rangle = \frac{1}{2} E_1 + \frac{1}{2} (9 E_1) = 5 E_1 = \frac{5\pi^2 \hbar^2}{2m a^2}$$",5.0,Hard,active
+16,MCQ,CSIR NET,Quantum Mechanics,One-Dimensional Bound & Unbound States,Harmonic Oscillator,Anharmonic Oscillator,"A particle of mass $m$ moves in an asymmetric potential $V(x) = \frac{1}{2} m \omega^2 x^2$ for $x > 0$ and $V(x) = \infty$ for $x \le 0$. What are the energy eigenvalues $E_n$ for this truncated harmonic oscillator?","$\left(2n + \frac{3}{2}\right)\hbar\omega, \quad n = 0, 1, 2, \dots$","$\left(n + \frac{1}{2}\right)\hbar\omega, \quad n = 0, 1, 2, \dots$","$\left(2n + \frac{1}{2}\right)\hbar\omega, \quad n = 0, 1, 2, \dots$","$(n + 1)\hbar\omega, \quad n = 0, 1, 2, \dots$",A,"For the truncated potential ($V(x) = \infty$ for $x \le 0$), the wavefunctions must vanish at $x = 0$, i.e., $\psi(0) = 0$.
+
+The solutions must correspond to the odd-parity wavefunctions of the full 1D simple harmonic oscillator, as only the odd states satisfy $\psi_{full}(0) = 0$.
+
+The energy levels of the full harmonic oscillator are $E_k = \left(k + \frac{1}{2}\right)\hbar\omega$ for $k = 0, 1, 2, 3, \dots$
+
+Selecting only the odd quantum numbers $k = 2n + 1$ (where $n = 0, 1, 2, \dots$):
+
+$$E_n = \left((2n + 1) + \frac{1}{2}\right)\hbar\omega = \left(2n + \frac{3}{2}\right)\hbar\omega, \quad n = 0, 1, 2, \dots$$
+
+The ground state energy of this system is $E_0 = \frac{3}{2}\hbar\omega$.",3.5,Medium,active
+17,MCQ,CSIR NET,Quantum Mechanics,One-Dimensional Bound & Unbound States,Infinite Potential Well,Dipole Matrix Element,"A particle of mass $m$ and charge $q$ is confined in an infinite square well extending from $x = -a/2$ to $x = a/2$. What is the electric transition dipole matrix element $x_{mn} = \langle m | x | n \rangle$ between states of the same parity?","$0$","$\frac{8a}{\pi^2 \left(m^2 - n^2\right)}$","$\frac{4a}{\pi^2 \left(m^2 - n^2\right)^2}$","$\frac{a}{2}$",A,"For a symmetric well centered at the origin ($-a/2 \le x \le a/2$):
+1. States with odd $n, m$ are even parity functions ($\cos$).
+2. States with even $n, m$ are odd parity functions ($\sin$).
+
+The integrand for $x_{mn}$ is given by:
+
+$$x_{mn} = \int_{-a/2}^{a/2} \psi_m^*(x) \, x \, \psi_n(x) \, dx$$
+
+If states $|m\rangle$ and $|n\rangle$ have the same parity (both even or both odd), the product $\psi_m^*(x) \psi_n(x)$ is an EVEN function of $x$. 
+
+Since the position operator $x$ is an ODD function, the total integrand $\psi_m^*(x) \, x \, \psi_n(x)$ is an ODD function over the symmetric interval $[-a/2, a/2]$.
+
+Thus, the integral evaluates strictly to zero: $x_{mn} = 0$.",3.5,Easy,active
+18,MCQ,CSIR NET,Quantum Mechanics,One-Dimensional Bound & Unbound States,Potential Step & Barriers,Reflection at a Step,"A beam of particles of energy $E$ moves from left to right and encounters a potential step $V(x) = 0$ for $x < 0$ and $V(x) = V_0$ for $x > 0$. If $E < V_0$, what is the magnitude of the reflection coefficient $R$?","$1$","$\frac{V_0 - E}{V_0 + E}$","$\exp\left(-2\sqrt{\frac{2m(V_0 - E)}{\hbar^2}}\right)$","$0$",A,"When $E < V_0$, the particle does not have enough energy to propagate classically in Region II ($x > 0$).
+
+The wave vectors are:
+* Region I ($x < 0$): $k = \frac{\sqrt{2mE}}{\hbar}$ (Real)
+* Region II ($x > 0$): $\kappa = \frac{\sqrt{2m(V_0 - E)}}{\hbar}$ (Real decay constant)
+
+The reflection probability amplitude is:
+
+$$R_A = \frac{k - i\kappa}{k + i\kappa}$$
+
+Since $k$ and $\kappa$ are real, the numerator is the complex conjugate of the denominator:
+
+$$R_A = \frac{k - i\kappa}{k + i\kappa} = e^{-2i\theta}, \quad \text{where } \theta = \arctan\left(\frac{\kappa}{k}\right)$$
+
+The reflection coefficient is the absolute square of $R_A$:
+
+$$R = |R_A|^2 = \left|e^{-2i\theta}\right|^2 = 1$$
+
+All incident particles are eventually reflected back into Region I, although there is a non-zero evanescent probability density in Region II.",3.5,Medium,active
+19,MCQ,CSIR NET,Quantum Mechanics,One-Dimensional Bound & Unbound States,Harmonic Oscillator,Uncertainty in Excited States,"For a 1D harmonic oscillator in the $n$-th energy state $|n\rangle$, what is the value of $\langle n | \hat{p}^2 | n \rangle$?","$m \hbar \omega \left(n + \frac{1}{2}\right)$","$\frac{m \hbar \omega}{2} \left(n + \frac{1}{2}\right)$","$\frac{\hbar}{2m\omega} \left(n + \frac{1}{2}\right)$","$\hbar \omega \left(n + \frac{1}{2}\right)$",A,"By the Quantum Virial Theorem for a harmonic oscillator ($V(x) = \frac{1}{2}m\omega^2 x^2$):
+
+$$\langle T \rangle = \langle V \rangle = \frac{E_n}{2}$$
+
+The expectation value of kinetic energy in state $|n\rangle$ is:
+
+$$\langle T \rangle = \frac{\langle p^2 \rangle}{2m} = \frac{E_n}{2}$$
+
+Solving directly for $\langle p^2 \rangle$:
+
+$$\langle p^2 \rangle = m E_n$$
+
+Substituting $E_n = \left(n + \frac{1}{2}\right)\hbar\omega$:
+
+$$\langle n | \hat{p}^2 | n \rangle = m \hbar \omega \left(n + \frac{1}{2}\right)$$",3.5,Easy,active
+20,MCQ,CSIR NET,Quantum Mechanics,One-Dimensional Bound & Unbound States,Delta Potential Well,Unbound States (Scattering),"A particle of mass $m$ and energy $E > 0$ is scattered by a 1D repulsive delta potential $V(x) = g \delta(x)$, where $g > 0$. What is the transmission coefficient $T$ as a function of wavenumber $k = \frac{\sqrt{2mE}}{\hbar}$?","$\frac{1}{1 + \left(\frac{mg}{\hbar^2 k}\right)^2}$","$\frac{1}{1 + \frac{mg}{\hbar^2 k}}$","$\frac{\left(\frac{mg}{\hbar^2 k}\right)^2}{1 + \left(\frac{mg}{\hbar^2 k}\right)^2}$","$\frac{1}{1 + \frac{2mg}{\hbar^2 k}}$",A,"For $V(x) = g\delta(x)$, the wavefunction is:
+* $x < 0$: $\psi(x) = e^{ikx} + R_A e^{-ikx}$
+* $x > 0$: $\psi(x) = T_A e^{ikx}$
+
+Applying boundary conditions at $x = 0$:
+1. Continuity of $\psi$: $1 + R_A = T_A$
+2. Derivative discontinuity:
+
+$$\left.\frac{d\psi}{dx}\right|_{0^+} - \left.\frac{d\psi}{dx}\right|_{0^-} = \frac{2mg}{\hbar^2} \psi(0)$$
+
+$$ik T_A - ik(1 - R_A) = \frac{2mg}{\hbar^2} T_A \implies ik(2T_A - 2) = \frac{2mg}{\hbar^2} T_A$$
+
+Solving for transmission amplitude $T_A$:
+
+$$T_A = \frac{1}{1 - \frac{img}{\hbar^2 k}}$$
+
+The transmission probability $T$ is:
+
+$$T = |T_A|^2 = \frac{1}{\left|1 - \frac{img}{\hbar^2 k}\right|^2} = \frac{1}{1 + \left(\frac{mg}{\hbar^2 k}\right)^2}$$",5.0,Hard,active
+21,MCQ,CSIR NET,Quantum Mechanics,One-Dimensional Bound & Unbound States,Infinite Potential Well,Momentum Probability Distribution,"A particle of mass $m$ is in the ground state of an infinite square well of width $a$ ($0 \le x \le a$). What is the probability density $\Phi(p)|^2$ of measuring momentum $p$?","$\frac{8\pi^2 a}{\hbar \left(\pi^2 - \frac{p^2 a^2}{\hbar^2}\right)^2} \cos^2\left(\frac{pa}{2\hbar}\right)$","$\frac{2a}{\pi^2 \hbar} \cos^2\left(\frac{pa}{2\hbar}\right)$","$\frac{8\pi^2 a}{\hbar \left(\pi^2 + \frac{p^2 a^2}{\hbar^2}\right)^2} \sin^2\left(\frac{pa}{2\hbar}\right)$","$\frac{4a}{\pi^2 \hbar} \sin^2\left(\frac{pa}{2\hbar}\right)$",A,"The ground state wavefunction in position space is:
+
+$$\psi_1(x) = \sqrt{\frac{2}{a}} \sin\left(\frac{\pi x}{a}\right) \quad \text{for } 0 \le x \le a$$
+
+The momentum space wavefunction $\phi(p)$ is the Fourier transform:
+
+$$\phi(p) = \frac{1}{\sqrt{2\pi\hbar}} \int_0^a \sqrt{\frac{2}{a}} \sin\left(\frac{\pi x}{a}\right) e^{-ipx/\hbar} dx$$
+
+Using Euler's identity $\sin\theta = \frac{e^{i\theta} - e^{-i\theta}}{2i}$ and integrating:
+
+$$\phi(p) = \frac{\sqrt{a\pi}}{\hbar} \frac{e^{-ip a / 2\hbar} \cos\left(\frac{pa}{2\hbar}\right)}{\left(\frac{\pi}{2}\right)^2 - \left(\frac{pa}{2\hbar}\right)^2}$$
+
+Taking the square modulus $|\phi(p)|^2$:
+
+$$|\phi(p)|^2 = \frac{8\pi^2 a}{\hbar \left(\pi^2 - \frac{p^2 a^2}{\hbar^2}\right)^2} \cos^2\left(\frac{pa}{2\hbar}\right)$$",5.0,Hard,active
+22,MCQ,CSIR NET,Quantum Mechanics,One-Dimensional Bound & Unbound States,Harmonic Oscillator,Wavefunction Parity,"For a 1D harmonic oscillator in state $|n\rangle$, under what condition is the wavefunction $\psi_n(x)$ an ODD function of position $x$?","When $n$ is an odd integer ($n = 1, 3, 5, \dots$)","When $n$ is an even integer ($n = 0, 2, 4, \dots$)","For all values of $n$","For no values of $n$ (it is always even)",A,"The wavefunctions of a 1D simple harmonic oscillator are given by:
+
+$$\psi_n(x) = \left(\frac{m\omega}{\pi\hbar}\right)^{1/4} \frac{1}{\sqrt{2^n n!}} H_n(\xi) e^{-\xi^2/2}$$
+
+where $\xi = \sqrt{\frac{m\omega}{\hbar}} x$ and $H_n(\xi)$ is the $n$-th Hermite polynomial.
+
+The parity of Hermite polynomials satisfies $H_n(-\xi) = (-1)^n H_n(\xi)$.
+Since the Gaussian term $e^{-\xi^2/2}$ is strictly even:
+
+$$\psi_n(-x) = (-1)^n \psi_n(x)$$
+
+Therefore, when $n$ is odd ($n = 1, 3, 5, \dots$), $(-1)^n = -1$, making $\psi_n(x)$ an odd function.",3.5,Easy,active
+23,MCQ,CSIR NET,Quantum Mechanics,One-Dimensional Bound & Unbound States,Potential Step & Barriers,Symmetric Double Well,"A particle moves in a symmetric double-well potential $V(x)$ with two deep minima separated by a high barrier. If $E_1$ and $E_2$ are the energies of the ground state (even parity) and first excited state (odd parity), what physical phenomenon occurs when the system is initially localized in one well?","Quantum tunneling back and forth between wells with oscillation frequency $\omega = \frac{E_2 - E_1}{\hbar}$","The particle stays permanently trapped in the initial well.","The particle immediately decays into a continuous spectrum.","The particle remains in a stationary state with energy $\frac{E_1 + E_2}{2}$.",A,"A state localized in the left well at $t=0$ can be represented as a superposition of the even ground state $\psi_1$ and odd first excited state $\psi_2$:
+
+$$\Psi(x, 0) = \frac{1}{\sqrt{2}} (\psi_1(x) + \psi_2(x))$$
+
+As time evolves:
+
+$$\Psi(x, t) = \frac{1}{\sqrt{2}} \left( e^{-i E_1 t / \hbar} \psi_1(x) + e^{-i E_2 t / \hbar} \psi_2(x) \right)$$
+
+The probability density oscillates between the left and right wells with an angular frequency:
+
+$$\omega_{tunneling} = \frac{E_2 - E_1}{\hbar}$$
+
+This energy splitting $\Delta E = E_2 - E_1$ arises directly from quantum tunneling through the central barrier.",3.5,Medium,active
+24,MCQ,CSIR NET,Quantum Mechanics,One-Dimensional Bound & Unbound States,Infinite Potential Well,Expansion of Wavefunction,"A particle in an infinite square well ($0 \le x \le a$) is prepared in the state $\psi(x) = C x(a - x)$ at $t=0$. What is the probability $P_1$ that a measurement of energy yields the ground state energy $E_1$?","$\frac{960}{\pi^6} \approx 0.9986$","$\frac{8}{\pi^2} \approx 0.8106$","$\frac{32}{\pi^4} \approx 0.3285$","$1.0$",A,"First, normalize $\psi(x) = C x(a - x)$:
+
+$$\int_0^a C^2 x^2 (a - x)^2 dx = C^2 \frac{a^5}{30} = 1 \implies C = \sqrt{\frac{30}{a^5}}$$
+
+The probability amplitude $c_1$ for the ground state $\psi_1(x) = \sqrt{\frac{2}{a}} \sin\left(\frac{\pi x}{a}\right)$ is:
+
+$$c_1 = \int_0^a \psi(x) \psi_1(x) dx = \sqrt{\frac{60}{a^6}} \int_0^a (a x - x^2) \sin\left(\frac{\pi x}{a}\right) dx$$
+
+Integrating by parts twice:
+
+$$c_1 = \sqrt{\frac{60}{a^6}} \left( \frac{4 a^3}{\pi^3} \right) = \frac{4\sqrt{60}}{\pi^3} = \frac{8\sqrt{15}}{\pi^3}$$
+
+The probability is $P_1 = |c_1|^2$:
+
+$$P_1 = \frac{64 \times 15}{\pi^6} = \frac{960}{\pi^6} \approx 0.9986$$",5.0,Hard,active
+25,MCQ,CSIR NET,Quantum Mechanics,One-Dimensional Bound & Unbound States,Harmonic Oscillator,Displaced Harmonic Oscillator,"A 1D harmonic oscillator of mass $m$ and frequency $\omega$ is subjected to a constant electric field $F$, adding a interaction term $V_{int} = -q F x$ to the potential. What are the new exact energy eigenvalues $E_n'$ of the system?","$\left(n + \frac{1}{2}\right)\hbar\omega - \frac{q^2 F^2}{2m\omega^2}$","$\left(n + \frac{1}{2}\right)\hbar\omega + \frac{q^2 F^2}{2m\omega^2}$","$\left(n + \frac{1}{2}\right)\hbar\omega - \frac{q F}{\sqrt{m\omega}}$","$n\hbar\omega - \frac{q^2 F^2}{2m\omega^2}$",A,"The total potential is:
+
+$$V(x) = \frac{1}{2} m \omega^2 x^2 - q F x$$
+
+Completing the square:
+
+$$V(x) = \frac{1}{2} m \omega^2 \left( x^2 - \frac{2 q F}{m \omega^2} x + \frac{q^2 F^2}{m^2 \omega^4} \right) - \frac{q^2 F^2}{2 m \omega^2} = \frac{1}{2} m \omega^2 \left( x - \frac{q F}{m \omega^2} \right)^2 - \frac{q^2 F^2}{2 m \omega^2}$$
+
+Defining shifted coordinate $x' = x - \frac{q F}{m \omega^2}$, the Hamiltonian becomes a standard harmonic oscillator in $x'$ with a constant downward energy shift:
+
+$$H = \frac{p^2}{2m} + \frac{1}{2} m \omega^2 (x')^2 - \frac{q^2 F^2}{2m\omega^2}$$
+
+Thus, the exact energy eigenvalues are:
+
+$$E_n' = \left(n + \frac{1}{2}\right)\hbar\omega - \frac{q^2 F^2}{2m\omega^2}$$",3.5,Medium,active

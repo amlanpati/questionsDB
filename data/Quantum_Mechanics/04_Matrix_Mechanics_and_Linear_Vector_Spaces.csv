@@ -1,0 +1,309 @@
+id,type,tags,subject,chapter,topic,sub_topic,content,option_A,option_B,option_C,option_D,correct_option,explanation,marks,difficulty,status
+1,MCQ,CSIR NET,Quantum Mechanics,Matrix Mechanics & Linear Vector Spaces,Dirac Bra-Ket Notation,Inner and Outer Products,"Let $|u\rangle = \begin{pmatrix} 1 \\ i \end{pmatrix}$ and $|v\rangle = \begin{pmatrix} 2 \\ 1 \end{pmatrix}$ be two state vectors in a 2D Hilbert space. What is the outer product operator $|u\rangle \langle v|$?","$\begin{pmatrix} 2 & 1 \\ 2i & i \end{pmatrix}$","$\begin{pmatrix} 2 & -i \\ 1 & i \end{pmatrix}$","$\begin{pmatrix} 2 & 1 \\ -2i & -i \end{pmatrix}$","$\begin{pmatrix} 2 & 2i \\ 1 & i \end{pmatrix}$",A,"The dual bra vector $\langle v|$ is the conjugate transpose of $|v\rangle$:
+
+$$\langle v| = |v\rangle^\dagger = \begin{pmatrix} 2 & 1 \end{pmatrix}$$
+
+The outer product operator $|u\rangle \langle v|$ is computed via matrix multiplication:
+
+$$|u\rangle \langle v| = \begin{pmatrix} 1 \\ i \end{pmatrix} \begin{pmatrix} 2 & 1 \end{pmatrix} = \begin{pmatrix} 1 \cdot 2 & 1 \cdot 1 \\ i \cdot 2 & i \cdot 1 \end{pmatrix} = \begin{pmatrix} 2 & 1 \\ 2i & i \end{pmatrix}$$",3.5,Easy,active
+2,MCQ,CSIR NET,Quantum Mechanics,Matrix Mechanics & Linear Vector Spaces,Eigenvalue Problems,Diagonalization,"A quantum system with Hamiltonian $H = \hbar \omega \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$ is prepared in state $|\psi(0)\rangle = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$. What are the eigenvalues of $H$, and what is the probability $P$ of finding the system in state $|\psi(0)\rangle$ at time $t$?","$0, 2\hbar\omega \text{ and } P(t) = \cos^2(\omega t)$","$0, \hbar\omega \text{ and } P(t) = \cos^2\left(\frac{\omega t}{2}\right)$","$\hbar\omega, 2\hbar\omega \text{ and } P(t) = \cos^2(\omega t)$","$0, 2\hbar\omega \text{ and } P(t) = \sin^2(\omega t)$",A,"1. Eigenvalues of $H/\hbar\omega = \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$:
+The characteristic equation is $(1-\lambda)^2 - 1 = 0 \implies \lambda^2 - 2\lambda = 0 \implies \lambda_1 = 0, \lambda_2 = 2$.
+Thus, $E_1 = 0$ and $E_2 = 2\hbar\omega$.
+
+2. Normalized eigenvectors:
+* For $E_1 = 0$: $|e_1\rangle = \frac{1}{\sqrt{2}} \begin{pmatrix} 1 \\ -1 \end{pmatrix}$
+* For $E_2 = 2\hbar\omega$: $|e_2\rangle = \frac{1}{\sqrt{2}} \begin{pmatrix} 1 \\ 1 \end{pmatrix}$
+
+3. Decomposing $|\psi(0)\rangle = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$:
+$$|\psi(0)\rangle = \frac{1}{\sqrt{2}}|e_1\rangle + \frac{1}{\sqrt{2}}|e_2\rangle$$
+
+4. Time evolution:
+$$|\psi(t)\rangle = \frac{1}{\sqrt{2}}|e_1\rangle + \frac{1}{\sqrt{2}} e^{-i 2\hbar\omega t / \hbar} |e_2\rangle = \frac{1}{\sqrt{2}}|e_1\rangle + \frac{1}{\sqrt{2}} e^{-2i\omega t} |e_2\rangle$$
+
+5. Overlap with $|\psi(0)\rangle$:
+$$\langle \psi(0) | \psi(t) \rangle = \frac{1}{2} + \frac{1}{2} e^{-2i\omega t} = e^{-i\omega t} \frac{e^{i\omega t} + e^{-i\omega t}}{2} = e^{-i\omega t} \cos(\omega t)$$
+
+$$P(t) = |\langle \psi(0) | \psi(t) \rangle|^2 = \cos^2(\omega t)$$",5.0,Hard,active
+3,MCQ,CSIR NET,Quantum Mechanics,Matrix Mechanics & Linear Vector Spaces,Hermitian Operators,Properties of Projection Operators,"Let $P_1$ and $P_2$ be two projection operators satisfying $P_1^\dagger = P_1, P_1^2 = P_1$ and $P_2^\dagger = P_2, P_2^2 = P_2$. Under what condition is the sum $P = P_1 + P_2$ also a projection operator?","$P_1 P_2 = P_2 P_1 = 0$ (Mutually orthogonal)","$P_1 P_2 = P_2 P_1 = I$","$P_1 = P_2$","$P_1 P_2 + P_2 P_1 = I$",A,"For $P = P_1 + P_2$ to be a projection operator, it must be idempotent ($P^2 = P$):
+
+$$P^2 = (P_1 + P_2)^2 = P_1^2 + P_2^2 + P_1 P_2 + P_2 P_1$$
+
+Since $P_1^2 = P_1$ and $P_2^2 = P_2$:
+
+$$P^2 = P_1 + P_2 + P_1 P_2 + P_2 P_1 = P + (P_1 P_2 + P_2 P_1)$$
+
+Thus, $P^2 = P$ requires $P_1 P_2 + P_2 P_1 = 0$.
+
+Multiplying from the left by $P_1$:
+$$P_1^2 P_2 + P_1 P_2 P_1 = 0 \implies P_1 P_2 + P_1 P_2 P_1 = 0$$
+
+Multiplying from the right by $P_2$:
+$$P_1 P_2^2 + P_1 P_2 P_1 P_2 = 0 \implies P_1 P_2 + P_1 P_2 P_1 P_2 = 0$$
+
+Taking the trace or evaluating properties yields $P_1 P_2 = P_2 P_1 = 0$. That is, the projection subspaces must be orthogonal.",3.5,Medium,active
+4,MCQ,CSIR NET,Quantum Mechanics,Matrix Mechanics & Linear Vector Spaces,Unitary Transformations,Unitary Operators,"An operator $U$ is defined by $U = e^{i \alpha A}$, where $\alpha$ is a real number and $A$ is a linear operator. Which property must operator $A$ satisfy for $U$ to be a unitary operator?","$A$ must be Hermitian ($A^\dagger = A$)","$A$ must be Anti-Hermitian ($A^\dagger = -A$)","$A$ must be Unitary ($A^\dagger A = I$)","$A$ must be Nilpotent ($A^2 = 0$)",A,"An operator $U$ is unitary if $U^\dagger U = U U^\dagger = I$.
+
+Taking the Hermitian conjugate of $U = e^{i \alpha A}$ (where $\alpha \in \mathbb{R}$):
+
+$$U^\dagger = \left(e^{i \alpha A}\right)^\dagger = e^{-i \alpha A^\dagger}$$
+
+Evaluating the product $U^\dagger U$:
+
+$$U^\dagger U = e^{-i \alpha A^\dagger} e^{i \alpha A}$$
+
+For $U^\dagger U = I = e^0$, we require:
+
+$$-i \alpha A^\dagger + i \alpha A = 0 \implies i \alpha (A - A^\dagger) = 0 \implies A^\dagger = A$$
+
+Therefore, $A$ must be a Hermitian operator.",3.5,Easy,active
+5,MCQ,CSIR NET,Quantum Mechanics,Matrix Mechanics & Linear Vector Spaces,Trace & Determinant,Trace Invariance,"If $A$ and $B$ are two $N \times N$ matrices representing quantum operators, what is the value of the trace of their commutator $\text{Tr}([A, B])$?","$0$","$\text{Tr}(A)\text{Tr}(B)$","$\text{Tr}(A) - \text{Tr}(B)$","$N \hbar$",A,"The trace function possesses cyclic invariance: $\text{Tr}(A B) = \text{Tr}(B A)$ for any finite-dimensional square matrices $A$ and $B$.
+
+Evaluating the trace of the commutator $[A, B] = A B - B A$:
+
+$$\text{Tr}([A, B]) = \text{Tr}(A B - B A) = \text{Tr}(A B) - \text{Tr}(B A)$$
+
+Using cyclic invariance $\text{Tr}(B A) = \text{Tr}(A B)$:
+
+$$\text{Tr}([A, B]) = \text{Tr}(A B) - \text{Tr}(A B) = 0$$
+
+(Note: This implies that the canonical commutation relation $[x, p] = i\hbar I$ cannot be represented by finite-dimensional matrices, because $\text{Tr}(i\hbar I) = i\hbar N \neq 0$).",3.5,Medium,active
+6,MCQ,CSIR NET,Quantum Mechanics,Matrix Mechanics & Linear Vector Spaces,Pauli Spin Matrices,Algebraic Properties,"Let $\sigma_x, \sigma_y, \sigma_z$ be the standard $2 \times 2$ Pauli matrices. What is the value of the matrix expression $(\vec{\sigma} \cdot \vec{A})(\vec{\sigma} \cdot \vec{B})$, where $\vec{A}$ and $\vec{B}$ are 3D vector operators that commute with $\vec{\sigma}$?","$(\vec{A} \cdot \vec{B}) I + i \vec{\sigma} \cdot (\vec{A} \times \vec{B})$","$(\vec{A} \cdot \vec{B}) I - i \vec{\sigma} \cdot (\vec{A} \times \vec{B})$","$(\vec{A} \times \vec{B}) I + i \vec{\sigma} \cdot (\vec{A} \cdot \vec{B})$","$\vec{\sigma} \cdot (\vec{A} \times \vec{B})$",A,"Using Einstein summation notation and the identity $\sigma_i \sigma_j = \delta_{ij} I + i \epsilon_{ijk} \sigma_k$:
+
+$$(\vec{\sigma} \cdot \vec{A})(\vec{\sigma} \cdot \vec{B}) = (\sigma_i A_i)(\sigma_j B_j) = \sigma_i \sigma_j A_i B_j$$
+
+Substituting the Pauli matrix product identity:
+
+$$= (\delta_{ij} I + i \epsilon_{ijk} \sigma_k) A_i B_j = \delta_{ij} A_i B_j I + i \sigma_k \epsilon_{ijk} A_i B_j$$
+
+$$= (A_i B_i) I + i \sigma_k (\vec{A} \times \vec{B})_k = (\vec{A} \cdot \vec{B}) I + i \vec{\sigma} \cdot (\vec{A} \times \vec{B})$$
+
+This fundamental identity is widely used in spin-orbit coupling and relativistic Dirac theory.",3.5,Medium,active
+7,MCQ,CSIR NET,Quantum Mechanics,Matrix Mechanics & Linear Vector Spaces,Dirac Bra-Ket Notation,Gram-Schmidt Orthogonalization,"Two non-orthogonal state vectors in a 2D Hilbert space are given by $|u_1\rangle = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$ and $|u_2\rangle = \begin{pmatrix} 1 \\ 1 \end{pmatrix}$. Applying the Gram-Schmidt process, what is the normalized vector $|v_2\rangle$ orthogonal to $|u_1\rangle$?","$\begin{pmatrix} 0 \\ 1 \end{pmatrix}$","$\frac{1}{\sqrt{2}} \begin{pmatrix} 1 \\ 1 \end{pmatrix}$","$\begin{pmatrix} 0 \\ -1 \end{pmatrix}$","$\frac{1}{\sqrt{2}} \begin{pmatrix} -1 \\ 1 \end{pmatrix}$",A,"1. First normalized vector:
+
+$$|e_1\rangle = \frac{|u_1\rangle}{\sqrt{\langle u_1 | u_1 \rangle}} = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$$
+
+2. Unnormalized orthogonal vector $|v_2'\rangle$:
+
+$$|v_2'\rangle = |u_2\rangle - \langle e_1 | u_2 \rangle |e_1\rangle$$
+
+Computing overlap $\langle e_1 | u_2 \rangle = \begin{pmatrix} 1 & 0 \end{pmatrix} \begin{pmatrix} 1 \\ 1 \end{pmatrix} = 1$:
+
+$$|v_2'\rangle = \begin{pmatrix} 1 \\ 1 \end{pmatrix} - 1 \begin{pmatrix} 1 \\ 0 \end{pmatrix} = \begin{pmatrix} 0 \\ 1 \end{pmatrix}$$
+
+3. Normalizing $|v_2'\rangle$:
+
+$$\langle v_2' | v_2' \rangle = 0^2 + 1^2 = 1 \implies |v_2\rangle = \begin{pmatrix} 0 \\ 1 \end{pmatrix}$$",3.5,Easy,active
+8,MCQ,CSIR NET,Quantum Mechanics,Matrix Mechanics & Linear Vector Spaces,Eigenvalue Problems,Matrix Representation,"A Hamiltonian in a 3D orthonormal basis is represented by $H = E_0 \begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix}$. What are the energy eigenvalues of this system?","$0, \sqrt{2}E_0, -\sqrt{2}E_0$","$0, E_0, -E_0$","$E_0, 2E_0, -2E_0$","$0, \frac{E_0}{\sqrt{2}}, -\frac{E_0}{\sqrt{2}}$",A,"To find the eigenvalues, solve the characteristic equation $\det(H - \lambda I) = 0$:
+
+$$\begin{vmatrix} -\lambda & E_0 & 0 \\ E_0 & -\lambda & E_0 \\ 0 & E_0 & -\lambda \end{vmatrix} = 0$$
+
+Expanding along the first row:
+
+$$-\lambda \left((-\lambda)(-\lambda) - E_0^2\right) - E_0 \left(E_0(-\lambda) - 0\right) = 0$$
+
+$$-\lambda (\lambda^2 - E_0^2) + E_0^2 \lambda = 0 \implies -\lambda^3 + E_0^2 \lambda + E_0^2 \lambda = 0$$
+
+$$-\lambda^3 + 2 E_0^2 \lambda = 0 \implies \lambda (\lambda^2 - 2 E_0^2) = 0$$
+
+Solving for $\lambda$:
+
+$$\lambda_1 = 0, \quad \lambda_2 = \sqrt{2} E_0, \quad \lambda_3 = -\sqrt{2} E_0$$",3.5,Medium,active
+9,MCQ,CSIR NET,Quantum Mechanics,Matrix Mechanics & Linear Vector Spaces,Hermitian Operators,Expectation Value and Completeness,"An operator $\hat{A}$ has normalized eigenvectors $|n\rangle$ with eigenvalues $a_n$. For a system prepared in state $|\psi\rangle$, what does the relation $\sum_n a_n |\langle n | \psi \rangle|^2$ represent?","The expectation value $\langle \hat{A} \rangle$ in state $|\psi\rangle$","The variance $(\Delta A)^2$ in state $|\psi\rangle$","The trace of operator $\hat{A}$","The probability amplitude of measuring eigenvalue $a_0$",A,"Using the completeness relation $\sum_n |n\rangle \langle n| = I$:
+
+The expectation value $\langle \hat{A} \rangle$ in state $|\psi\rangle$ is:
+
+$$\langle \hat{A} \rangle = \langle \psi | \hat{A} | \psi \rangle$$
+
+Inserting the completeness relation:
+
+$$\langle \hat{A} \rangle = \langle \psi | \hat{A} \left( \sum_n |n\rangle \langle n| \right) | \psi \rangle = \sum_n \langle \psi | \hat{A} | n \rangle \langle n | \psi \rangle$$
+
+Since $\hat{A}|n\rangle = a_n |n\rangle$:
+
+$$\langle \hat{A} \rangle = \sum_n a_n \langle \psi | n \rangle \langle n | \psi \rangle = \sum_n a_n |\langle n | \psi \rangle|^2$$
+
+Where $P_n = |\langle n | \psi \rangle|^2$ is the probability of obtaining outcome $a_n$.",3.5,Easy,active
+10,MCQ,CSIR NET,Quantum Mechanics,Matrix Mechanics & Linear Vector Spaces,Unitary Transformations,Basis Change,"Let $\{|e_i\rangle\}$ and $\{|e_i'\rangle\}$ be two orthonormal bases related by a unitary transformation $|e_i'\rangle = U |e_i\rangle$. If an operator $\hat{O}$ has matrix representation $M$ in the basis $\{|e_i\rangle\}$, what is its matrix representation $M'$ in the basis $\{|e_i'\rangle\}$?","$M' = U^\dagger M U$","$M' = U M U^\dagger$","$M' = U M U$","$M' = U^\dagger M U^\dagger$",A,"The matrix elements in the original basis are $M_{ij} = \langle e_i | \hat{O} | e_j \rangle$.
+
+In the transformed basis $\{|e_i'\rangle\}$, the matrix elements are:
+
+$$M'_{ij} = \langle e_i' | \hat{O} | e_j' \rangle$$
+
+Since $|e_i'\rangle = U |e_i\rangle \implies \langle e_i'| = \langle e_i| U^\dagger$:
+
+$$M'_{ij} = \langle e_i | U^\dagger \hat{O} U | e_j \rangle$$
+
+In matrix notation, this transformed matrix operator is given by:
+
+$$M' = U^\dagger M U$$",3.5,Medium,active
+11,MCQ,CSIR NET,Quantum Mechanics,Matrix Mechanics & Linear Vector Spaces,Pauli Spin Matrices,Exponentiation of Pauli Matrices,"Let $\vec{n} = (n_x, n_y, n_z)$ be a real three-dimensional unit vector and $\vec{\sigma} = (\sigma_x, \sigma_y, \sigma_z)$ be the vector of Pauli matrices. What is the explicit matrix expansion of $e^{i \theta (\vec{n} \cdot \vec{\sigma})}$ for a real angle $\theta$?","$(\cos\theta) I + i (\sin\theta) (\vec{n} \cdot \vec{\sigma})$","$(\cos\theta) I - i (\sin\theta) (\vec{n} \cdot \vec{\sigma})$","$(\sin\theta) I + i (\cos\theta) (\vec{n} \cdot \vec{\sigma})$","$e^{i\theta} (\vec{n} \cdot \vec{\sigma})$",A,"Since $\vec{n}$ is a unit vector ($\vec{n} \cdot \vec{n} = 1$), the identity $(\vec{n} \cdot \vec{\sigma})^2 = (\vec{n} \cdot \vec{n}) I = I$ holds.
+
+Expanding $e^{i \theta (\vec{n} \cdot \vec{\sigma})}$ in a Taylor series:
+
+$$e^{i \theta (\vec{n} \cdot \vec{\sigma})} = \sum_{k=0}^{\infty} \frac{(i\theta)^k}{k!} (\vec{n} \cdot \vec{\sigma})^k$$
+
+Separating into even and odd terms of the summation:
+
+$$= \sum_{m=0}^{\infty} \frac{(i\theta)^{2m}}{(2m)!} (\vec{n} \cdot \vec{\sigma})^{2m} + \sum_{m=0}^{\infty} \frac{(i\theta)^{2m+1}}{(2m+1)!} (\vec{n} \cdot \vec{\sigma})^{2m+1}$$
+
+Using $(\vec{n} \cdot \vec{\sigma})^{2m} = I$ and $(\vec{n} \cdot \vec{\sigma})^{2m+1} = (\vec{n} \cdot \vec{\sigma})$:
+
+$$= \left( \sum_{m=0}^{\infty} \frac{(-1)^m \theta^{2m}}{(2m)!} \right) I + i \left( \sum_{m=0}^{\infty} \frac{(-1)^m \theta^{2m+1}}{(2m+1)!} \right) (\vec{n} \cdot \vec{\sigma})$$
+
+$$= (\cos\theta) I + i (\sin\theta) (\vec{n} \cdot \vec{\sigma})$$",3.5,Medium,active
+12,MCQ,CSIR NET,Quantum Mechanics,Matrix Mechanics & Linear Vector Spaces,Dirac Bra-Ket Notation,Cauchy-Schwarz Inequality,"For any two normalized vectors $|\psi\rangle$ and $|\phi\rangle$ in a Hilbert space, what upper bound is imposed by the Cauchy-Schwarz inequality on the inner product magnitude $|\langle \psi | \phi \rangle|^2$?","$|\langle \psi | \phi \rangle|^2 \le 1$","$|\langle \psi | \phi \rangle|^2 \le \frac{1}{2}$","$|\langle \psi | \phi \rangle|^2 \le 2$","$|\langle \psi | \phi \rangle|^2 \le 0$",A,"The general Cauchy-Schwarz inequality in Hilbert space states:
+
+$$|\langle \psi | \phi \rangle|^2 \le \langle \psi | \psi \rangle \langle \phi | \phi \rangle$$
+
+For normalized states, $\langle \psi | \psi \rangle = 1$ and $\langle \phi | \phi \rangle = 1$.
+
+Substituting these values yields:
+
+$$|\langle \psi | \phi \rangle|^2 \le 1$$
+
+Equality holds if and only if $|\psi\rangle$ and $|\phi\rangle$ are linearly dependent.",3.5,Easy,active
+13,MCQ,CSIR NET,Quantum Mechanics,Matrix Mechanics & Linear Vector Spaces,Hermitian Operators,Commutation and Simultaneous Observables,"Let $A$ and $B$ be two $2 \times 2$ Hermitian matrices given by $A = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$ and $B = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$. Which of the following statements is true?","$A$ and $B$ anti-commute, so they cannot share a common set of eigenvectors.","$A$ and $B$ commute, so they share a complete set of eigenvectors.","$A$ and $B$ are identical operators under a phase transformation.","$A B = I$ (the identity matrix).",A,"Evaluating the commutators and anti-commutators:
+
+$$A B = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$$
+
+$$B A = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$$
+
+Computing the commutator $[A, B]$:
+
+$$[A, B] = A B - B A = \begin{pmatrix} 0 & 2 \\ -2 & 0 \end{pmatrix} \neq 0$$
+
+Computing the anti-commutator $\{A, B\}$:
+
+$$\{A, B\} = A B + B A = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}$$
+
+Since $A = \sigma_z$ and $B = \sigma_x$, they strictly anti-commute ($\{\sigma_z, \sigma_x\} = 0$) and do not commute. Consequently, they cannot be simultaneously diagonalized.",3.5,Easy,active
+14,MCQ,CSIR NET,Quantum Mechanics,Matrix Mechanics & Linear Vector Spaces,Eigenvalue Problems,Degenerate Eigenvalues,"A $3 \times 3$ matrix $M$ has eigenvalues $\lambda_1 = 2$, $\lambda_2 = 2$, and $\lambda_3 = -1$. What are the trace $\text{Tr}(M)$ and determinant $\det(M)$ of this matrix?","$\text{Tr}(M) = 3, \quad \det(M) = -4$","$\text{Tr}(M) = 4, \quad \det(M) = -4$","$\text{Tr}(M) = 3, \quad \det(M) = 4$","$\text{Tr}(M) = 2, \quad \det(M) = -2$",A,"For any linear operator represented by a matrix $M$:
+
+1. The trace is equal to the sum of its eigenvalues:
+
+$$\text{Tr}(M) = \sum_{i=1}^3 \lambda_i = 2 + 2 + (-1) = 3$$
+
+2. The determinant is equal to the product of its eigenvalues:
+
+$$\det(M) = \prod_{i=1}^3 \lambda_i = 2 \times 2 \times (-1) = -4$$",3.5,Easy,active
+15,MCQ,CSIR NET,Quantum Mechanics,Matrix Mechanics & Linear Vector Spaces,Projection Operators,Completeness in Matrix Basis,"Let $|e_1\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 1 \end{pmatrix}$ and $|e_2\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ -1 \end{pmatrix}$. What is the matrix representation of the completeness operator $\sum_{i=1}^2 |e_i\rangle \langle e_i|$?","$\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$","$\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$","$\frac{1}{2}\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$","$\begin{pmatrix} 1 & 1 \\ -1 & 1 \end{pmatrix}$",A,"Computing the outer products $|e_1\rangle \langle e_1|$ and $|e_2\rangle \langle e_2|$:
+
+1. $P_1 = |e_1\rangle \langle e_1| = \frac{1}{2} \begin{pmatrix} 1 \\ 1 \end{pmatrix} \begin{pmatrix} 1 & 1 \end{pmatrix} = \frac{1}{2} \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$
+
+2. $P_2 = |e_2\rangle \langle e_2| = \frac{1}{2} \begin{pmatrix} 1 \\ -1 \end{pmatrix} \begin{pmatrix} 1 & -1 \end{pmatrix} = \frac{1}{2} \begin{pmatrix} 1 & -1 \\ -1 & 1 \end{pmatrix}$
+
+Summing the two projection operators:
+
+$$P_1 + P_2 = \frac{1}{2} \begin{pmatrix} 1+1 & 1-1 \\ 1-1 & 1+1 \end{pmatrix} = \frac{1}{2} \begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} = I$$
+
+This explicitly confirms the completeness relation for an orthonormal basis.",3.5,Medium,active
+16,MCQ,CSIR NET,Quantum Mechanics,Matrix Mechanics & Linear Vector Spaces,Eigenvalue Problems,Diagonalization of 2x2 Matrix,"A quantum system is governed by the Hamiltonian matrix $H = \begin{pmatrix} E_0 & V \\ V & E_0 \end{pmatrix}$, where $E_0$ and $V$ are real constants. What are the normalized eigenvectors corresponding to its energy eigenvalues?","$|e_1\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 1 \end{pmatrix}$ for $E_0 + V$, and $|e_2\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ -1 \end{pmatrix}$ for $E_0 - V$","$|e_1\rangle = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$ for $E_0 + V$, and $|e_2\rangle = \begin{pmatrix} 0 \\ 1 \end{pmatrix}$ for $E_0 - V$","$|e_1\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ i \end{pmatrix}$ for $E_0 + V$, and $|e_2\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ -i \end{pmatrix}$ for $E_0 - V$","$|e_1\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 1 \end{pmatrix}$ for $E_0 - V$, and $|e_2\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ -1 \end{pmatrix}$ for $E_0 + V$",A,"To find the eigenvalues of $H$:
+
+$$\det\begin{pmatrix} E_0 - \lambda & V \\ V & E_0 - \lambda \end{pmatrix} = 0 \implies (E_0 - \lambda)^2 - V^2 = 0$$
+
+$$E_0 - \lambda = \pm V \implies \lambda_+ = E_0 + V, \quad \lambda_- = E_0 - V$$
+
+1. **For $\lambda_+ = E_0 + V$:**
+
+$$\begin{pmatrix} -V & V \\ V & -V \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} = 0 \implies -Vx + Vy = 0 \implies x = y$$
+
+Normalizing gives $|e_1\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 1 \end{pmatrix}$.
+
+2. **For $\lambda_- = E_0 - V$:**
+
+$$\begin{pmatrix} V & V \\ V & V \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} = 0 \implies Vx + Vy = 0 \implies x = -y$$
+
+Normalizing gives $|e_2\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ -1 \end{pmatrix}$.",3.5,Easy,active
+17,MCQ,CSIR NET,Quantum Mechanics,Matrix Mechanics & Linear Vector Spaces,Pauli Spin Matrices,Commutator with Orbital Angular Momentum,"Let $\vec{S} = \frac{\hbar}{2}\vec{\sigma}$ be the spin angular momentum operator. What is the commutator $[S_x, S_y]$?","$i\hbar S_z$","$-i\hbar S_z$","$i\hbar S_x$","$0$",A,"Using the definitions $S_x = \frac{\hbar}{2}\sigma_x$ and $S_y = \frac{\hbar}{2}\sigma_y$:
+
+$$[S_x, S_y] = \left[ \frac{\hbar}{2}\sigma_x, \frac{\hbar}{2}\sigma_y \right] = \frac{\hbar^2}{4} [\sigma_x, \sigma_y]$$
+
+Using the fundamental Pauli commutator identity $[\sigma_x, \sigma_y] = 2i\sigma_z$:
+
+$$[S_x, S_y] = \frac{\hbar^2}{4} (2i\sigma_z) = i\hbar \left( \frac{\hbar}{2} \sigma_z \right) = i\hbar S_z$$
+
+This confirms that spin components satisfy standard $SU(2)$ angular momentum commutation algebra.",3.5,Easy,active
+18,MCQ,CSIR NET,Quantum Mechanics,Matrix Mechanics & Linear Vector Spaces,Hermitian Operators,Condition for Hermiticity,"A linear operator $\hat{A}$ is defined by its matrix elements $A_{ij} = \langle i | \hat{A} | j \rangle$ in an orthonormal basis. What condition must matrix elements $A_{ij}$ satisfy for $\hat{A}$ to be Hermitian?","$A_{ij} = A_{ji}^*$","$A_{ij} = -A_{ji}^*$","$A_{ij} = A_{ji}$","$A_{ij} A_{ji} = 1$",A,"By definition, an operator $\hat{A}$ is Hermitian if $\hat{A}^\dagger = \hat{A}$.
+
+Taking the matrix element of $\hat{A}^\dagger$:
+
+$$(A^\dagger)_{ij} = \langle i | \hat{A}^\dagger | j \rangle = \langle \hat{A} i | j \rangle = \langle j | \hat{A} | i \rangle^* = A_{ji}^*$$
+
+For $\hat{A}^\dagger = \hat{A}$, its matrix elements must satisfy:
+
+$$A_{ij} = A_{ji}^*$$
+
+This requires diagonal entries $A_{ii} = A_{ii}^*$ to be strictly real, while off-diagonal entries must be complex conjugates of their transpose.",3.5,Easy,active
+19,MCQ,CSIR NET,Quantum Mechanics,Matrix Mechanics & Linear Vector Spaces,Eigenvalue Problems,Characteristic Polynomial and Cayley-Hamilton,"By the Cayley-Hamilton theorem, every square matrix satisfies its own characteristic equation. For the matrix $M = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$, what is the value of $M^{100}$?","$I = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$","$M = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$","$0$","$100 M$",A,"The matrix $M$ is the Pauli matrix $\sigma_x$.
+
+Evaluating its square:
+
+$$M^2 = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} = I$$
+
+For any even integer power $2k$:
+
+$$M^{2k} = (M^2)^k = I^k = I$$
+
+Setting $2k = 100 \implies k = 50$:
+
+$$M^{100} = I = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$$",3.5,Easy,active
+20,MCQ,CSIR NET,Quantum Mechanics,Matrix Mechanics & Linear Vector Spaces,Unitary Transformations,Preservation of Norm,"Let $U$ be a unitary operator ($U^\dagger U = I$). If $|\psi'\rangle = U |\psi\rangle$ and $|\phi'\rangle = U |\phi\rangle$, what is the inner product $\langle \psi' | \phi' \rangle$?","$\langle \psi | \phi \rangle$","$\langle \phi | \psi \rangle$","$0$","$|\langle \psi | \phi \rangle|^2$",A,"Taking the dual bra vector of $|\psi'\rangle = U |\psi\rangle$:
+
+$$\langle \psi'| = (U |\psi\rangle)^\dagger = \langle \psi| U^\dagger$$
+
+Evaluating the inner product $\langle \psi' | \phi' \rangle$:
+
+$$\langle \psi' | \phi' \rangle = (\langle \psi| U^\dagger) (U |\phi\rangle) = \langle \psi| (U^\dagger U) |\phi\rangle$$
+
+Since $U$ is unitary, $U^\dagger U = I$:
+
+$$\langle \psi' | \phi' \rangle = \langle \psi| I |\phi\rangle = \langle \psi | \phi \rangle$$
+
+This proves that unitary transformations preserve inner products, lengths (norms) of state vectors, and angles between states in Hilbert space.",3.5,Easy,active
+21,MCQ,CSIR NET,Quantum Mechanics,Matrix Mechanics & Linear Vector Spaces,Dirac Bra-Ket Notation,Completeness and Resolution of Identity,"In an $N$-dimensional Hilbert space spanned by an orthonormal basis $\{|e_n\rangle\}_{n=1}^N$, what is the expression for the identity operator $I$ (Resolution of Identity)?","$\sum_{n=1}^N |e_n\rangle \langle e_n|$","$\sum_{n=1}^N \langle e_n | e_n \rangle$","$\sum_{n=1}^N |e_n\rangle$","$\prod_{n=1}^N |e_n\rangle \langle e_n|$",A,"The resolution of the identity (completeness relation) states that the sum of the projection operators onto each basis vector of a complete orthonormal basis equals the identity operator:
+
+$$I = \sum_{n=1}^N |e_n\rangle \langle e_n|$$
+
+When acting on any arbitrary state vector $|\psi\rangle$, it decomposes the vector into its projection components:
+
+$$I |\psi\rangle = \sum_{n=1}^N |e_n\rangle \langle e_n | \psi\rangle = \sum_{n=1}^N c_n |e_n\rangle = |\psi\rangle$$",3.5,Easy,active
+22,MCQ,CSIR NET,Quantum Mechanics,Matrix Mechanics & Linear Vector Spaces,Pauli Spin Matrices,Determinant and Trace,"What are the trace and determinant of the $y$-component Pauli matrix $\sigma_y = \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}$?","$\text{Tr}(\sigma_y) = 0, \quad \det(\sigma_y) = -1$","$\text{Tr}(\sigma_y) = 0, \quad \det(\sigma_y) = 1$","$\text{Tr}(\sigma_y) = 1, \quad \det(\sigma_y) = -1$","$\text{Tr}(\sigma_y) = 2, \quad \det(\sigma_y) = 0$",A,"1. Trace:
+
+$$\text{Tr}(\sigma_y) = 0 + 0 = 0$$
+
+2. Determinant:
+
+$$\det(\sigma_y) = (0)(0) - (-i)(i) = 0 - (-i^2) = 0 - (1) = -1$$
+
+All three Pauli matrices ($\sigma_x, \sigma_y, \sigma_z$) are traceless ($\text{Tr}(\sigma_i) = 0$) and have determinant $-1$, corresponding to eigenvalues $+1$ and $-1$.",3.5,Easy,active
+23,MCQ,CSIR NET,Quantum Mechanics,Matrix Mechanics & Linear Vector Spaces,Unitary Transformations,Time Evolution Operator,"For a time-independent Hamiltonian $H$, the time evolution operator is given by $U(t) = e^{-i H t / \hbar}$. If $|E_n\rangle$ is an eigenstate of $H$ with eigenvalue $E_n$, what is the result of $U(t) |E_n\rangle$?","$e^{-i E_n t / \hbar} |E_n\rangle$","$e^{i E_n t / \hbar} |E_n\rangle$","$\left(1 - \frac{i E_n t}{\hbar}\right) |E_n\rangle$","$|E_n\rangle$",A,"Applying the series expansion of $U(t) = e^{-i H t / \hbar}$:
+
+$$U(t) |E_n\rangle = \sum_{k=0}^{\infty} \frac{1}{k!} \left(-\frac{i t}{\hbar}\right)^k H^k |E_n\rangle$$
+
+Since $H |E_n\rangle = E_n |E_n\rangle \implies H^k |E_n\rangle = E_n^k |E_n\rangle$:
+
+$$U(t) |E_n\rangle = \sum_{k=0}^{\infty} \frac{1}{k!} \left(-\frac{i t}{\hbar}\right)^k E_n^k |E_n\rangle = \left( \sum_{k=0}^{\infty} \frac{1}{k!} \left(-\frac{i E_n t}{\hbar}\right)^k \right) |E_n\rangle = e^{-i E_n t / \hbar} |E_n\rangle$$",3.5,Easy,active
+24,MCQ,CSIR NET,Quantum Mechanics,Matrix Mechanics & Linear Vector Spaces,Hermitian Operators,Functions of Operators,"Let $A = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$. What is the matrix representation of $f(A) = A^3 + 2A^2 - A$?","$2I = \begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix}$","$2A = \begin{pmatrix} 0 & 2 \\ 2 & 0 \end{pmatrix}$","$A + I = \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$","$0$",A,"Note that $A = \sigma_x$, so $A^2 = I$.
+
+Using $A^2 = I$:
+1. $A^3 = A^2 \cdot A = I \cdot A = A$
+2. $2A^2 = 2I$
+
+Substituting these into $f(A)$:
+
+$$f(A) = A^3 + 2A^2 - A = A + 2I - A = 2I = \begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix}$$",3.5,Medium,active
+25,MCQ,CSIR NET,Quantum Mechanics,Matrix Mechanics & Linear Vector Spaces,Eigenvalue Problems,Projection onto Subspaces,"Let $P = |\phi\rangle \langle \phi|$ be a projection operator onto a normalized state $|\phi\rangle$. What are the eigenvalues of $P$?","$0, 1$","$1, -1$","$0, \frac{1}{2}$","$1, 2$",A,"A projection operator satisfies $P^2 = P$.
+
+If $\lambda$ is an eigenvalue of $P$ with eigenvector $|v\rangle$:
+
+$$P |v\rangle = \lambda |v\rangle \implies P^2 |v\rangle = \lambda^2 |v\rangle$$
+
+Since $P^2 = P$:
+
+$$P |v\rangle = \lambda^2 |v\rangle \implies \lambda |v\rangle = \lambda^2 |v\rangle \implies (\lambda^2 - \lambda)|v\rangle = 0$$
+
+For non-zero eigenvectors $|v\rangle$:
+
+$$\lambda^2 - \lambda = 0 \implies \lambda(\lambda - 1) = 0 \implies \lambda = 0 \text{ or } \lambda = 1$$
+
+Thus, the eigenvalues of any projection operator are strictly $0$ or $1$.",3.5,Easy,active

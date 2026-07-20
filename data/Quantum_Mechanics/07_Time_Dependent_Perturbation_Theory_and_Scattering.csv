@@ -1,0 +1,265 @@
+id,type,tags,subject,chapter,topic,sub_topic,content,option_A,option_B,option_C,option_D,correct_option,explanation,marks,difficulty,status
+1,MCQ,CSIR NET,Quantum Mechanics,Time-Dependent Perturbation Theory & Scattering Theory,Time-Dependent Perturbation Theory,Fermi's Golden Rule,"According to Fermi's Golden Rule, what is the transition rate $w_{i \to f}$ per unit time from an initial state $|i\rangle$ to a continuum of final states $|f\rangle$ under a harmonic perturbation $H'(t) = V e^{-i\omega t} + V^\dagger e^{i\omega t}$?","$\frac{2\pi}{\hbar} |\langle f | V | i \rangle|^2 \rho(E_f)$","$\frac{\pi}{\hbar} |\langle f | V | i \rangle|^2 \rho(E_f)$","$\frac{2\pi}{\hbar^2} |\langle f | V | i \rangle|^2 \rho(E_f)$","$\frac{4\pi^2}{\hbar} |\langle f | V | i \rangle|^2 \rho(E_f)$",A,"Fermi's Golden Rule calculates the transition probability rate to a continuum of states with density of states $\rho(E_f)$.
+
+In first-order time-dependent perturbation theory, the transition probability for a constant or harmonic perturbation after time $t$ yields a sinc-squared function that approaches a Dirac delta function $\delta(E_f - E_i - \hbar\omega)$ in the long-time limit ($t \to \infty$):
+
+$$\lim_{t \to \infty} \frac{\sin^2(\omega_{fi} t / 2)}{\omega_{fi}^2 t} = \frac{\pi t}{2} \delta(\omega_{fi})$$
+
+Integrating over the final density of states $\rho(E_f)$ gives the constant transition probability per unit time (transition rate $w_{i \to f}$):
+
+$$w_{i \to f} = \frac{2\pi}{\hbar} |\langle f | V | i \rangle|^2 \rho(E_f)$$
+
+This fundamental relation governs emission, absorption, and quantum scattering rates.",3.5,Easy,active
+2,MCQ,CSIR NET,Quantum Mechanics,Time-Dependent Perturbation Theory & Scattering Theory,Scattering Theory,Born Approximation Validity,"The First Born Approximation for quantum scattering off a potential $V(\vec{r})$ is valid when which of the following physical conditions is satisfied?","The scatterer potential is weak ($|V| \ll E$) or the incident energy is high ($k \to \infty$)","The scatterer potential is extremely strong ($|V| \gg E$)","The particle momentum is very low ($k \to 0$)","The scattering phase shifts are large ($\delta_l \gg 1$)",A,"The First Born Approximation assumes that the scattered wave amplitude is much smaller than the incident plane wave amplitude ($|\psi_{scattered}| \ll |\psi_{incident}|$).
+
+Mathematically, for a potential of range $a$ and depth $V_0$:
+1. At low energies ($ka \ll 1$): require $\frac{m V_0 a^2}{\hbar^2} \ll 1$ (weak potential).
+2. At high energies ($ka \gg 1$): require $\frac{m V_0 a}{\hbar^2 k} \ll 1$ (high energy/short interaction time).
+
+Thus, the Born approximation is valid when the scattering potential acts as a weak perturbation relative to the particle's kinetic energy, making it an excellent high-energy approximation.",3.5,Medium,active
+3,MCQ,CSIR NET,Quantum Mechanics,Time-Dependent Perturbation Theory & Scattering Theory,Scattering Theory,Partial Wave Analysis & Optical Theorem,"According to the Optical Theorem in quantum scattering theory, how is the total scattering cross-section $\sigma_{total}$ related to the complex forward scattering amplitude $f(\theta = 0)$?","$\sigma_{total} = \frac{4\pi}{k} \text{Im}[f(0)]$","$\sigma_{total} = \frac{4\pi}{k} \text{Re}[f(0)]$","$\sigma_{total} = \frac{2\pi}{k^2} |f(0)|^2$","$\sigma_{total} = \frac{4\pi}{k^2} \text{Im}[f(0)]$",A,"The Optical Theorem arises directly from probability conservation (unitarity of the S-matrix).
+
+The total wavefunction far from the scatterer is $\psi(\vec{r}) \approx e^{i k z} + f(\theta) \frac{e^{i k r}}{r}$.
+
+Calculating the net probability flux integrated over a large sphere enclosing the target, the interference term between the unscattered incident plane wave $e^{i k z}$ and the scattered spherical wave $f(\theta) \frac{e^{i k r}}{r}$ in the forward direction ($\theta = 0$) must exactly balance the total flux lost to scattering in all directions:
+
+$$\sigma_{total} = \frac{4\pi}{k} \text{Im}[f(0)]$$
+
+This relates the total cross-section directly to the imaginary part of the forward scattering amplitude.",3.5,Medium,active
+4,MCQ,CSIR NET,Quantum Mechanics,Time-Dependent Perturbation Theory & Scattering Theory,Scattering Theory,Low-Energy Partial Wave Scattering,"In low-energy $s$-wave ($l=0$) scattering off a hard sphere of radius $a$, what is the total scattering cross-section $\sigma_{total}$ in the limit $k \to 0$?","$4\pi a^2$","$\pi a^2$","$2\pi a^2$","$8\pi a^2$",A,"For a hard sphere potential ($V(r) = \infty$ for $r \le a$, $V(r) = 0$ for $r > a$), the radial wavefunction must vanish at $r = a$:
+
+$$u_0(a) = A \sin(ka + \delta_0) = 0 \implies ka + \delta_0 = 0 \implies \delta_0 = -ka$$
+
+In the low-energy limit ($k \to 0$), only the $s$-wave ($l=0$) contributes significantly.
+
+The partial wave cross-section formula for $l=0$ is:
+
+$$\sigma_0 = \frac{4\pi}{k^2} \sin^2\delta_0 = \frac{4\pi}{k^2} \sin^2(-ka) \approx \frac{4\pi}{k^2} (ka)^2 = 4\pi a^2$$
+
+Notice that $\sigma_{total} = 4\pi a^2$ is exactly 4 times the classical geometric cross-section ($\pi a^2$), reflecting quantum wave diffraction effects at low energies.",3.5,Medium,active
+5,MCQ,CSIR NET,Quantum Mechanics,Time-Dependent Perturbation Theory & Scattering Theory,Time-Dependent Perturbation Theory,Sudden Approximation,"A hydrogen atom is initially in its ground state $|100\rangle$. If the nuclear charge suddenly changes from $Z=1$ to $Z=2$ (e.g., via tritium $\beta^-$-decay into $\text{He}^+$) in a time interval $\Delta t \ll \frac{\hbar}{\Delta E}$, what is the probability amplitude that the electron remains in the ground state of the new $Z=2$ ion?","$\int \psi_{100, Z=2}^*(r) \psi_{100, Z=1}(r) \, d^3r$","$\int \psi_{100, Z=1}^*(r) \, H' \, \psi_{100, Z=2}(r) \, d^3r$","$0$","$1$",A,"Under the Sudden Approximation ($\Delta t \to 0$), the perturbation occurs so rapidly that the system's wavefunction $\psi(\vec{r})$ does not have time to evolve or change during the transition:
+
+$$\psi(t_{after}) = \psi(t_{before}) = \psi_{100, Z=1}(\vec{r})$$
+
+Immediately after the nuclear transition, the new system is governed by the $Z=2$ Hamiltonian with eigenstates $\{\psi_{n, Z=2}\}$.
+
+By the projection postulate, the probability amplitude $c_1$ for finding the electron in the new ground state $\psi_{100, Z=2}$ is given by the spatial overlap integral:
+
+$$c_1 = \langle \psi_{100, Z=2} | \psi_{100, Z=1} \rangle = \int \psi_{100, Z=2}^*(\vec{r}) \psi_{100, Z=1}(\vec{r}) \, d^3r$$",3.5,Easy,active
+6,MCQ,CSIR NET,Quantum Mechanics,Time-Dependent Perturbation Theory & Scattering Theory,Time-Dependent Perturbation Theory,Sinusoidal Perturbation Transition Probability,"A quantum system in ground state $|i\rangle$ with energy $E_i$ is subjected to a harmonic perturbation $H'(t) = V e^{-i\omega t} + V^\dagger e^{i\omega t}$ turned on at $t=0$. What is the first-order transition probability $P_{i \to f}(t)$ to an excited state $|f\rangle$ with energy $E_f \approx E_i + \hbar\omega$?","$\frac{|\langle f | V | i \rangle|^2}{\hbar^2} \frac{\sin^2[(\omega_{fi} - \omega)t/2]}{(\omega_{fi} - \omega)^2 / 4}$","$\frac{|\langle f | V | i \rangle|^2}{\hbar^2} \frac{\sin^2[(\omega_{fi} - \omega)t]}{(\omega_{fi} - \omega)^2}$","$\frac{4 |\langle f | V | i \rangle|^2}{\hbar^2 (\omega_{fi} - \omega)^2}$","$\frac{|\langle f | V | i \rangle|^2}{\hbar^2 \omega^2} \cos^2(\omega t)$",A,"The transition amplitude $c_f^{(1)}(t)$ in time-dependent perturbation theory is:
+
+$$c_f^{(1)}(t) = -\frac{i}{\hbar} \int_0^t \langle f | H'(t') | i \rangle e^{i \omega_{fi} t'} dt'$$
+
+For absorption ($E_f > E_i$), keeping the resonant term with $e^{i(\omega_{fi} - \omega)t'}$:
+
+$$c_f^{(1)}(t) \approx -\frac{i}{\hbar} \langle f | V | i \rangle \int_0^t e^{i(\omega_{fi} - \omega)t'} dt' = -\frac{i}{\hbar} \langle f | V | i \rangle \left[ \frac{e^{i(\omega_{fi} - \omega)t} - 1}{i(\omega_{fi} - \omega)} \right]$$
+
+Factoring out phase factors yields:
+
+$$c_f^{(1)}(t) = -\frac{2i}{\hbar} \langle f | V | i \rangle e^{i(\omega_{fi} - \omega)t/2} \frac{\sin[(\omega_{fi} - \omega)t/2]}{\omega_{fi} - \omega}$$
+
+Squaring the modulus gives the transition probability:
+
+$$P_{i \to f}(t) = |c_f^{(1)}(t)|^2 = \frac{|\langle f | V | i \rangle|^2}{\hbar^2} \frac{\sin^2[(\omega_{fi} - \omega)t/2]}{(\omega_{fi} - \omega)^2 / 4}$$",3.5,Medium,active
+7,MCQ,CSIR NET,Quantum Mechanics,Time-Dependent Perturbation Theory & Scattering Theory,Scattering Theory,Born Approximation for Yukawa Potential,"Using the First Born Approximation, what is the differential scattering cross-section $\frac{d\sigma}{d\Omega}$ for a particle of mass $m$ scattering off a central Yukawa potential $V(r) = \frac{V_0}{r} e^{-\mu r}$ with momentum transfer $q = 2k \sin(\theta/2)$?","$\frac{4 m^2 V_0^2}{\hbar^4 (q^2 + \mu^2)^2}$","$\frac{m^2 V_0^2}{4 \hbar^4 (q^2 + \mu^2)}$","$\frac{2 m^2 V_0^2}{\hbar^4 (q^2 - \mu^2)^2}$","$\frac{m^2 V_0^2}{\hbar^4 q^4}$",A,"In the First Born Approximation for a central potential:
+
+$$f(\theta) = -\frac{2m}{\hbar^2 q} \int_0^\infty r V(r) \sin(qr) \, dr$$
+
+Substituting $V(r) = \frac{V_0}{r} e^{-\mu r}$:
+
+$$f(\theta) = -\frac{2m V_0}{\hbar^2 q} \int_0^\infty e^{-\mu r} \sin(qr) \, dr$$
+
+Using the standard integral $\int_0^\infty e^{-\mu r} \sin(qr) \, dr = \frac{q}{q^2 + \mu^2}$:
+
+$$f(\theta) = -\frac{2m V_0}{\hbar^2 q} \left( \frac{q}{q^2 + \mu^2} \right) = -\frac{2m V_0}{\hbar^2 (q^2 + \mu^2)}$$
+
+The differential cross-section is $\frac{d\sigma}{d\Omega} = |f(\theta)|^2$:
+
+$$\frac{d\sigma}{d\Omega} = \frac{4 m^2 V_0^2}{\hbar^4 (q^2 + \mu^2)^2}$$
+
+(Taking $\mu \to 0$ reproduces the classical Rutherford scattering formula for Coulomb potential).",3.5,Medium,active
+8,MCQ,CSIR NET,Quantum Mechanics,Time-Dependent Perturbation Theory & Scattering Theory,Scattering Theory,Partial Wave Analysis Phase Shifts,"In partial wave analysis for elastic scattering from a spherically symmetric potential, what is the expression for the total scattering cross-section $\sigma_{total}$ in terms of phase shifts $\delta_l$?","$\frac{4\pi}{k^2} \sum_{l=0}^\infty (2l+1) \sin^2\delta_l$","$\frac{2\pi}{k^2} \sum_{l=0}^\infty (2l+1) \sin\delta_l$","$\frac{4\pi}{k} \sum_{l=0}^\infty (2l+1) \delta_l^2$","$\frac{\pi}{k^2} \sum_{l=0}^\infty (2l+1) e^{2i\delta_l}$",A,"The scattering amplitude $f(\theta)$ decomposed into partial waves is:
+
+$$f(\theta) = \frac{1}{k} \sum_{l=0}^\infty (2l+1) e^{i\delta_l} \sin\delta_l P_l(\cos\theta)$$
+
+The total cross-section $\sigma_{total}$ is obtained by integrating $\frac{d\sigma}{d\Omega} = |f(\theta)|^2$ over all solid angles $d\Omega$:
+
+$$\sigma_{total} = \int |f(\theta)|^2 d\Omega$$
+
+Using the orthogonality relation of Legendre polynomials $\int P_l(\cos\theta) P_{l'}(\cos\theta) d\Omega = \frac{4\pi}{2l+1} \delta_{ll'}$:
+
+$$\sigma_{total} = \frac{4\pi}{k^2} \sum_{l=0}^\infty (2l+1) \sin^2\delta_l$$",3.5,Easy,active
+9,MCQ,CSIR NET,Quantum Mechanics,Time-Dependent Perturbation Theory & Scattering Theory,Scattering Theory,Ramsauer-Townsend Effect,"The Ramsauer-Townsend effect (a near-total transparency/zero scattering cross-section for low-energy electrons passing through rare gas atoms) occurs when which condition is satisfied by the $s$-wave phase shift $\delta_0$?","$\delta_0 = n\pi, \quad n = 1, 2, 3, \dots$","$\delta_0 = \frac{(2n+1)\pi}{2}$","$\delta_0 = 0$ strictly for all energies","$\delta_0 = \frac{\pi}{4}$",A,"At low energies, $s$-wave ($l=0$) scattering dominates the total cross-section:
+
+$$\sigma_{total} \approx \sigma_0 = \frac{4\pi}{k^2} \sin^2\delta_0$$
+
+When the attractive potential well depth and width are such that the $s$-wave phase shift inside the atom undergoes a full shift of an integer multiple of $\pi$ ($\delta_0 = n\pi$ for $n = 1, 2, \dots$):
+
+$$\sin(\delta_0) = \sin(n\pi) = 0 \implies \sigma_0 = 0$$
+
+Thus, the incident wave passes through the atomic potential without undergoing any net phase shift or scattering, making noble gases nearly transparent to low-energy electrons.",3.5,Medium,active
+10,MCQ,CSIR NET,Quantum Mechanics,Time-Dependent Perturbation Theory & Scattering Theory,Time-Dependent Perturbation Theory,Adiabatic Approximation,"According to the Quantum Adiabatic Theorem, if a Hamiltonian changes continuously from $H(0)$ to $H(T)$ over a very long time interval $T \gg \frac{\hbar}{\Delta E}$, a system initially prepared in the $n$-th non-degenerate eigenstate $|n(0)\rangle$ will evolve into:","The corresponding $n$-th eigenstate $|n(T)\rangle$ of the final Hamiltonian $H(T)$","A uniform superposition of all eigenstates of $H(T)$","The ground state of $H(T)$","The original state $|n(0)\rangle$ unchanged",A,"The Quantum Adiabatic Theorem states that if the Hamiltonian $H(t)$ varies sufficiently slowly in time (such that the rate of change of $H$ is much smaller than the energy gap $\Delta E$ between states):
+
+$$\left| \frac{\langle m | \dot{H} | n \rangle}{E_n - E_m} \right| \ll \frac{1}{\hbar}$$
+
+then a system starting in an instantaneous eigenstate $|n(t)\rangle$ with energy $E_n(t)$ will remain in the corresponding instantaneous eigenstate of $H(t)$ throughout the evolution (accumulating dynamic and Berry phase factors), without making transitions to other states.",3.5,Easy,active
+11,MCQ,CSIR NET,Quantum Mechanics,Time-Dependent Perturbation Theory & Scattering Theory,Time-Dependent Perturbation Theory,Constant Perturbation Turning On,"A constant perturbation $H'(t) = V$ is switched on abruptly at $t=0$ and held constant. What is the transition probability $P_{i \to f}(t)$ to a state $|f\rangle$ with $E_f \neq E_i$ at time $t$?","$\frac{4 |\langle f | V | i \rangle|^2}{\hbar^2 \omega_{fi}^2} \sin^2\left(\frac{\omega_{fi} t}{2}\right)$","$\frac{|\langle f | V | i \rangle|^2}{\hbar^2 \omega_{fi}^2} \sin^2(\omega_{fi} t)$","$\frac{2 |\langle f | V | i \rangle|^2}{\hbar^2 \omega_{fi}^2} \cos^2\left(\frac{\omega_{fi} t}{2}\right)$","$\frac{|\langle f | V | i \rangle|^2 t^2}{\hbar^2}$",A,"The first-order transition amplitude for a constant perturbation switched on at $t=0$ is:
+
+$$c_f^{(1)}(t) = -\frac{i}{\hbar} \int_0^t \langle f | V | i \rangle e^{i \omega_{fi} t'} dt'$$
+
+Evaluating the integral where $\omega_{fi} = \frac{E_f - E_i}{\hbar}$:
+
+$$c_f^{(1)}(t) = -\frac{i}{\hbar} \langle f | V | i \rangle \left[ \frac{e^{i \omega_{fi} t} - 1}{i \omega_{fi}} \right] = -\frac{\langle f | V | i \rangle}{\hbar \omega_{fi}} \left( e^{i \omega_{fi} t} - 1 \right)$$
+
+Factoring out $e^{i \omega_{fi} t / 2}$:
+
+$$c_f^{(1)}(t) = -\frac{2i \langle f | V | i \rangle}{\hbar \omega_{fi}} e^{i \omega_{fi} t / 2} \sin\left(\frac{\omega_{fi} t}{2}\right)$$
+
+Squaring the magnitude yields the transition probability:
+
+$$P_{i \to f}(t) = |c_f^{(1)}(t)|^2 = \frac{4 |\langle f | V | i \rangle|^2}{\hbar^2 \omega_{fi}^2} \sin^2\left(\frac{\omega_{fi} t}{2}\right)$$",3.5,Easy,active
+12,MCQ,CSIR NET,Quantum Mechanics,Time-Dependent Perturbation Theory & Scattering Theory,Scattering Theory,Born Approximation for Delta Potential,"Using the First Born Approximation, what is the total scattering cross-section $\sigma_{total}$ for a particle of mass $m$ and energy $E = \frac{\hbar^2 k^2}{2m}$ scattering off a 3D delta-function potential $V(\vec{r}) = g \delta^3(\vec{r})$?","$\frac{4\pi m^2 g^2}{\hbar^4}$","$\frac{\pi m^2 g^2}{\hbar^4 k^2}$","$\frac{2\pi m^2 g^2}{\hbar^4}$","$\frac{m^2 g^2}{4\pi \hbar^4}$",A,"In the First Born Approximation, the scattering amplitude is:
+
+$$f(\theta) = -\frac{m}{2\pi \hbar^2} \int V(\vec{r}) e^{-i \vec{q} \cdot \vec{r}} d^3r$$
+
+Substituting $V(\vec{r}) = g \delta^3(\vec{r})$:
+
+$$f(\theta) = -\frac{m g}{2\pi \hbar^2} \int \delta^3(\vec{r}) e^{-i \vec{q} \cdot \vec{r}} d^3r = -\frac{m g}{2\pi \hbar^2}$$
+
+Since $f(\theta)$ is isotropic (independent of scattering angle $\theta$ and momentum transfer $q$):
+
+$$\frac{d\sigma}{d\Omega} = |f(\theta)|^2 = \frac{m^2 g^2}{4\pi^2 \hbar^4}$$
+
+Integrating over all solid angles $\int d\Omega = 4\pi$:
+
+$$\sigma_{total} = \int \frac{d\sigma}{d\Omega} d\Omega = \frac{m^2 g^2}{4\pi^2 \hbar^4} \times 4\pi = \frac{4\pi m^2 g^2}{\hbar^4}$$",3.5,Medium,active
+13,MCQ,CSIR NET,Quantum Mechanics,Time-Dependent Perturbation Theory & Scattering Theory,Scattering Theory,Identical Particle Scattering,"In the scattering of two identical spinless bosons of mass $m$, how does the differential cross-section $\frac{d\sigma}{d\Omega}$ relate to the single-particle scattering amplitude $f(\theta)$?","$|f(\theta) + f(\pi - \theta)|^2$","$|f(\theta) - f(\pi - \theta)|^2$","$|f(\theta)|^2 + |f(\pi - \theta)|^2$","$\frac{1}{2}|f(\theta) + f(\pi - \theta)|^2$",A,"For identical particles, scattering at angle $\theta$ is quantum mechanically indistinguishable from scattering at angle $\pi - \theta$.
+
+1. For **identical bosons** (spinless or symmetric spin state), the spatial wavefunction must be symmetric under particle exchange:
+   $$f_{boson}(\theta) = f(\theta) + f(\pi - \theta)$$
+   $$\frac{d\sigma}{d\Omega} = |f(\theta) + f(\pi - \theta)|^2$$
+
+2. For **identical fermions** in an antisymmetric spin state (singlet), the spatial part is symmetric ($|f(\theta) + f(\pi - \theta)|^2$), while in a symmetric spin state (triplet), it is antisymmetric ($|f(\theta) - f(\pi - \theta)|^2$).",3.5,Medium,active
+14,MCQ,CSIR NET,Quantum Mechanics,Time-Dependent Perturbation Theory & Scattering Theory,Scattering Theory,Effective Range Expansion,"In low-energy scattering, the $s$-wave phase shift $\delta_0$ is expanded as $k \cot\delta_0 = -\frac{1}{a} + \frac{1}{2} r_0 k^2 + O(k^4)$. What do the parameters $a$ and $r_0$ represent?","$a$ is the scattering length, and $r_0$ is the effective range of the potential","$a$ is the potential radius, and $r_0$ is the impact parameter","$a$ is the phase shift, and $r_0$ is the decay length","$a$ is the total cross-section, and $r_0$ is the classical radius",A,"The low-energy effective range expansion parameterizes the $s$-wave phase shift $\delta_0(k)$:
+
+$$k \cot\delta_0 = -\frac{1}{a} + \frac{1}{2} r_0 k^2$$
+
+1. **Scattering length $a$:** Determines the zero-energy scattering cross-section $\lim_{k \to 0} \sigma_{total} = 4\pi a^2$.
+2. **Effective range $r_0$:** Measures the finite spatial extent over which the scattering potential $V(r)$ differs significantly from zero.",3.5,Easy,active
+15,MCQ,CSIR NET,Quantum Mechanics,Time-Dependent Perturbation Theory & Scattering Theory,Time-Dependent Perturbation Theory,Berry Phase,"When a quantum system is carried adiabatically around a closed loop $C$ in parameter space $\vec{R}(t)$, what is the expression for the geometric Berry phase $\gamma_n(C)$ acquired by state $|n(\vec{R})\rangle$?","$i \oint_C \langle n(\vec{R}) | \nabla_{\vec{R}} n(\vec{R}) \rangle \cdot d\vec{R}$","$e^{i \oint_C E_n(t) dt / \hbar}$","$\oint_C \langle n(\vec{R}) | H | n(\vec{R}) \rangle d\vec{R}$","$-i \int_0^T \langle n(t) | \dot{n}(t) \rangle dt$",A,"During an adiabatic cyclic evolution where parameters $\vec{R}(t)$ return to their initial values at $t=T$ ($\vec{R}(T) = \vec{R}(0)$), the total phase acquired is $\theta_{total} = \alpha_{dynamic} + \gamma_{geometric}$.
+
+The dynamical phase is $\alpha_n = -\frac{1}{\hbar} \int_0^T E_n(t') dt'$.
+
+The geometric phase (Berry Phase) $\gamma_n(C)$ depends strictly on the geometry of the path $C$ in parameter space:
+
+$$\gamma_n(C) = i \oint_C \langle n(\vec{R}) | \nabla_{\vec{R}} n(\vec{R}) \rangle \cdot d\vec{R}$$
+
+The quantity $\vec{A}_n(\vec{R}) = i \langle n(\vec{R}) | \nabla_{\vec{R}} n(\vec{R}) \rangle$ acts as a gauge potential (Berry connection) in parameter space.",5.0,Hard,active
+16,MCQ,CSIR NET,Quantum Mechanics,Time-Dependent Perturbation Theory & Scattering Theory,Scattering Theory,Green's Function in Scattering,"The Lippmann-Schwinger equation represents the total scattering state as $|\psi^{(\pm)}\rangle = |\phi\rangle + G_0^{(\pm)} V |\psi^{(\pm)}\rangle$. What is the explicit coordinate representation of the outgoing free-particle Green's function $G_0^{(+)}(\vec{r}, \vec{r}')$?","$-\frac{m}{2\pi \hbar^2} \frac{e^{i k |\vec{r} - \vec{r}'|}}{|\vec{r} - \vec{r}'|}$","$-\frac{m}{4\pi \hbar^2} \frac{e^{-i k |\vec{r} - \vec{r}'|}}{|\vec{r} - \vec{r}'|}$","$\frac{1}{4\pi |\vec{r} - \vec{r}'|}$","$-\frac{2\pi m}{\hbar^2} \frac{e^{i k |\vec{r} - \vec{r}'|}}{|\vec{r} - \vec{r}'|}$",A,"The free-particle Green's function satisfies the differential equation:
+
+$$\left(\nabla^2 + k^2\right) G_0^{(+)}(\vec{r}, \vec{r}') = \frac{2m}{\hbar^2} \delta^3(\vec{r} - \vec{r}')$$
+
+Solving via 3D Fourier transform and choosing the contour prescription that yields outgoing spherical waves $e^{+i k R}$ as $R \to \infty$:
+
+$$G_0^{(+)}(\vec{r}, \vec{r}') = -\frac{m}{2\pi \hbar^2} \frac{e^{i k |\vec{r} - \vec{r}'|}}{|\vec{r} - \vec{r}'|}$$
+
+This outgoing Green's function directly leads to the standard Born approximation series when expanded iteratively.",3.5,Medium,active
+17,MCQ,CSIR NET,Quantum Mechanics,Time-Dependent Perturbation Theory & Scattering Theory,Time-Dependent Perturbation Theory,Harmonic Perturbation Selection Rules,"A 1D harmonic oscillator is subjected to a time-dependent perturbation $H'(t) = -q \mathcal{E}_0 x \cos(\omega t)$. If the oscillator is initially in the ground state $|0\rangle$, to which final state(s) $|n\rangle$ are first-order transitions allowed?","Only $|1\rangle$ ($n=1$)","Only $|2\rangle$ ($n=2$)","All odd states $|1\rangle, |3\rangle, |5\rangle, \dots$","All states $|n\rangle$ with $n > 0$",A,"The transition matrix element is $H'_{f0}(t) = -q \mathcal{E}_0 \langle n | x | 0 \rangle \cos(\omega t)$.
+
+Expressing $x = \sqrt{\frac{\hbar}{2m\omega_0}} (a + a^\dagger)$:
+
+$$\langle n | x | 0 \rangle = \sqrt{\frac{\hbar}{2m\omega_0}} \left( \langle n | a | 0 \rangle + \langle n | a^\dagger | 0 \rangle \right)$$
+
+1. $a |0\rangle = 0$
+2. $a^\dagger |0\rangle = |1\rangle$
+
+Thus:
+
+$$\langle n | x | 0 \rangle = \sqrt{\frac{\hbar}{2m\omega_0}} \langle n | 1 \rangle = \sqrt{\frac{\hbar}{2m\omega_0}} \delta_{n, 1}$$
+
+Due to the linear position dependence $x$, the dipole transition selection rule is $\Delta n = \pm 1$. Starting from $n=0$, the only allowed first-order transition is to $n=1$.",3.5,Easy,active
+18,MCQ,CSIR NET,Quantum Mechanics,Time-Dependent Perturbation Theory & Scattering Theory,Scattering Theory,Differential Cross-Section Concept,"If $I_0$ is the incident particle flux (number of particles per unit area per unit time) and $d N / d\Omega$ is the number of particles scattered into solid angle $d\Omega$ per unit time, how is the differential scattering cross-section $\frac{d\sigma}{d\Omega}$ defined?","$\frac{d\sigma}{d\Omega} = \frac{1}{I_0} \frac{dN}{d\Omega}$","$\frac{d\sigma}{d\Omega} = I_0 \frac{dN}{d\Omega}$","$\frac{d\sigma}{d\Omega} = \frac{1}{N} \frac{dI_0}{d\Omega}$","$\frac{d\sigma}{d\Omega} = \frac{dN}{d\Omega}$",A,"By definition, the differential scattering cross-section $\frac{d\sigma}{d\Omega}$ represents the effective target area per unit solid angle presented by the scatterer.
+
+It is defined as the ratio of the number of particles scattered into a solid angle element $d\Omega$ per unit time to the incident beam flux $I_0$:
+
+$$dN = I_0 \left(\frac{d\sigma}{d\Omega}\right) d\Omega \implies \frac{d\sigma}{d\Omega} = \frac{1}{I_0} \frac{dN}{d\Omega}$$
+
+Integrating $\frac{d\sigma}{d\Omega}$ over all solid angles $d\Omega$ yields the total scattering cross-section $\sigma_{total}$.",3.5,Easy,active
+19,MCQ,CSIR NET,Quantum Mechanics,Time-Dependent Perturbation Theory & Scattering Theory,Scattering Theory,Born Approximation for Square Well,"Consider low-energy scattering ($k \to 0$) off a 3D spherical attractive potential well $V(r) = -V_0$ for $r \le a$ and $V(r) = 0$ for $r > a$. What is the total cross-section $\sigma_{total}$ in the First Born Approximation?","$\frac{16\pi m^2 V_0^2 a^6}{9 \hbar^4}$","$\frac{4\pi m^2 V_0^2 a^6}{9 \hbar^4}$","$\frac{16\pi m^2 V_0^2 a^4}{\hbar^4}$","$\frac{4\pi m^2 V_0^2 a^2}{\hbar^4}$",A,"In the First Born Approximation, the scattering amplitude for $V(r)$ is:
+
+$$f(\theta) = -\frac{2m}{\hbar^2 q} \int_0^\infty r V(r) \sin(qr) \, dr$$
+
+In the low-energy limit $k \to 0$, the momentum transfer $q = 2k \sin(\theta/2) \to 0$.
+
+Taking the limit $q \to 0$ using $\sin(qr) \approx qr$:
+
+$$f(0) = -\frac{2m}{\hbar^2} \int_0^a r V(r) r \, dr = -\frac{2m}{\hbar^2} \int_0^a (-V_0) r^2 \, dr = \frac{2m V_0}{\hbar^2} \left( \frac{a^3}{3} \right) = \frac{2 m V_0 a^3}{3 \hbar^2}$$
+
+Since $f(\theta)$ is isotropic at low energy:
+
+$$\frac{d\sigma}{d\Omega} = |f(0)|^2 = \frac{4 m^2 V_0^2 a^6}{9 \hbar^4}$$
+
+Integrating over all solid angles ($4\pi$):
+
+$$\sigma_{total} = 4\pi \left(\frac{4 m^2 V_0^2 a^6}{9 \hbar^4}\right) = \frac{16\pi m^2 V_0^2 a^6}{9 \hbar^4}$$",3.5,Medium,active
+20,MCQ,CSIR NET,Quantum Mechanics,Time-Dependent Perturbation Theory & Scattering Theory,Time-Dependent Perturbation Theory,Sudden Expansion of 1D Box,"A particle of mass $m$ is initially in the ground state of a 1D box of width $L$ extending from $x=0$ to $x=L$. If the right wall is suddenly moved from $x=L$ to $x=2L$, what is the probability $P_1$ that the particle will be found in the ground state of the expanded box?","$\frac{32}{9\pi^2}$","$\frac{16}{9\pi^2}$","$\frac{1}{2}$","$\frac{8}{3\pi^2}$",A,"1. **Initial wavefunction ($0 \le x \le L$):**
+   $$\psi_{initial}(x) = \sqrt{\frac{2}{L}} \sin\left(\frac{\pi x}{L}\right)$$
+
+2. **Final ground state wavefunction of expanded box ($0 \le x \le 2L$):**
+   $$\phi_1(x) = \sqrt{\frac{2}{2L}} \sin\left(\frac{\pi x}{2L}\right) = \frac{1}{\sqrt{L}} \sin\left(\frac{\pi x}{2L}\right)$$
+
+3. **Probability amplitude $c_1$ under sudden expansion:**
+   Since $\psi_{initial}(x) = 0$ for $x > L$:
+
+   $$c_1 = \int_0^L \phi_1^*(x) \psi_{initial}(x) \, dx = \frac{\sqrt{2}}{L} \int_0^L \sin\left(\frac{\pi x}{2L}\right) \sin\left(\frac{\pi x}{L}\right) dx$$
+
+   Using product-to-sum identity $\sin A \sin B = \frac{1}{2} [\cos(A-B) - \cos(A+B)]$:
+
+   $$c_1 = \frac{\sqrt{2}}{2L} \int_0^L \left[ \cos\left(\frac{\pi x}{2L}\right) - \cos\left(\frac{3\pi x}{2L}\right) \right] dx$$
+
+   $$c_1 = \frac{\sqrt{2}}{2L} \left[ \frac{2L}{\pi} \sin\left(\frac{\pi x}{2L}\right) - \frac{2L}{3\pi} \sin\left(\frac{3\pi x}{2L}\right) \right]_0^L$$
+
+   $$c_1 = \frac{\sqrt{2}}{\pi} \left[ \sin\left(\frac{\pi}{2}\right) - \frac{1}{3} \sin\left(\frac{3\pi}{2}\right) \right] = \frac{\sqrt{2}}{\pi} \left[ 1 - \frac{1}{3}(-1) \right] = \frac{4\sqrt{2}}{3\pi}$$
+
+4. **Probability $P_1 = |c_1|^2$:**
+   $$P_1 = \left(\frac{4\sqrt{2}}{3\pi}\right)^2 = \frac{32}{9\pi^2}$$",5.0,Hard,active
+   21,MCQ,CSIR NET,Quantum Mechanics,Time-Dependent Perturbation Theory & Scattering Theory,Scattering Theory,Shadow Scattering,"For high-energy scattering ($ka \gg 1$) off a hard sphere of radius $a$, what is the total scattering cross-section $\sigma_{total}$ in the classical limit?","$2\pi a^2$","$\pi a^2$","$4\pi a^2$","$\frac{1}{2}\pi a^2$",A,"In the high-energy limit ($ka \gg 1$), the partial wave sum includes all angular momentum states up to $l_{max} \approx ka$.
+
+Evaluating the total cross-section yields:
+
+$$\sigma_{total} \approx 2\pi a^2$$
+
+This result is twice the classical geometric cross-section ($\pi a^2$), a famous phenomenon known as the **Shadow Scattering Paradox**:
+1. $\pi a^2$ comes from classical reflection/refraction off the hard sphere surface.
+2. An additional $\pi a^2$ arises from forward quantum diffraction needed to create the shadow behind the obstacle at high energies.",3.5,Medium,active
+22,MCQ,CSIR NET,Quantum Mechanics,Time-Dependent Perturbation Theory & Scattering Theory,Time-Dependent Perturbation Theory,Adiabatic vs Sudden Regime Criterion,"A quantum system undergoes a time-dependent change over a characteristic time interval $\tau$. What condition determines whether the process falls strictly under the sudden approximation regime relative to internal energy gaps $\Delta E$?","$\tau \ll \frac{\hbar}{\Delta E}$","$\tau \gg \frac{\hbar}{\Delta E}$","$\tau \approx \frac{\hbar}{\Delta E}$","$\tau = \frac{2\pi}{\omega}$",A,"1. **Sudden Approximation Regime ($\tau \ll \frac{\hbar}{\Delta E}$):** The external parameter changes on a timescale much shorter than the characteristic quantum transition period $T = \frac{\hbar}{\Delta E}$. The wavefunction does not have sufficient time to evolve during the perturbation, remaining unchanged at $t = \tau$.
+
+2. **Adiabatic Approximation Regime ($\tau \gg \frac{\hbar}{\Delta E}$):** The parameter changes so slowly that the system remains continuously in its instantaneous eigenstate.",3.5,Easy,active
+23,MCQ,CSIR NET,Quantum Mechanics,Time-Dependent Perturbation Theory & Scattering Theory,Scattering Theory,Phase Shift and Sign of Potential,"In partial wave analysis, what does a positive phase shift ($\delta_l > 0$) signify regarding the nature of the scattering potential $V(r)$?","The potential $V(r)$ is predominantly attractive","The potential $V(r)$ is strictly repulsive","The potential is zero everywhere","The scattering is purely inelastic",A,"The phase shift $\delta_l$ measures the spatial shift of the radial wave function $u_l(r)$ compared to the free-particle spherical Bessel function.
+
+1. **Attractive Potential ($V(r) < 0$):** Pulls the wavefunction inward toward the origin, pulling its oscillations ahead of the free wave $\implies \delta_l > 0$.
+2. **Repulsive Potential ($V(r) > 0$):** Pushes the wavefunction outward away from the origin $\implies \delta_l < 0$.",3.5,Easy,active
+24,MCQ,CSIR NET,Quantum Mechanics,Time-Dependent Perturbation Theory & Scattering Theory,Time-Dependent Perturbation Theory,Exponential Decay Perturbation,"A quantum system in ground state $|i\rangle$ is subjected to a transient perturbation $H'(t) = V e^{-t/\tau}$ switched on at $t=0$. What is the first-order transition amplitude $c_f^{(1)}(\infty)$ to an excited state $|f\rangle$ as $t \to \infty$?","$-\frac{i}{\hbar} \frac{\langle f | V | i \rangle}{1/\tau - i\omega_{fi}}$","$-\frac{i}{\hbar} \frac{\langle f | V | i \rangle}{\omega_{fi}}$","$-\frac{i}{\hbar} \langle f | V | i \rangle \tau$","$0$",A,"Using first-order time-dependent perturbation theory:
+
+$$c_f^{(1)}(\infty) = -\frac{i}{\hbar} \int_0^\infty \langle f | H'(t) | i \rangle e^{i \omega_{fi} t} dt$$
+
+Substituting $H'(t) = V e^{-t/\tau}$:
+
+$$c_f^{(1)}(\infty) = -\frac{i}{\hbar} \langle f | V | i \rangle \int_0^\infty e^{-(1/\tau - i\omega_{fi})t} dt$$
+
+Evaluating the exponential integral:
+
+$$\int_0^\infty e^{-(1/\tau - i\omega_{fi})t} dt = \left[ \frac{e^{-(1/\tau - i\omega_{fi})t}}{-(1/\tau - i\omega_{fi})} \right]_0^\infty = \frac{1}{1/\tau - i\omega_{fi}}$$
+
+Thus:
+
+$$c_f^{(1)}(\infty) = -\frac{i}{\hbar} \frac{\langle f | V | i \rangle}{1/\tau - i\omega_{fi}}$$ ",3.5,Medium,active
+25,MCQ,CSIR NET,Quantum Mechanics,Time-Dependent Perturbation Theory & Scattering Theory,Scattering Theory,Identical Fermion Scattering,"Two identical spin-1/2 fermions scatter in a triplet (symmetric spin, $S=1$) state. In terms of the spatial scattering amplitude $f(\theta)$, what is the differential cross-section $\frac{d\sigma}{d\Omega}$?","$|f(\theta) - f(\pi - \theta)|^2$","$|f(\theta) + f(\pi - \theta)|^2$","$|f(\theta)|^2 + |f(\pi - \theta)|^2$","$\frac{1}{2}|f(\theta) - f(\pi - \theta)|^2$",A,"By the Pauli exclusion principle, the overall wavefunction of identical fermions must be antisymmetric under particle exchange:
+
+$$\psi_{total} = \psi_{space} \otimes \chi_{spin}$$
+
+1. For the **triplet spin state ($S=1$)**, the spin state $\chi_{spin}$ is symmetric under exchange. Therefore, the spatial wavefunction $\psi_{space}$ must be **antisymmetric**:
+   $$f_{triplet}(\theta) = f(\theta) - f(\pi - \theta)$$
+   $$\frac{d\sigma}{d\Omega} = |f(\theta) - f(\pi - \theta)|^2$$
+
+2. Note that at $\theta = \pi/2$ (90 degrees), $f(\pi/2) - f(\pi/2) = 0$, so identical fermions in a triplet spin state can never scatter at right angles in the center-of-mass frame.",3.5,Medium,active

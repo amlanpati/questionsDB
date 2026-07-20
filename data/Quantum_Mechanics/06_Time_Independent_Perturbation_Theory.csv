@@ -1,0 +1,344 @@
+id,type,tags,subject,chapter,topic,sub_topic,content,option_A,option_B,option_C,option_D,correct_option,explanation,marks,difficulty,status
+1,MCQ,CSIR NET,Quantum Mechanics,Time-Independent Perturbation Theory,Non-Degenerate Perturbation Theory,1D Harmonic Oscillator Perturbation,"A 1D harmonic oscillator of mass $m$ and frequency $\omega$ is perturbed by a constant potential $H' = \lambda x$. What is the exact first-order energy correction $E_n^{(1)}$ to the $n$-th energy state $|n\rangle$?","$0$","$\lambda \sqrt{\frac{\hbar}{2m\omega}}$","$\lambda \sqrt{\frac{\hbar}{2m\omega}}(n+1)$","$\frac{\lambda^2}{2m\omega^2}$",A,"The first-order energy correction is given by the expectation value of the perturbation in the unperturbed state $|n\rangle$:
+
+$$E_n^{(1)} = \langle n | H' | n \rangle = \lambda \langle n | x | n \rangle$$
+
+The position operator $x$ in terms of ladder operators is $x = \sqrt{\frac{\hbar}{2m\omega}} (a + a^\dagger)$.
+
+Taking the expectation value:
+
+$$\langle n | x | n \rangle = \sqrt{\frac{\hbar}{2m\omega}} \left( \langle n | a | n \rangle + \langle n | a^\dagger | n \rangle \right)$$
+
+Since $a|n\rangle = \sqrt{n}|n-1\rangle$ and $a^\dagger|n\rangle = \sqrt{n+1}|n+1\rangle$, both inner products $\langle n | n-1 \rangle$ and $\langle n | n+1 \rangle$ are zero due to orthogonality.
+
+Thus, $\langle n | x | n \rangle = 0 \implies E_n^{(1)} = 0$.",3.5,Easy,active
+2,MCQ,CSIR NET,Quantum Mechanics,Time-Independent Perturbation Theory,Non-Degenerate Perturbation Theory,Second-Order Correction Sign,"Let $E_0^{(0)}$ be the unperturbed non-degenerate ground state energy of a quantum system. What can be strictly stated about the sign of the second-order energy correction $E_0^{(2)}$ for any arbitrary Hermitian perturbation $H'$?","$E_0^{(2)} \le 0$ (Always non-positive)","$E_0^{(2)} \ge 0$ (Always non-negative)","$E_0^{(2)} = 0$ strictly","The sign depends on the specific form of $H'$",A,"The general formula for the second-order energy correction to state $k$ is:
+
+$$E_k^{(2)} = \sum_{m \neq k} \frac{|\langle m^{(0)} | H' | k^{(0)} \rangle|^2}{E_k^{(0)} - E_m^{(0)}}$$
+
+For the ground state ($k=0$), $E_0^{(0)}$ is the lowest energy eigenvalue, so for every $m \neq 0$:
+
+$$E_0^{(0)} - E_m^{(0)} < 0$$
+
+Since the numerator $|\langle m^{(0)} | H' | 0^{(0)} \rangle|^2 \ge 0$ is always non-negative and the denominator is strictly negative, every term in the sum is negative or zero.
+
+Therefore, $E_0^{(2)} \le 0$ for the ground state under any perturbation.",3.5,Medium,active
+3,MCQ,CSIR NET,Quantum Mechanics,Time-Independent Perturbation Theory,Non-Degenerate Perturbation Theory,Delta Function Perturbation in Box,"A particle of mass $m$ is in an infinite square well extending from $x = 0$ to $x = a$. A perturbation $H' = \alpha \delta\left(x - \frac{a}{2}\right)$ is added to the system. What is the first-order energy correction $E_n^{(1)}$ for even $n$ ($n = 2, 4, 6, \dots$)?","$0$","$\frac{2\alpha}{a}$","$\frac{\alpha}{a}$","$\frac{4\alpha}{a}$",A,"The unperturbed wavefunctions for an infinite well of width $a$ are:
+
+$$\psi_n^{(0)}(x) = \sqrt{\frac{2}{a}} \sin\left(\frac{n\pi x}{a}\right)$$
+
+The first-order energy correction is:
+
+$$E_n^{(1)} = \int_0^a \psi_n^{(0)*}(x) \, H' \, \psi_n^{(0)}(x) \, dx = \alpha \int_0^a \frac{2}{a} \sin^2\left(\frac{n\pi x}{a}\right) \delta\left(x - \frac{a}{2}\right) dx$$
+
+Using the property of the Dirac delta function $\int f(x) \delta(x - x_0) dx = f(x_0)$:
+
+$$E_n^{(1)} = \frac{2\alpha}{a} \sin^2\left(\frac{n\pi}{2}\right)$$
+
+For even $n$ ($n = 2k$):
+
+$$\sin\left(\frac{2k\pi}{2}\right) = \sin(k\pi) = 0$$
+
+Thus, $E_n^{(1)} = 0$ for all even values of $n$.",3.5,Easy,active
+4,MCQ,CSIR NET,Quantum Mechanics,Time-Independent Perturbation Theory,Degenerate Perturbation Theory,Two-Fold Degeneracy,"A two-fold degenerate unperturbed energy level $E^{(0)}$ has orthogonal unperturbed eigenstates $|1\rangle$ and $|2\rangle$. In this subspace, the perturbation matrix is $\begin{pmatrix} 0 & V \\ V & 0 \end{pmatrix}$, where $V$ is a real constant. What are the first-order perturbed energy levels?","$E^{(0)} + V \text{ and } E^{(0)} - V$","$E^{(0)} + 2V \text{ and } E^{(0)} - 2V$","$E^{(0)} + V^2 \text{ and } E^{(0)} - V^2$","$E^{(0)} \text{ (Unshifted)}$",A,"In degenerate perturbation theory, the first-order energy shifts $\Delta E^{(1)}$ are the eigenvalues of the perturbation matrix $W$ evaluated in the degenerate subspace:
+
+$$W = \begin{pmatrix} \langle 1 | H' | 1 \rangle & \langle 1 | H' | 2 \rangle \\ \langle 2 | H' | 1 \rangle & \langle 2 | H' | 2 \rangle \end{pmatrix} = \begin{pmatrix} 0 & V \\ V & 0 \end{pmatrix}$$
+
+Solving the secular equation $\det(W - \Delta E^{(1)} I) = 0$:
+
+$$\begin{vmatrix} -\Delta E^{(1)} & V \\ V & -\Delta E^{(1)} \end{vmatrix} = 0 \implies (\Delta E^{(1)})^2 - V^2 = 0 \implies \Delta E^{(1)} = \pm V$$
+
+Adding these first-order corrections to the unperturbed energy $E^{(0)}$ yields the split energy levels:
+
+$$E_+ = E^{(0)} + V \quad \text{and} \quad E_- = E^{(0)} - V$$",3.5,Easy,active
+5,MCQ,CSIR NET,Quantum Mechanics,Time-Independent Perturbation Theory,Fine Structure & Relativistic Effects,Stark Effect in Hydrogen,"When a Hydrogen atom in its $n=2$ state is placed in a weak uniform electric field $\vec{\mathcal{E}} = \mathcal{E}_0 \hat{z}$, what is the linear Stark effect splitting of the 4-fold degenerate $n=2$ energy level (ignoring spin)?","Splits into 3 distinct levels: $E^{(0)} + 3 e \mathcal{E}_0 a_0$, $E^{(0)}$, and $E^{(0)} - 3 e \mathcal{E}_0 a_0$","Splits into 2 distinct levels: $E^{(0)} \pm 3 e \mathcal{E}_0 a_0$","Splits into 4 distinct levels with equal spacing","No linear splitting occurs (only quadratic)",A,"The $n=2$ level of hydrogen has 4 unperturbed states: $|2, 0, 0\rangle$ ($2s$), $|2, 1, 0\rangle$ ($2p_z$), $|2, 1, 1\rangle$ ($2p_x+i2p_y$), and $|2, 1, -1\rangle$ ($2p_x-i2p_y$).
+
+The perturbation Hamiltonian is $H' = -q \vec{\mathcal{E}} \cdot \vec{r} = e \mathcal{E}_0 z$.
+
+Evaluating matrix elements $\langle 2, l', m' | e \mathcal{E}_0 z | 2, l, m \rangle$:
+1. $z$ preserves $m$, so off-diagonal elements between different $m$ vanish.
+2. Parity considerations dictate that non-zero matrix elements require states of opposite parity, linking $2s$ ($l=0$) and $2p_z$ ($l=1, m=0$).
+
+The matrix element between $|2, 0, 0\rangle$ and $|2, 1, 0\rangle$ is $w = \langle 2, 0, 0 | e \mathcal{E}_0 z | 2, 1, 0 \rangle = -3 e \mathcal{E}_0 a_0$.
+
+The sub-matrix in the $m=0$ subspace is $\begin{pmatrix} 0 & w \\ w & 0 \end{pmatrix}$, yielding eigenvalues $\Delta E = \pm |w| = \pm 3 e \mathcal{E}_0 a_0$.
+
+The states $|2, 1, 1\rangle$ and $|2, 1, -1\rangle$ have zero diagonal and off-diagonal elements, staying unshifted at $\Delta E = 0$.
+
+Thus, the $n=2$ level splits into 3 distinct energy levels: $E^{(0)} + 3 e \mathcal{E}_0 a_0$, $E^{(0)}$ (doubly degenerate), and $E^{(0)} - 3 e \mathcal{E}_0 a_0$.",5.0,Hard,active
+6,MCQ,CSIR NET,Quantum Mechanics,Time-Independent Perturbation Theory,Non-Degenerate Perturbation Theory,Anharmonic Oscillator Perturbation,"A 1D harmonic oscillator with unperturbed Hamiltonian $H_0 = \frac{p^2}{2m} + \frac{1}{2}m\omega^2 x^2$ is subjected to a cubic perturbation $H' = \lambda x^3$. What is the first-order energy correction $E_n^{(1)}$ for any state $|n\rangle$?","$0$","$\lambda \left(\frac{\hbar}{2m\omega}\right)^{3/2}$","$\frac{3\lambda}{2} \left(\frac{\hbar}{2m\omega}\right)^{3/2} n$","$\frac{\lambda^2}{\hbar\omega}$",A,"The first-order energy correction is $E_n^{(1)} = \langle n | H' | n \rangle = \lambda \langle n | x^3 | n \rangle$.
+
+Writing $x = \sqrt{\frac{\hbar}{2m\omega}} (a + a^\dagger)$, the term $x^3$ contains products of three creation/annihilation operators:
+
+$$x^3 \propto (a + a^\dagger)^3 = a^3 + a^2 a^\dagger + a a^\dagger a + a (a^\dagger)^2 + a^\dagger a^2 + a^\dagger a a^\dagger + (a^\dagger)^2 a + (a^\dagger)^3$$
+
+Each individual term changes the state quantum number $n$ by an odd integer ($\pm 1$ or $\pm 3$). 
+
+For instance, $a^3 |n\rangle \propto |n-3\rangle$, $a^\dagger a^2 |n\rangle \propto |n-1\rangle$, etc.
+
+Since $\langle n | n-3 \rangle = 0$ and $\langle n | n-1 \rangle = 0$ due to the orthogonality of harmonic oscillator eigenstates, the expectation value $\langle n | x^3 | n \rangle = 0$ identically.
+
+Thus, $E_n^{(1)} = 0$ for all states under a purely cubic potential perturbation.",3.5,Medium,active
+7,MCQ,CSIR NET,Quantum Mechanics,Time-Independent Perturbation Theory,Non-Degenerate Perturbation Theory,Quartic Anharmonic Oscillator,"A 1D harmonic oscillator of mass $m$ and frequency $\omega$ is perturbed by a quartic term $H' = \lambda x^4$. What is the first-order energy correction $E_n^{(1)}$ to the ground state $|0\rangle$?","$\frac{3\lambda \hbar^2}{4 m^2 \omega^2}$","$\frac{\lambda \hbar^2}{4 m^2 \omega^2}$","$\frac{3\lambda \hbar}{2 m \omega}$","$0$",A,"The first-order energy correction to the ground state is $E_0^{(1)} = \lambda \langle 0 | x^4 | 0 \rangle$.
+
+Expressing $x = \sqrt{\frac{\hbar}{2m\omega}} (a + a^\dagger)$:
+
+$$x^4 = \left(\frac{\hbar}{2m\omega}\right)^2 (a + a^\dagger)^4$$
+
+We evaluate $\langle 0 | (a + a^\dagger)^4 | 0 \rangle$. When expanding $(a + a^\dagger)^4$, only terms with an equal number of creation ($a^\dagger$) and annihilation ($a$) operators yield non-zero expectation values between $\langle 0|$ and $|0\rangle$.
+
+The relevant terms acting on $|0\rangle$ (where $a|0\rangle = 0$) are:
+
+1. $a a a^\dagger a^\dagger |0\rangle = a a a^\dagger |1\rangle = a a \sqrt{2} |2\rangle = \sqrt{2} a |1\rangle = 2 |0\rangle$
+2. $a a^\dagger a a^\dagger |0\rangle = a a^\dagger a |1\rangle = a a^\dagger |0\rangle = a |1\rangle = |0\rangle$
+
+Summing these gives $\langle 0 | (a + a^\dagger)^4 | 0 \rangle = 2 + 1 = 3$.
+
+Thus:
+
+$$E_0^{(1)} = \lambda \left(\frac{\hbar}{2m\omega}\right)^2 \times 3 = \frac{3\lambda \hbar^2}{4 m^2 \omega^2}$$",3.5,Medium,active
+8,MCQ,CSIR NET,Quantum Mechanics,Time-Independent Perturbation Theory,Degenerate Perturbation Theory,Square Well Box Perturbation,"A particle of mass $m$ is in a 2D square infinite potential well ($0 \le x \le a, 0 \le y \le a$). A perturbation $H' = V_0$ is added in the quadrant $0 \le x \le a/2, 0 \le y \le a/2$. What is the first-order energy shift for the ground state $(n_x=1, n_y=1)$?","$\frac{V_0}{4}$","$\frac{V_0}{2}$","$V_0$","$\frac{V_0}{8}$",A,"The unperturbed ground state wavefunction for a 2D square well is:
+
+$$\psi_{1,1}^{(0)}(x,y) = \frac{2}{a} \sin\left(\frac{\pi x}{a}\right) \sin\left(\frac{\pi y}{a}\right)$$
+
+The first-order energy correction is given by:
+
+$$E_{1,1}^{(1)} = \int_0^{a/2} dx \int_0^{a/2} dy \, |\psi_{1,1}^{(0)}(x,y)|^2 \, V_0$$
+
+$$E_{1,1}^{(1)} = V_0 \left[ \frac{2}{a} \int_0^{a/2} \sin^2\left(\frac{\pi x}{a}\right) dx \right] \left[ \frac{2}{a} \int_0^{a/2} \sin^2\left(\frac{\pi y}{a}\right) dy \right]$$
+
+Using symmetry, the integral of $\sin^2\left(\frac{\pi x}{a}\right)$ over half the well ($0$ to $a/2$) is half of the total integral ($0$ to $a$):
+
+$$\int_0^{a/2} \sin^2\left(\frac{\pi x}{a}\right) dx = \frac{a}{4}$$
+
+Substituting this back into the expression:
+
+$$E_{1,1}^{(1)} = V_0 \left( \frac{2}{a} \cdot \frac{a}{4} \right) \left( \frac{2}{a} \cdot \frac{a}{4} \right) = V_0 \left( \frac{1}{2} \right) \left( \frac{1}{2} \right) = \frac{V_0}{4}$$",3.5,Medium,active
+9,MCQ,CSIR NET,Quantum Mechanics,Time-Independent Perturbation Theory,Non-Degenerate Perturbation Theory,State Vector Corrections,"In first-order non-degenerate perturbation theory, what is the expression for the first-order correction $|\psi_k^{(1)}\rangle$ to the eigenstate $|k^{(0)}\rangle$ when perturbed by $H'$?","$\sum_{m \neq k} \frac{\langle m^{(0)} | H' | k^{(0)} \rangle}{E_k^{(0)} - E_m^{(0)}} |m^{(0)}\rangle$","$\sum_{m \neq k} \frac{\langle m^{(0)} | H' | k^{(0)} \rangle}{E_m^{(0)} - E_k^{(0)}} |m^{(0)}\rangle$","$\sum_{m} \frac{|\langle m^{(0)} | H' | k^{(0)} \rangle|^2}{E_k^{(0)} - E_m^{(0)}} |m^{(0)}\rangle$","$\frac{H' |k^{(0)}\rangle}{E_k^{(0)}}$",A,"Expanding the perturbed state $|\psi_k\rangle = |k^{(0)}\rangle + \lambda |\psi_k^{(1)}\rangle + \dots$ in the unperturbed basis $\{|m^{(0)}\rangle\}$:
+
+$$|\psi_k^{(1)}\rangle = \sum_{m \neq k} c_{km}^{(1)} |m^{(0)}\rangle$$
+
+Substituting this into the Schrödinger equation $(H_0 + \lambda H')|\psi_k\rangle = (E_k^{(0)} + \lambda E_k^{(1)} + \dots)|\psi_k\rangle$ and equating first-order terms in $\lambda$:
+
+$$(H_0 - E_k^{(0)}) |\psi_k^{(1)}\rangle = (E_k^{(1)} - H') |k^{(0)}\rangle$$
+
+Taking the inner product with $\langle m^{(0)}|$ (for $m \neq k$):
+
+$$\langle m^{(0)} | (H_0 - E_k^{(0)}) |\psi_k^{(1)}\rangle = \langle m^{(0)} | (E_k^{(1)} - H') |k^{(0)}\rangle$$
+
+$$(E_m^{(0)} - E_k^{(0)}) c_{km}^{(1)} = -\langle m^{(0)} | H' | k^{(0)}\rangle$$
+
+Solving for $c_{km}^{(1)}$:
+
+$$c_{km}^{(1)} = \frac{\langle m^{(0)} | H' | k^{(0)} \rangle}{E_k^{(0)} - E_m^{(0)}}$$
+
+Thus, $|\psi_k^{(1)}\rangle = \sum_{m \neq k} \frac{\langle m^{(0)} | H' | k^{(0)} \rangle}{E_k^{(0)} - E_m^{(0)}} |m^{(0)}\rangle$.",3.5,Medium,active
+10,MCQ,CSIR NET,Quantum Mechanics,Time-Independent Perturbation Theory,Fine Structure & Relativistic Effects,Relativistic Mass Correction,"The relativistic kinetic energy correction to the Hydrogen atom Hamiltonian is given by $H'_{rel} = -\frac{p^4}{8 m^3 c^2}$. How does this energy correction scale with the fine-structure constant $\alpha$ relative to the unperturbed energy $E_n^{(0)}$?","$\frac{E_{rel}^{(1)}}{E_n^{(0)}} \propto \alpha^2$","$\frac{E_{rel}^{(1)}}{E_n^{(0)}} \propto \alpha$","$\frac{E_{rel}^{(1)}}{E_n^{(0)}} \propto \alpha^4$","$\frac{E_{rel}^{(1)}}{E_n^{(0)}} \propto \frac{1}{\alpha^2}$",A,"The unperturbed energy levels of the hydrogen atom are of the order $E_n^{(0)} \propto m c^2 \alpha^2$, where $\alpha = \frac{e^2}{4\pi\epsilon_0 \hbar c} \approx \frac{1}{137}$.
+
+Evaluating the expectation value of $H'_{rel} = -\frac{1}{2 m c^2} \left(\frac{p^2}{2m}\right)^2 = -\frac{1}{2 m c^2} (T^{(0)})^2$:
+
+Since kinetic energy $T^{(0)} \approx |E_n^{(0)}| \propto m c^2 \alpha^2$, we have:
+
+$$E_{rel}^{(1)} \sim \frac{(m c^2 \alpha^2)^2}{m c^2} = m c^2 \alpha^4$$
+
+Taking the ratio of the relativistic energy correction to the unperturbed energy:
+
+$$\frac{E_{rel}^{(1)}}{E_n^{(0)}} \sim \frac{m c^2 \alpha^4}{m c^2 \alpha^2} = \alpha^2$$
+
+Thus, fine-structure corrections are suppressed relative to the gross Bohr energy levels by a factor of $\alpha^2 \approx 10^{-4}$.",5.0,Hard,active
+11,MCQ,CSIR NET,Quantum Mechanics,Time-Independent Perturbation Theory,Fine Structure & Relativistic Effects,Spin-Orbit Coupling,"The spin-orbit interaction term in a hydrogenic atom is given by $H'_{SO} = \frac{e^2}{8\pi\epsilon_0 m^2 c^2 r^3} \vec{L} \cdot \vec{S}$. What is the expectation value of $\vec{L} \cdot \vec{S}$ in a state with quantum numbers $j, l,$ and $s = 1/2$?","$\frac{\hbar^2}{2} [j(j+1) - l(l+1) - 3/4]$","$\frac{\hbar^2}{2} [j(j+1) - l(l+1)]$","$\hbar^2 [j(j+1) - l(l+1) - 1/2]$","$\frac{\hbar^2}{4} [j(j+1) - l(l+1)]$",A,"The total angular momentum operator is $\vec{J} = \vec{L} + \vec{S}$.
+
+Squaring both sides:
+
+$$\vec{J}^2 = (\vec{L} + \vec{S})^2 = \vec{L}^2 + \vec{S}^2 + 2\vec{L} \cdot \vec{S}$$
+
+Solving for $\vec{L} \cdot \vec{S}$:
+
+$$\vec{L} \cdot \vec{S} = \frac{1}{2} (\vec{J}^2 - \vec{L}^2 - \vec{S}^2)$$
+
+Taking the expectation value in an eigenstate $|j, l, s\rangle$:
+
+$$\langle \vec{L} \cdot \vec{S} \rangle = \frac{\hbar^2}{2} [j(j+1) - l(l+1) - s(s+1)]$$
+
+For an electron with spin $s = 1/2$, $s(s+1) = \frac{1}{2}\left(\frac{3}{2}\right) = \frac{3}{4}$:
+
+$$\langle \vec{L} \cdot \vec{S} \rangle = \frac{\hbar^2}{2} \left[ j(j+1) - l(l+1) - \frac{3}{4} \right]$$",3.5,Medium,active
+12,MCQ,CSIR NET,Quantum Mechanics,Time-Independent Perturbation Theory,Non-Degenerate Perturbation Theory,Electric Dipole Perturbation in Box,"A particle of mass $m$ is confined in a 1D infinite square well extending from $x = -a/2$ to $x = a/2$. A weak constant electric field $\mathcal{E}$ is applied along the $x$-axis, adding a perturbation $H' = -q \mathcal{E} x$. What is the first-order energy correction $E_n^{(1)}$ for any state $n$?","$0$","$-q \mathcal{E} a$","$\frac{q \mathcal{E} a}{2}$","$-q \mathcal{E} \frac{a}{2}$",A,"The unperturbed potential $V(x)$ is symmetric about the origin ($x = 0$):
+
+$$V(-x) = V(x)$$
+
+Consequently, the unperturbed wavefunctions $\psi_n^{(0)}(x)$ have definite parity:
+* Even states ($n=1, 3, 5, \dots$): $\psi_n^{(0)}(x) \propto \cos\left(\frac{n\pi x}{a}\right)$
+* Odd states ($n=2, 4, 6, \dots$): $\psi_n^{(0)}(x) \propto \sin\left(\frac{n\pi x}{a}\right)$
+
+For any definite parity state, the probability density $|\psi_n^{(0)}(x)|^2$ is an EVEN function of $x$.
+
+The first-order energy correction is:
+
+$$E_n^{(1)} = \langle n^{(0)} | H' | n^{(0)} \rangle = -q \mathcal{E} \int_{-a/2}^{a/2} x |\psi_n^{(0)}(x)|^2 dx$$
+
+Since $x$ is an ODD function and $|\psi_n^{(0)}(x)|^2$ is an EVEN function, the integrand is ODD over the symmetric interval $[-a/2, a/2]$.
+
+Therefore, $E_n^{(1)} = 0$ for all states $n$.",3.5,Easy,active
+13,MCQ,CSIR NET,Quantum Mechanics,Time-Independent Perturbation Theory,Zeeman Effect,Weak-Field Zeeman Splitting,"In the presence of a weak uniform magnetic field $\vec{B} = B_0 \hat{z}$, the energy levels of a Hydrogen atom split according to the Zeeman effect. What is the first-order energy shift $\Delta E_{Zeeman}$ for a state $|j, l, s, m_j\rangle$?","$g_J \mu_B B_0 m_j$","$\mu_B B_0 m_j$","$g_J \mu_B B_0 l$","$\frac{1}{2} g_J \mu_B B_0 m_j$",A,"In a weak magnetic field, spin-orbit coupling dominates, so $j, l, s, m_j$ remain good quantum numbers.
+
+The magnetic interaction Hamiltonian is $H'_Z = -\vec{\mu} \cdot \vec{B} = \frac{\mu_B}{\hbar} (\vec{L} + 2\vec{S}) \cdot (B_0 \hat{z}) = \frac{\mu_B B_0}{\hbar} (L_z + 2 S_z)$, where $\mu_B = \frac{e\hbar}{2m}$ is the Bohr magneton.
+
+By the Wigner-Eckart theorem (or Projection theorem), the matrix elements of $\vec{L} + 2\vec{S}$ are proportional to $\vec{J}$:
+
+$$\langle j, l, s, m_j | L_z + 2 S_z | j, l, s, m_j \rangle = g_J \langle j, l, s, m_j | J_z | j, l, s, m_j \rangle = g_J \hbar m_j$$
+
+where $g_J$ is the Landé g-factor:
+
+$$g_J = 1 + \frac{j(j+1) + s(s+1) - l(l+1)}{2j(j+1)}$$
+
+Substituting this back yields the energy shift:
+
+$$\Delta E_{Zeeman} = g_J \mu_B B_0 m_j$$",3.5,Medium,active
+14,MCQ,CSIR NET,Quantum Mechanics,Time-Independent Perturbation Theory,Non-Degenerate Perturbation Theory,Shifted Harmonic Oscillator,"A 1D harmonic oscillator with unperturbed Hamiltonian $H_0 = \frac{p^2}{2m} + \frac{1}{2}m\omega^2 x^2$ is subjected to a perturbation $H' = \frac{1}{2}\epsilon m \omega^2 x^2$, where $\epsilon \ll 1$. What is the exact ground state energy $E_0$ up to second order in $\epsilon$?","$\frac{1}{2}\hbar\omega \left(1 + \frac{1}{2}\epsilon - \frac{1}{8}\epsilon^2\right)$","$\frac{1}{2}\hbar\omega \left(1 + \epsilon - \epsilon^2\right)$","$\frac{1}{2}\hbar\omega \left(1 + \frac{1}{2}\epsilon + \frac{1}{8}\epsilon^2\right)$","$\frac{1}{2}\hbar\omega (1 + \epsilon)$",A,"The total Hamiltonian can be rewritten exactly by redefining the frequency $\omega' = \omega \sqrt{1 + \epsilon}$:
+
+$$H = H_0 + H' = \frac{p^2}{2m} + \frac{1}{2}m\omega^2 (1 + \epsilon) x^2 = \frac{p^2}{2m} + \frac{1}{2}m(\omega')^2 x^2$$
+
+The exact ground state energy for frequency $\omega'$ is:
+
+$$E_0 = \frac{1}{2}\hbar\omega' = \frac{1}{2}\hbar\omega \sqrt{1 + \epsilon}$$
+
+Using the Taylor expansion $\sqrt{1 + \epsilon} = 1 + \frac{1}{2}\epsilon - \frac{1}{8}\epsilon^2 + O(\epsilon^3)$ for $\epsilon \ll 1$:
+
+$$E_0 = \frac{1}{2}\hbar\omega \left(1 + \frac{1}{2}\epsilon - \frac{1}{8}\epsilon^2\right)$$
+
+This confirms that perturbation theory reproduces the exact series expansion term by term.",5.0,Hard,active
+15,MCQ,CSIR NET,Quantum Mechanics,Time-Independent Perturbation Theory,Degenerate Perturbation Theory,Symmetry Breaking in 2D Oscillator,"A 2D isotropic harmonic oscillator has unperturbed Hamiltonian $H_0 = \frac{p_x^2 + p_y^2}{2m} + \frac{1}{2}m\omega^2 (x^2 + y^2)$. A perturbation $H' = \delta \cdot m \omega^2 x y$ is applied. What are the first-order perturbed energies for the two-fold degenerate first excited state level ($E^{(0)} = 2\hbar\omega$)?","$2\hbar\omega + \frac{1}{2}\delta\hbar\omega \text{ and } 2\hbar\omega - \frac{1}{2}\delta\hbar\omega$","$2\hbar\omega + \delta\hbar\omega \text{ and } 2\hbar\omega - \delta\hbar\omega$","$2\hbar\omega + \delta^2\hbar\omega \text{ and } 2\hbar\omega - \delta^2\hbar\omega$","$2\hbar\omega \text{ (Undegenerate)}$",A,"The unperturbed first excited level ($E^{(0)} = 2\hbar\omega$) is 2-fold degenerate, spanned by $|1, 0\rangle$ and $|0, 1\rangle$.
+
+We evaluate the perturbation matrix elements $W_{ij} = \langle i | \delta \cdot m \omega^2 x y | j \rangle$ in this basis:
+
+1. $W_{11} = \delta \cdot m \omega^2 \langle 1|x|1\rangle \langle 0|y|0\rangle = 0$ (since $\langle 1|x|1\rangle = 0$)
+2. $W_{22} = \delta \cdot m \omega^2 \langle 0|x|0\rangle \langle 1|y|1\rangle = 0$
+3. $W_{12} = \delta \cdot m \omega^2 \langle 1|x|0\rangle \langle 0|y|1\rangle$
+
+Using $\langle 1|x|0\rangle = \sqrt{\frac{\hbar}{2m\omega}}$ and $\langle 0|y|1\rangle = \sqrt{\frac{\hbar}{2m\omega}}$:
+
+$$W_{12} = \delta \cdot m \omega^2 \left(\sqrt{\frac{\hbar}{2m\omega}}\right) \left(\sqrt{\frac{\hbar}{2m\omega}}\right) = \delta \cdot m \omega^2 \left(\frac{\hbar}{2m\omega}\right) = \frac{1}{2}\delta\hbar\omega$$
+
+The perturbation matrix is $W = \begin{pmatrix} 0 & \frac{1}{2}\delta\hbar\omega \\ \frac{1}{2}\delta\hbar\omega & 0 \end{pmatrix}$.
+
+Solving $\det(W - E^{(1)}I) = 0$ yields eigenvalues:
+
+$$E^{(1)} = \pm \frac{1}{2}\delta\hbar\omega$$
+
+Adding these shifts to $E^{(0)} = 2\hbar\omega$ gives:
+
+$$E_+ = 2\hbar\omega + \frac{1}{2}\delta\hbar\omega \quad \text{and} \quad E_- = 2\hbar\omega - \frac{1}{2}\delta\hbar\omega$$",5.0,Hard,active
+16,MCQ,CSIR NET,Quantum Mechanics,Time-Independent Perturbation Theory,Fine Structure & Relativistic Effects,Darwin Term,"In hydrogenic atoms, the Darwin term $H'_{Darwin} = \frac{\hbar^2}{8 m^2 c^2} \nabla^2 V(r) = \frac{\pi e^2 \hbar^2}{2 m^2 c^2 (4\pi\epsilon_0)} \delta^3(\vec{r})$ represents a relativistic correction. Which orbital states experience a non-zero Darwin energy shift?","Only $s$-states ($l=0$)","Only $p$-states ($l=1$)","All states with $l > 0$","All states regardless of $l$",A,"The Darwin perturbation Hamiltonian is proportional to a 3D Dirac delta function centered at the origin:
+
+$$H'_{Darwin} \propto \delta^3(\vec{r})$$
+
+The first-order energy shift is:
+
+$$E_{Darwin}^{(1)} = \langle n, l, m | H'_{Darwin} | n, l, m \rangle \propto |\psi_{nlm}(\vec{0})|^2$$
+
+In central potentials, the spatial wavefunction evaluated at the origin $\vec{r} = 0$ scales as $r^l$.
+
+1. For $l = 0$ ($s$-states): $R_{n0}(0) \neq 0$, so $|\psi_{n00}(\vec{0})|^2 > 0$.
+2. For $l > 0$ ($p, d, f$ states): $R_{nl}(0) = 0$, so $|\psi_{nlm}(\vec{0})|^2 = 0$.
+
+Thus, only $s$-states ($l=0$) experience a non-zero Darwin term correction.",3.5,Easy,active
+17,MCQ,CSIR NET,Quantum Mechanics,Time-Independent Perturbation Theory,Zeeman Effect,Strong-Field Paschen-Back Effect,"In a very strong uniform magnetic field $B_0$ (Paschen-Back regime where magnetic interaction dominates over spin-orbit coupling), what is the first-order energy shift $\Delta E_{PB}$ for a Hydrogen atom state $|n, l, m_l, m_s\rangle$?","$\mu_B B_0 (m_l + 2 m_s)$","$\mu_B B_0 (m_l + m_s)$","$g_J \mu_B B_0 m_j$","$\frac{1}{2}\mu_B B_0 (2m_l + m_s)$",A,"In the Paschen-Back regime, the magnetic field $B_0$ is strong enough to uncouple orbital angular momentum $\vec{L}$ and spin angular momentum $\vec{S}$. Thus, $l, m_l, s, m_s$ become the good quantum numbers rather than $j, m_j$.
+
+The uncoupled magnetic Hamiltonian is:
+
+$$H'_Z = \frac{\mu_B B_0}{\hbar} (L_z + 2 S_z)$$
+
+Evaluating the expectation value in the uncoupled basis $|n, l, m_l, m_s\rangle$:
+
+$$\Delta E_{PB} = \frac{\mu_B B_0}{\hbar} \left( \langle L_z \rangle + 2 \langle S_z \rangle \right) = \frac{\mu_B B_0}{\hbar} \left( m_l \hbar + 2 m_s \hbar \right) = \mu_B B_0 (m_l + 2 m_s)$$",3.5,Medium,active
+18,MCQ,CSIR NET,Quantum Mechanics,Time-Independent Perturbation Theory,Non-Degenerate Perturbation Theory,Higher-Order Formula,"In time-independent perturbation theory, what is the general formula for the second-order correction $E_k^{(2)}$ to a non-degenerate energy state $E_k^{(0)}$?","$\sum_{m \neq k} \frac{|\langle m^{(0)} | H' | k^{(0)} \rangle|^2}{E_k^{(0)} - E_m^{(0)}}$","$\sum_{m \neq k} \frac{|\langle m^{(0)} | H' | k^{(0)} \rangle|^2}{E_m^{(0)} - E_k^{(0)}}$","$\sum_{m} \frac{\langle m^{(0)} | H' | k^{(0)} \rangle}{E_k^{(0)} - E_m^{(0)}}$","$\frac{|\langle k^{(0)} | H' | k^{(0)} \rangle|^2}{E_k^{(0)}}$",A,"By expanding Schrödinger's equation to second order in the perturbation parameter $\lambda$:
+
+$$H_0 |\psi_k^{(2)}\rangle + H' |\psi_k^{(1)}\rangle = E_k^{(0)} |\psi_k^{(2)}\rangle + E_k^{(1)} |\psi_k^{(1)}\rangle + E_k^{(2)} |k^{(0)}\rangle$$
+
+Taking the inner product with $\langle k^{(0)}|$:
+
+$$\langle k^{(0)} | H_0 | \psi_k^{(2)} \rangle + \langle k^{(0)} | H' | \psi_k^{(1)} \rangle = E_k^{(0)} \langle k^{(0)} | \psi_k^{(2)} \rangle + E_k^{(1)} \langle k^{(0)} | \psi_k^{(1)} \rangle + E_k^{(2)}$$
+
+Since $\langle k^{(0)} | H_0 = E_k^{(0)} \langle k^{(0)}|$ and choosing intermediate normalization $\langle k^{(0)} | \psi_k^{(1)} \rangle = 0$:
+
+$$E_k^{(2)} = \langle k^{(0)} | H' | \psi_k^{(1)} \rangle$$
+
+Substituting $|\psi_k^{(1)}\rangle = \sum_{m \neq k} \frac{\langle m^{(0)} | H' | k^{(0)} \rangle}{E_k^{(0)} - E_m^{(0)}} |m^{(0)}\rangle$:
+
+$$E_k^{(2)} = \sum_{m \neq k} \frac{|\langle m^{(0)} | H' | k^{(0)} \rangle|^2}{E_k^{(0)} - E_m^{(0)}}$$",3.5,Easy,active
+19,MCQ,CSIR NET,Quantum Mechanics,Time-Independent Perturbation Theory,Non-Degenerate Perturbation Theory,Symmetric Potential Perturbation,"A particle is in an infinite square well ($0 \le x \le a$). A perturbation $H' = V_0 \cos\left(\frac{\pi x}{a}\right)$ is applied. What is the first-order energy correction $E_n^{(1)}$ for any state $n$?","$0$","$\frac{V_0}{2}$","$\frac{2V_0}{\pi}$","$\frac{V_0}{n}$",A,"Shift coordinates to $y = x - a/2$ so the well extends from $y = -a/2$ to $y = a/2$.
+
+The probability density $|\psi_n(y)|^2$ is strictly EVEN under $y \to -y$ for all states $n$.
+
+Expressed in $y$:
+
+$$H' = V_0 \cos\left(\frac{\pi (y + a/2)}{a}\right) = V_0 \cos\left(\frac{\pi y}{a} + \frac{\pi}{2}\right) = -V_0 \sin\left(\frac{\pi y}{a}\right)$$
+
+Notice that $-V_0 \sin\left(\frac{\pi y}{a}\right)$ is an ODD function of $y$.
+
+Evaluating the first-order energy correction:
+
+$$E_n^{(1)} = \int_{-a/2}^{a/2} |\psi_n(y)|^2 \left[ -V_0 \sin\left(\frac{\pi y}{a}\right) \right] dy$$
+
+Since the integrand is the product of an EVEN function and an ODD function over a symmetric domain $[-a/2, a/2]$, the integral is strictly zero.
+
+Thus, $E_n^{(1)} = 0$ for all $n$.",3.5,Medium,active
+20,MCQ,CSIR NET,Quantum Mechanics,Time-Independent Perturbation Theory,Fine Structure & Relativistic Effects,Fine Structure Total Shift,"Including relativistic kinetic correction, spin-orbit coupling, and the Darwin term, what is the combined first-order fine-structure energy shift $\Delta E_{FS}$ for hydrogenic energy levels?","$\frac{E_n^{(0)} \alpha^2 Z^2}{n^2} \left( \frac{n}{j + 1/2} - \frac{3}{4} \right)$","$\frac{E_n^{(0)} \alpha^2 Z^2}{n} \left( \frac{n}{j + 1/2} + \frac{3}{4} \right)$","$\frac{E_n^{(0)} \alpha Z}{n^2} \left( \frac{1}{j + 1/2} - \frac{3}{4} \right)$","$\frac{E_n^{(0)} \alpha^2 Z^2}{2n^2} \left( \frac{n}{j} - 1 \right)$",A,"Summing all three fine-structure corrections ($E_{rel}^{(1)} + E_{SO}^{(1)} + E_{Darwin}^{(1)}$) yields a unified expression depending only on principal quantum number $n$ and total angular momentum $j$ (independent of $l$):
+
+$$\Delta E_{FS} = \frac{E_n^{(0)} \alpha^2 Z^2}{n^2} \left( \frac{n}{j + 1/2} - \frac{3}{4} \right)$$
+
+where $E_n^{(0)} = -\frac{13.6 Z^2}{n^2}\text{ eV}$ and $\alpha \approx \frac{1}{137}$ is the fine-structure constant.
+
+This formula demonstrates that states with the same $n$ and $j$ (e.g., $2s_{1/2}$ and $2p_{1/2}$) remain degenerate under first-order fine structure (this degeneracy is broken by QED Lamb shift).",5.0,Hard,active
+21,MCQ,CSIR NET,Quantum Mechanics,Time-Independent Perturbation Theory,Non-Degenerate Perturbation Theory,Ground State Energy Shift,"A system with unperturbed Hamiltonian $H_0 = \begin{pmatrix} E_0 & 0 \\ 0 & 2E_0 \end{pmatrix}$ is subjected to a perturbation $H' = \lambda \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$, where $\lambda \ll E_0$. What is the ground state energy of the system up to second order in $\lambda$?","$E_0 - \frac{\lambda^2}{E_0}$","$E_0 + \frac{\lambda^2}{E_0}$","$E_0 - \frac{\lambda^2}{2E_0}$","$E_0 + \lambda$",A,"1. **Unperturbed System:**
+   * Ground state: $|1^{(0)}\rangle = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$ with energy $E_1^{(0)} = E_0$.
+   * Excited state: $|2^{(0)}\rangle = \begin{pmatrix} 0 \\ 1 \end{pmatrix}$ with energy $E_2^{(0)} = 2E_0$.
+
+2. **First-order correction to ground state:**
+   $$E_1^{(1)} = \langle 1^{(0)} | H' | 1^{(0)} \rangle = \begin{pmatrix} 1 & 0 \end{pmatrix} \begin{pmatrix} 0 & \lambda \\ \lambda & 0 \end{pmatrix} \begin{pmatrix} 1 \\ 0 \end{pmatrix} = 0$$
+
+3. **Second-order correction to ground state:**
+   $$E_1^{(2)} = \frac{|\langle 2^{(0)} | H' | 1^{(0)} \rangle|^2}{E_1^{(0)} - E_2^{(0)}}$$
+
+   Matrix element $\langle 2^{(0)} | H' | 1^{(0)} \rangle = \begin{pmatrix} 0 & 1 \end{pmatrix} \begin{pmatrix} 0 & \lambda \\ \lambda & 0 \end{pmatrix} \begin{pmatrix} 1 \\ 0 \end{pmatrix} = \lambda$.
+
+   $$E_1^{(2)} = \frac{\lambda^2}{E_0 - 2E_0} = -\frac{\lambda^2}{E_0}$$
+
+Combining terms up to second order:
+$$E_{ground} = E_1^{(0)} + E_1^{(1)} + E_1^{(2)} = E_0 - \frac{\lambda^2}{E_0}$$",3.5,Medium,active
+22,MCQ,CSIR NET,Quantum Mechanics,Time-Independent Perturbation Theory,Degenerate Perturbation Theory,Removal of Degeneracy,"Under what condition does a perturbation $H'$ completely remove the degeneracy of a $d$-fold degenerate energy level at first order?","When all $d$ eigenvalues of the perturbation matrix $W_{ij} = \langle i | H' | j \rangle$ are distinct.","When all matrix elements $W_{ij}$ are non-zero.","When the trace of the perturbation matrix $W$ is zero.","When $H'$ commutes with the unperturbed Hamiltonian $H_0$.",A,"In degenerate perturbation theory, the first-order energy corrections $\Delta E_i^{(1)}$ ($i = 1, 2, \dots, d$) are the eigenvalues of the $d \times d$ perturbation matrix $W_{ij} = \langle i | H' | j \rangle$ evaluated within the degenerate subspace.
+
+* If all $d$ eigenvalues of $W$ are mutually distinct ($\Delta E_i^{(1)} \neq \Delta E_j^{(1)}$ for $i \neq j$), the single degenerate energy level splits into $d$ completely distinct sub-levels.
+* In this case, the first-order perturbation completely lifts (removes) the degeneracy.",3.5,Easy,active
+23,MCQ,CSIR NET,Quantum Mechanics,Time-Independent Perturbation Theory,Non-Degenerate Perturbation Theory,Validity Criterion,"What is the condition for the validity of non-degenerate time-independent perturbation theory when applying a perturbation $H'$ to a system with unperturbed states $\{|n^{(0)}\rangle\}$?","$|\langle m^{(0)} | H' | n^{(0)} \rangle| \ll |E_n^{(0)} - E_m^{(0)}|$ for all $m \neq n$","$|\langle n^{(0)} | H' | n^{(0)} \rangle| \ll E_n^{(0)}$","$|E_n^{(0)} - E_m^{(0)}| \ll |\langle m^{(0)} | H' | n^{(0)} \rangle|$","$\langle m^{(0)} | H' | n^{(0)} \rangle = 0$ for all $m \neq n$",A,"The first-order correction to the state vector is given by:
+
+$$|\psi_n^{(1)}\rangle = \sum_{m \neq n} \frac{\langle m^{(0)} | H' | n^{(0)} \rangle}{E_n^{(0)} - E_m^{(0)}} |m^{(0)}\rangle$$
+
+For expansion-based perturbation theory to converge rapidly, the magnitude of the correction term must be much smaller than the unperturbed state ($||\psi_n^{(1)}|| \ll ||n^{(0)}|| = 1$).
+
+This requires that the off-diagonal matrix elements connecting different unperturbed states be much smaller than the energy gap between those states:
+
+$$|\langle m^{(0)} | H' | n^{(0)} \rangle| \ll |E_n^{(0)} - E_m^{(0)}| \quad \forall m \neq n$$
+
+This criterion breaks down for degenerate or near-degenerate levels ($E_n^{(0)} \approx E_m^{(0)}$), necessitating degenerate perturbation theory.",3.5,Medium,active
+24,MCQ,CSIR NET,Quantum Mechanics,Time-Independent Perturbation Theory,Zeeman Effect,Normal vs Anomalous Zeeman Effect,"Which quantum condition determines whether a system exhibits the Normal Zeeman effect (splitting into 3 spectral lines) rather than the Anomalous Zeeman effect?","Total spin $S = 0$ (Zero spin)","Total orbital angular momentum $L = 0$","Strong magnetic field limit","Half-integer total angular momentum $J$",A,"1. **Normal Zeeman Effect:** Occurs in systems where total electron spin $S = 0$ (singlet states). Because $S = 0$, $J = L$ and the Landé g-factor $g_J = 1$. The energy level splitting $\Delta E = \mu_B B_0 m_L$ is uniform and independent of $L$, leading to exactly 3 spectral lines under dipole selection rules ($\Delta m_L = 0, \pm 1$).
+
+2. **Anomalous Zeeman Effect:** Occurs when total spin $S \neq 0$. The Landé g-factor depends on $L, S,$ and $J$, producing non-uniform splittings and complex multi-line spectrum patterns.",3.5,Easy,active
+25,MCQ,CSIR NET,Quantum Mechanics,Time-Independent Perturbation Theory,Non-Degenerate Perturbation Theory,Delta Function at Edge of Well,"A particle of mass $m$ is trapped in a 1D infinite square well extending from $x = 0$ to $x = a$. A perturbation $H' = V_0 a \, \delta(x)$ is placed at the left boundary wall $x = 0$. What is the first-order energy correction $E_n^{(1)}$ for any state $n$?","$0$","$\frac{2V_0}{a}$","$V_0$","$\frac{V_0}{2}$",A,"The unperturbed wavefunctions for an infinite well extending from $x = 0$ to $x = a$ are:
+
+$$\psi_n^{(0)}(x) = \sqrt{\frac{2}{a}} \sin\left(\frac{n\pi x}{a}\right)$$
+
+Due to the rigid infinite potential barriers at the boundaries ($x \le 0$ and $x \ge a$), the wavefunction must satisfy hard-wall boundary conditions:
+
+$$\psi_n^{(0)}(0) = 0 \quad \text{and} \quad \psi_n^{(0)}(a) = 0$$
+
+Evaluating the first-order energy correction:
+
+$$E_n^{(1)} = \int_0^a |\psi_n^{(0)}(x)|^2 \cdot V_0 a \, \delta(x) \, dx = V_0 a |\psi_n^{(0)}(0)|^2$$
+
+Since $\psi_n^{(0)}(0) = 0$:
+
+$$E_n^{(1)} = V_0 a (0)^2 = 0$$
+
+Thus, a delta function perturbation located precisely at an impenetrable boundary wall has zero effect at first order.",3.5,Medium,active

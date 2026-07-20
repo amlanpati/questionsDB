@@ -22,50 +22,35 @@
         /* Dark Theme Default styling rules */
         :root,
         [data-theme="dark"] {
-            --bg-main: #111827;
-            /* gray-900 */
-            --bg-card: #1f2937;
-            /* gray-800 */
-            --bg-input: #0f172a;
-            /* slate-900 */
-            --text-main: #f3f4f6;
-            /* gray-100 */
-            --text-muted: #9ca3af;
-            /* gray-400 */
-            --border-color: #374151;
-            /* gray-700 */
+            --bg-main: #111827;   /* gray-900 */
+            --bg-card: #1f2937;   /* gray-800 */
+            --bg-input: #0f172a;  /* slate-900 */
+            --text-main: #f3f4f6;  /* gray-100 */
+            --text-muted: #9ca3af; /* gray-400 */
+            --border-color: #374151; /* gray-700 */
+            --bg-bubble: rgba(16, 185, 129, 0.1); /* Soft emerald tint */
         }
 
         /* Light Theme Configuration */
         [data-theme="light"] {
-            --bg-main: #f3f4f6;
-            /* gray-100 */
-            --bg-card: #ffffff;
-            /* pure white */
-            --bg-input: #f9fafb;
-            /* gray-50 */
-            --text-main: #1f2937;
-            /* gray-800 */
-            --text-muted: #4b5563;
-            /* gray-600 */
-            --border-color: #e5e7eb;
-            /* gray-200 */
+            --bg-main: #f3f4f6;   /* gray-100 */
+            --bg-card: #ffffff;   /* pure white */
+            --bg-input: #f9fafb;  /* gray-50 */
+            --text-main: #1f2937;  /* gray-800 */
+            --text-muted: #4b5563; /* gray-600 */
+            --border-color: #e5e7eb; /* gray-200 */
+            --bg-bubble: rgba(16, 185, 129, 0.12); /* Pop out on white canvas */
         }
 
         /* Comfort Sepia Configuration */
         [data-theme="sepia"] {
-            --bg-main: #f4ecd8;
-            /* Warm book paper */
-            --bg-card: #fdf6e3;
-            /* Solarized light base */
-            --bg-input: #eae0c8;
-            /* Inner inputs dark sepia */
-            --text-main: #5c4033;
-            /* Deep dark brown */
-            --text-muted: #7f604c;
-            /* Soft brown tone */
-            --border-color: #e4d5b6;
-            /* Border blend */
+            --bg-main: #f4ecd8;   /* Warm book paper */
+            --bg-card: #fdf6e3;   /* Solarized light base */
+            --bg-input: #eae0c8;  /* Inner inputs dark sepia */
+            --text-main: #5c4033;  /* Deep dark brown */
+            --text-muted: #7f604c; /* Soft brown tone */
+            --border-color: #e4d5b6; /* Border blend */
+            --bg-bubble: #e1d4b7;   /* Warm dark sepia tint */
         }
 
         /* Bind CSS Custom properties dynamically into application elements */
@@ -87,6 +72,13 @@
         .option-btn {
             background-color: var(--bg-input);
             border-color: var(--border-color);
+        }
+
+        /* Dynamic Theme Injection Tracker for Neutral State Option Bubbles */
+        .bg-bubble-state {
+            background-color: var(--bg-bubble) !important;
+            color: var(--text-main) !important;
+            border-color: var(--border-color) !important;
         }
     </style>
 </head>
@@ -128,9 +120,12 @@
                     class="w-full border rounded px-3 py-2 text-sm focus:outline-none focus:border-emerald-500">
                     <option value="">-- Select Subject --</option>
                     <option value="Physics">Physics</option>
+                    <option value="Chemistry">Chemistry</option>
+                    <option value="Botany">Botany</option>
+                    <option value="Zoology">Zoology</option>
                     <option value="Computer_Science">Computer Science</option>
-                    <option value="Biology">Biology</option>
                     <option value="Indian_Polity">Indian Polity</option>
+                    <option value="Quantum_Mechanics">Quantum Mechanics</option>
                 </select>
             </div>
 
@@ -212,25 +207,25 @@
                         <button data-opt="A"
                             class="option-btn w-full text-left border rounded-lg p-4 transition flex items-center gap-3 cursor-pointer">
                             <span
-                                class="w-6 h-6 rounded-full bg-emerald-500/10 text-xs font-bold flex items-center justify-center border border-emerald-500/30">A</span>
+                                class="w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center border shrink-0">A</span>
                             <span class="opt-text text-sm"></span>
                         </button>
                         <button data-opt="B"
                             class="option-btn w-full text-left border rounded-lg p-4 transition flex items-center gap-3 cursor-pointer">
                             <span
-                                class="w-6 h-6 rounded-full bg-emerald-500/10 text-xs font-bold flex items-center justify-center border border-emerald-500/30">B</span>
+                                class="w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center border shrink-0">B</span>
                             <span class="opt-text text-sm"></span>
                         </button>
                         <button data-opt="C"
                             class="option-btn w-full text-left border rounded-lg p-4 transition flex items-center gap-3 cursor-pointer">
                             <span
-                                class="w-6 h-6 rounded-full bg-emerald-500/10 text-xs font-bold flex items-center justify-center border border-emerald-500/30">C</span>
+                                class="w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center border shrink-0">C</span>
                             <span class="opt-text text-sm"></span>
                         </button>
                         <button data-opt="D"
                             class="option-btn w-full text-left border rounded-lg p-4 transition flex items-center gap-3 cursor-pointer">
                             <span
-                                class="w-6 h-6 rounded-full bg-emerald-500/10 text-xs font-bold flex items-center justify-center border border-emerald-500/30">D</span>
+                                class="w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center border shrink-0">D</span>
                             <span class="opt-text text-sm"></span>
                         </button>
                     </div>

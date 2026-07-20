@@ -1,0 +1,316 @@
+id,type,tags,subject,chapter,topic,sub_topic,content,option_A,option_B,option_C,option_D,correct_option,explanation,marks,difficulty,status
+1,MCQ,CSIR NET,Quantum Mechanics,Angular Momentum & Spin,Orbital Angular Momentum,Commutator Algebra,"Evaluate the commutator $[\hat{L}_x, \hat{y}]$, where $\hat{L}_x$ is the x-component of the orbital angular momentum operator and $\hat{y}$ is the position operator in the y-direction.","$i\hbar \hat{z}$","$-i\hbar \hat{z}$","$i\hbar \hat{y}$","$0$",A,"The components of orbital angular momentum are defined as:
+$\hat{L}_x = \hat{y}\hat{p}_z - \hat{z}\hat{p}_y$
+
+We need to evaluate the commutator $[\hat{L}_x, \hat{y}]$:
+
+$$[\hat{L}_x, \hat{y}] = [\hat{y}\hat{p}_z - \hat{z}\hat{p}_y, \hat{y}] = [\hat{y}\hat{p}_z, \hat{y}] - [\hat{z}\hat{p}_y, \hat{y}]$$
+
+Using the properties of commutators and knowing that operators of different coordinates commute ($[\hat{y}, \hat{y}] = 0$, $[\hat{p}_z, \hat{y}] = 0$, $[\hat{z}, \hat{y}] = 0$):
+
+1. $[\hat{y}\hat{p}_z, \hat{y}] = \hat{y}[\hat{p}_z, \hat{y}] + [\hat{y}, \hat{y}]\hat{p}_z = 0$
+2. $[\hat{z}\hat{p}_y, \hat{y}] = \hat{z}[\hat{p}_y, \hat{y}] + [\hat{z}, \hat{y}]\hat{p}_y = \hat{z}(-i\hbar) + 0 = -i\hbar \hat{z}$
+
+Substituting this back into the expression:
+
+$$[\hat{L}_x, \hat{y}] = 0 - (-i\hbar \hat{z}) = i\hbar \hat{z}$$",3.5,Medium,active
+2,MCQ,CSIR NET,Quantum Mechanics,Angular Momentum & Spin,Spin Angular Momentum,Expectation Values,"A spin-1/2 particle is in the state $|\psi\rangle = \frac{1}{\sqrt{5}}|\uparrow\rangle + \frac{2}{\sqrt{5}}|\downarrow\rangle$, where $|\uparrow\rangle$ and $|\downarrow\rangle$ are the eigenstates of $\hat{S}_z$. What is the expectation value of the spin operator $\hat{S}_x$?","$\frac{2\hbar}{5}$","$\frac{\hbar}{5}$","$-\frac{2\hbar}{5}$","$\frac{\hbar}{2}$",A,"The state vector can be written as a spinor in the $\hat{S}_z$ basis:
+
+$$|\psi\rangle = \begin{pmatrix} \frac{1}{\sqrt{5}} \\ \frac{2}{\sqrt{5}} \end{pmatrix}$$
+
+The operator $\hat{S}_x$ for a spin-1/2 particle is $\hat{S}_x = \frac{\hbar}{2} \sigma_x = \frac{\hbar}{2} \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$.
+
+First, apply $\hat{S}_x$ to the state:
+
+$$\hat{S}_x |\psi\rangle = \frac{\hbar}{2} \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} \frac{1}{\sqrt{5}} \\ \frac{2}{\sqrt{5}} \end{pmatrix} = \frac{\hbar}{2} \begin{pmatrix} \frac{2}{\sqrt{5}} \\ \frac{1}{\sqrt{5}} \end{pmatrix}$$
+
+Next, compute the inner product $\langle \psi | \hat{S}_x | \psi \rangle$:
+
+$$\langle \psi | \hat{S}_x | \psi \rangle = \begin{pmatrix} \frac{1}{\sqrt{5}} & \frac{2}{\sqrt{5}} \end{pmatrix} \frac{\hbar}{2} \begin{pmatrix} \frac{2}{\sqrt{5}} \\ \frac{1}{\sqrt{5}} \end{pmatrix} = \frac{\hbar}{2} \left( \frac{1}{\sqrt{5}}\cdot\frac{2}{\sqrt{5}} + \frac{2}{\sqrt{5}}\cdot\frac{1}{\sqrt{5}} \right)$$
+
+$$\langle \psi | \hat{S}_x | \psi \rangle = \frac{\hbar}{2} \left( \frac{2}{5} + \frac{2}{5} \right) = \frac{\hbar}{2} \left( \frac{4}{5} \right) = \frac{2\hbar}{5}$$",3.5,Medium,active
+3,MCQ,CSIR NET,Quantum Mechanics,Angular Momentum & Spin,Addition of Angular Momenta,Spin-Spin Interaction,"For a system of two spin-1/2 particles in the singlet state (total spin $S=0$), what is the eigenvalue of the scalar product operator $\vec{S}_1 \cdot \vec{S}_2$?","$-\frac{3\hbar^2}{4}$","$\frac{\hbar^2}{4}$","$-\frac{\hbar^2}{4}$","$0$",A,"The total spin operator is $\vec{S} = \vec{S}_1 + \vec{S}_2$.
+
+Squaring both sides gives:
+
+$$S^2 = (\vec{S}_1 + \vec{S}_2)^2 = S_1^2 + S_2^2 + 2\vec{S}_1 \cdot \vec{S}_2$$
+
+Rearranging for the scalar product $\vec{S}_1 \cdot \vec{S}_2$:
+
+$$\vec{S}_1 \cdot \vec{S}_2 = \frac{1}{2} (S^2 - S_1^2 - S_2^2)$$
+
+For spin-1/2 particles, the individual squared spin operators yield $S_1^2 = S_2^2 = s(s+1)\hbar^2 = \frac{1}{2}\left(\frac{3}{2}\right)\hbar^2 = \frac{3}{4}\hbar^2$.
+
+In the singlet state, the total spin is $S = 0$, so $S^2 = 0(0+1)\hbar^2 = 0$.
+
+Substituting these values into the expression:
+
+$$\vec{S}_1 \cdot \vec{S}_2 = \frac{1}{2} \left( 0 - \frac{3\hbar^2}{4} - \frac{3\hbar^2}{4} \right) = \frac{1}{2} \left( -\frac{6\hbar^2}{4} \right) = -\frac{3\hbar^2}{4}$$",3.5,Easy,active
+4,MCQ,CSIR NET,Quantum Mechanics,Angular Momentum & Spin,Orbital Angular Momentum,Ladder Operators,"What is the explicit value of the matrix element $\langle 1, 1 | \hat{L}_+ | 1, 0 \rangle$ for the raising operator $\hat{L}_+$ acting on the orbital angular momentum state $|l, m\rangle$?","$\sqrt{2}\hbar$","$\hbar$","$2\hbar$","$0$",A,"The action of the raising operator $\hat{L}_+$ on an orbital angular momentum state $|l, m\rangle$ is given by the standard formula:
+
+$$\hat{L}_+ |l, m\rangle = \hbar \sqrt{l(l+1) - m(m+1)} |l, m+1\rangle$$
+
+Given the state is $|1, 0\rangle$, we have $l=1$ and $m=0$. Applying $\hat{L}_+$:
+
+$$\hat{L}_+ |1, 0\rangle = \hbar \sqrt{1(1+1) - 0(0+1)} |1, 0+1\rangle = \hbar \sqrt{2 - 0} |1, 1\rangle = \sqrt{2}\hbar |1, 1\rangle$$
+
+Taking the inner product with the bra $\langle 1, 1|$:
+
+$$\langle 1, 1 | \hat{L}_+ | 1, 0 \rangle = \langle 1, 1 | \left( \sqrt{2}\hbar |1, 1\rangle \right) = \sqrt{2}\hbar \langle 1, 1 | 1, 1 \rangle = \sqrt{2}\hbar$$",3.5,Medium,active
+5,MCQ,CSIR NET,Quantum Mechanics,Angular Momentum & Spin,Identical Particles & Spin,Exchange Operator,"The total spin wavefunction of two spin-1/2 particles in the singlet state is given by $|\psi\rangle = \frac{1}{\sqrt{2}}(|\uparrow\downarrow\rangle - |\downarrow\uparrow\rangle)$. What is the eigenvalue of this state under the particle exchange operator $\hat{P}_{12}$?","$-1$ (Antisymmetric)","$+1$ (Symmetric)","$0$ (Null state)","$\frac{1}{2}$",A,"The particle exchange operator $\hat{P}_{12}$ swaps the spin states of particle 1 and particle 2:
+
+$$\hat{P}_{12} |\uparrow\downarrow\rangle = |\downarrow\uparrow\rangle$$
+$$\hat{P}_{12} |\downarrow\uparrow\rangle = |\uparrow\downarrow\rangle$$
+
+Applying $\hat{P}_{12}$ to the singlet state $|\psi\rangle$:
+
+$$\hat{P}_{12} \left[ \frac{1}{\sqrt{2}}(|\uparrow\downarrow\rangle - |\downarrow\uparrow\rangle) \right] = \frac{1}{\sqrt{2}}(|\downarrow\uparrow\rangle - |\uparrow\downarrow\rangle)$$
+
+Factoring out a negative sign:
+
+$$-\frac{1}{\sqrt{2}}(|\uparrow\downarrow\rangle - |\downarrow\uparrow\rangle) = -|\psi\rangle$$
+
+Thus, the singlet state is an eigenstate of the exchange operator with an eigenvalue of $-1$, meaning it is purely antisymmetric under particle exchange.",3.5,Easy,active
+6,MCQ,CSIR NET,Quantum Mechanics,Angular Momentum & Spin,Spin Angular Momentum,Spin Projection Measurement,"A beam of spin-1/2 particles prepared in the eigenstate of $\hat{S}_x$ with eigenvalue $+\frac{\hbar}{2}$ enters a Stern-Gerlach apparatus aligned along the $+z$ axis. What is the probability of measuring the spin along $+z$ to be $+\frac{\hbar}{2}$?","$\frac{1}{2}$","$1$","$0$","$\frac{1}{\sqrt{2}}$",A,"The eigenstate of $\hat{S}_x$ corresponding to eigenvalue $+\frac{\hbar}{2}$ in the $\hat{S}_z$ basis is:
+
+$$|+x\rangle = \frac{1}{\sqrt{2}} |\uparrow\rangle + \frac{1}{\sqrt{2}} |\downarrow\rangle$$
+
+where $|\uparrow\rangle$ and $|\downarrow\rangle$ are the eigenstates of $\hat{S}_z$ with eigenvalues $+\frac{\hbar}{2}$ and $-\frac{\hbar}{2}$, respectively.
+
+The probability $P(+\hbar/2)$ of measuring spin along $+z$ as $+\frac{\hbar}{2}$ is given by the square of the overlap amplitude:
+
+$$P(+\hbar/2) = |\langle \uparrow | +x \rangle|^2 = \left| \left\langle \uparrow \right| \left( \frac{1}{\sqrt{2}} |\uparrow\rangle + \frac{1}{\sqrt{2}} |\downarrow\rangle \right) \right|^2 = \left| \frac{1}{\sqrt{2}} \right|^2 = \frac{1}{2}$$",3.5,Easy,active
+7,MCQ,CSIR NET,Quantum Mechanics,Angular Momentum & Spin,Addition of Angular Momenta,Clebsch-Gordan Coefficients,"Two angular momenta $j_1 = 1$ and $j_2 = \frac{1}{2}$ are coupled. What are the allowed total angular momentum quantum numbers $J$ and the total number of coupled quantum states?","$J = \frac{3}{2}, \frac{1}{2}$ with total $6$ states","$J = \frac{3}{2}, \frac{1}{2}$ with total $4$ states","$J = 1, \frac{1}{2}$ with total $6$ states","$J = \frac{3}{2}$ with total $4$ states",A,"According to the triangle inequality rule for adding angular momenta $|j_1 - j_2| \le J \le j_1 + j_2$:
+
+1. Lower bound: $|1 - 1/2| = 1/2$
+2. Upper bound: $1 + 1/2 = 3/2$
+
+The allowed integer/half-integer values in this range are $J = \frac{3}{2}$ and $J = \frac{1}{2}$.
+
+The total number of states is conserved under coupling:
+* $J = 3/2$ has $2(3/2) + 1 = 4$ states
+* $J = 1/2$ has $2(1/2) + 1 = 2$ states
+
+Total coupled states = $4 + 2 = 6$. This matches the uncoupled dimension $(2j_1 + 1)(2j_2 + 1) = (3)(2) = 6$.",3.5,Easy,active
+8,MCQ,CSIR NET,Quantum Mechanics,Angular Momentum & Spin,Spin Angular Momentum,Spin Precession in Magnetic Field,"A spin-1/2 particle with gyromagnetic ratio $\gamma$ is placed in a uniform magnetic field $\vec{B} = B_0 \hat{z}$. If the spin is initially oriented along the $+x$ axis at $t=0$, what is the expectation value $\langle S_x \rangle(t)$ at a later time $t$?","$\frac{\hbar}{2} \cos(\omega_L t)$","$\frac{\hbar}{2} \sin(\omega_L t)$","$\frac{\hbar}{2}$","$0$",A,"The interaction Hamiltonian is $H = -\vec{\mu} \cdot \vec{B} = -\gamma \vec{S} \cdot (B_0 \hat{z}) = -\gamma B_0 S_z = \omega_L S_z$, where $\omega_L = -\gamma B_0$ is the Larmor precession frequency.
+
+The initial state at $t=0$ aligned along $+x$ is:
+
+$$|\psi(0)\rangle = \frac{1}{\sqrt{2}} |\uparrow\rangle + \frac{1}{\sqrt{2}} |\downarrow\rangle$$
+
+Applying the time evolution operator $U(t) = e^{-i H t / \hbar} = e^{-i \omega_L S_z t / \hbar}$:
+
+$$|\psi(t)\rangle = \frac{1}{\sqrt{2}} e^{-i \omega_L t / 2} |\uparrow\rangle + \frac{1}{\sqrt{2}} e^{i \omega_L t / 2} |\downarrow\rangle$$
+
+Evaluating $\langle S_x \rangle(t) = \langle \psi(t) | S_x | \psi(t) \rangle$:
+
+$$\langle S_x \rangle(t) = \frac{\hbar}{2} \left[ \frac{1}{2} e^{i \omega_L t} + \frac{1}{2} e^{-i \omega_L t} \right] = \frac{\hbar}{2} \cos(\omega_L t)$$",5.0,Hard,active
+9,MCQ,CSIR NET,Quantum Mechanics,Angular Momentum & Spin,Orbital Angular Momentum,Spherical Harmonics and Commutators,"What is the result of applying the operator $[\hat{L}^2, \hat{L}_z]$ to an arbitrary spherical harmonic $Y_l^m(\theta, \phi)$?","$0$","$i\hbar Y_l^m(\theta, \phi)$","$\hbar^2 l(l+1) Y_l^m(\theta, \phi)$","$i\hbar m Y_l^m(\theta, \phi)$",A,"The total squared orbital angular momentum operator $\hat{L}^2$ commutes with all three individual component operators $\hat{L}_x, \hat{L}_y, \hat{L}_z$:
+
+$$[\hat{L}^2, \hat{L}_z] = 0$$
+
+Since the commutator operator itself is identically zero, applying it to any state (including $Y_l^m(\theta, \phi)$) yields strictly zero.",3.5,Easy,active
+10,MCQ,CSIR NET,Quantum Mechanics,Angular Momentum & Spin,Addition of Angular Momenta,Triplet and Singlet States,"Two spin-1/2 particles form a system with total spin $\vec{S} = \vec{S}_1 + \vec{S}_2$. Which of the following state vectors corresponds to the $M_S = 0$ component of the triplet ($S=1$) state?","$\frac{1}{\sqrt{2}} \left( |\uparrow\downarrow\rangle + |\downarrow\uparrow\rangle \right)$","$\frac{1}{\sqrt{2}} \left( |\uparrow\downarrow\rangle - |\downarrow\uparrow\rangle \right)$","$|\uparrow\uparrow\rangle$","$|\downarrow\downarrow\rangle$",A,"The addition of two spin-1/2 angular momenta yields four total spin states:
+
+1. **Triplet states ($S=1$, symmetric under exchange):**
+   * $|1, +1\rangle = |\uparrow\uparrow\rangle$
+   * $|1, 0\rangle = \frac{1}{\sqrt{2}} \left( |\uparrow\downarrow\rangle + |\downarrow\uparrow\rangle \right)$
+   * $|1, -1\rangle = |\downarrow\downarrow\rangle$
+
+2. **Singlet state ($S=0$, antisymmetric under exchange):**
+   * $|0, 0\rangle = \frac{1}{\sqrt{2}} \left( |\uparrow\downarrow\rangle - |\downarrow\uparrow\rangle \right)$
+
+Thus, the $M_S = 0$ triplet state is $\frac{1}{\sqrt{2}} \left( |\uparrow\downarrow\rangle + |\downarrow\uparrow\rangle \right)$.",3.5,Easy,active
+11,MCQ,CSIR NET,Quantum Mechanics,Angular Momentum & Spin,Spin Angular Momentum,Spin-1 Operators,"Let $\hat{S}_z$ be the z-component spin operator for a spin-1 particle. What is the explicit matrix representation of $\hat{S}_z$ in the standard basis $|1, 1\rangle, |1, 0\rangle, |1, -1\rangle$?","$\hbar \begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & -1 \end{pmatrix}$","$\frac{\hbar}{2} \begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & -1 \end{pmatrix}$","$\hbar \begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix}$","$\frac{\hbar}{\sqrt{2}} \begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix}$",A,"For spin $s=1$, the magnetic quantum numbers are $m_s = +1, 0, -1$.
+
+The matrix elements of $\hat{S}_z$ in the orthonormal basis $\{|1, 1\rangle, |1, 0\rangle, |1, -1\rangle\}$ are given by:
+
+$$\langle 1, m'_s | \hat{S}_z | 1, m_s \rangle = m_s \hbar \delta_{m'_s, m_s}$$
+
+1. $\langle 1, 1 | \hat{S}_z | 1, 1 \rangle = (+1)\hbar = \hbar$
+2. $\langle 1, 0 | \hat{S}_z | 1, 0 \rangle = (0)\hbar = 0$
+3. $\langle 1, -1 | \hat{S}_z | 1, -1 \rangle = (-1)\hbar = -\hbar$
+
+All off-diagonal elements vanish, yielding:
+
+$$\hat{S}_z = \hbar \begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & -1 \end{pmatrix}$$",3.5,Easy,active
+12,MCQ,CSIR NET,Quantum Mechanics,Angular Momentum & Spin,Orbital Angular Momentum,Uncertainty Relation for Angular Momentum,"For a state $|l, m\rangle$ with orbital quantum numbers $l$ and $m$, what is the sum of uncertainties $(\Delta L_x)^2 + (\Delta L_y)^2$?","$\hbar^2 [l(l+1) - m^2]$","$\hbar^2 [l(l+1) + m^2]$","$\hbar^2 (l^2 - m^2)$","$\frac{\hbar^2}{2} [l(l+1) - m^2]$",A,"For an angular momentum eigenstate $|l, m\rangle$:
+
+1. The total squared magnitude expectation value is:
+
+$$\langle L^2 \rangle = \langle L_x^2 \rangle + \langle L_y^2 \rangle + \langle L_z^2 \rangle = \hbar^2 l(l+1)$$
+
+2. The expectation values of single components $L_x$ and $L_y$ vanish by symmetry:
+
+$$\langle L_x \rangle = 0, \quad \langle L_y \rangle = 0$$
+
+Thus, $(\Delta L_x)^2 = \langle L_x^2 \rangle$ and $(\Delta L_y)^2 = \langle L_y^2 \rangle$.
+
+3. Since $\langle L_z^2 \rangle = m^2 \hbar^2$:
+
+$$(\Delta L_x)^2 + (\Delta L_y)^2 = \langle L_x^2 \rangle + \langle L_y^2 \rangle = \langle L^2 \rangle - \langle L_z^2 \rangle = \hbar^2 l(l+1) - m^2 \hbar^2 = \hbar^2 [l(l+1) - m^2]$$",3.5,Medium,active
+13,MCQ,CSIR NET,Quantum Mechanics,Angular Momentum & Spin,Spin Angular Momentum,Rotation Operators,"A spin-1/2 particle in the state $|\uparrow\rangle$ (eigenstate of $\hat{S}_z$ with eigenvalue $+\hbar/2$) is rotated by an angle $\theta$ about the $y$-axis using the rotation operator $d^{(1/2)}(\theta) = e^{-i \theta S_y / \hbar}$. What is the state vector after rotation?","$\cos\left(\frac{\theta}{2}\right)|\uparrow\rangle + \sin\left(\frac{\theta}{2}\right)|\downarrow\rangle$","$\cos(\theta)|\uparrow\rangle + \sin(\theta)|\downarrow\rangle$","$\cos\left(\frac{\theta}{2}\right)|\uparrow\rangle - i \sin\left(\frac{\theta}{2}\right)|\downarrow\rangle$","$e^{-i\theta/2}|\uparrow\rangle$",A,"The rotation operator for spin-1/2 about the $y$-axis is:
+
+$$d^{(1/2)}(\theta) = \exp\left(-\frac{i\theta S_y}{\hbar}\right) = \cos\left(\frac{\theta}{2}\right) I - i \sin\left(\frac{\theta}{2}\right) \sigma_y$$
+
+Using $\sigma_y = \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}$:
+
+$$d^{(1/2)}(\theta) = \begin{pmatrix} \cos(\theta/2) & -\sin(\theta/2) \\ \sin(\theta/2) & \cos(\theta/2) \end{pmatrix}$$
+
+Acting on the state $|\uparrow\rangle = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$:
+
+$$|\psi'\rangle = \begin{pmatrix} \cos(\theta/2) & -\sin(\theta/2) \\ \sin(\theta/2) & \cos(\theta/2) \end{pmatrix} \begin{pmatrix} 1 \\ 0 \end{pmatrix} = \begin{pmatrix} \cos(\theta/2) \\ \sin(\theta/2) \end{pmatrix}$$
+
+Expressed in bra-ket notation:
+
+$$|\psi'\rangle = \cos\left(\frac{\theta}{2}\right)|\uparrow\rangle + \sin\left(\frac{\theta}{2}\right)|\downarrow\rangle$$
+
+(Note: A full $2\pi$ rotation yields $-|\uparrow\rangle$, demonstrating the $4\pi$ spatial periodicity of spin-1/2 spinors).",5.0,Hard,active
+14,MCQ,CSIR NET,Quantum Mechanics,Angular Momentum & Spin,Addition of Angular Momenta,Triple Angular Momentum Coupling,"Three spin-1/2 particles are coupled together ($\vec{S} = \vec{S}_1 + \vec{S}_2 + \vec{S}_3$). What are the possible total spin quantum numbers $S$ for the combined system?","$S = \frac{3}{2}, \frac{1}{2}$","$S = \frac{3}{2}, 1, \frac{1}{2}$","$S = \frac{3}{2}, \frac{1}{2}, \frac{1}{2}$","$S = \frac{3}{2}$",A,"Coupling three angular momenta $s_1 = 1/2, s_2 = 1/2, s_3 = 1/2$:
+
+1. First couple particle 1 and 2:
+   $$S_{12} = \frac{1}{2} \otimes \frac{1}{2} = 1 \oplus 0$$
+
+2. Now couple $S_{12}$ with particle 3 ($s_3 = 1/2$):
+   * For $S_{12} = 1$: $1 \otimes \frac{1}{2} = \frac{3}{2} \oplus \frac{1}{2}$
+   * For $S_{12} = 0$: $0 \otimes \frac{1}{2} = \frac{1}{2}$
+
+Combining all resulting sectors gives $S = \frac{3}{2}$ (quadruplet, 4 states) and two distinct $S = \frac{1}{2}$ sectors (doublets, $2 + 2 = 4$ states).
+
+Thus, the possible values of total spin $S$ are $S = \frac{3}{2}$ and $S = \frac{1}{2}$ (total dimension $4 + 4 = 8 = 2^3$).",3.5,Medium,active
+15,MCQ,CSIR NET,Quantum Mechanics,Angular Momentum & Spin,Spin Angular Momentum,Spin Density Matrix,"A beam of spin-1/2 particles has $60\%$ of its particles in state $|\uparrow\rangle$ and $40\%$ in state $|\downarrow\rangle$. What is the density matrix $\rho$ of this unpolarized ensemble in the $S_z$ basis?","$\begin{pmatrix} 0.6 & 0 \\ 0 & 0.4 \end{pmatrix}$","$\begin{pmatrix} 0.5 & 0.1 \\ 0.1 & 0.5 \end{pmatrix}$","$\begin{pmatrix} 0.36 & 0.24 \\ 0.24 & 0.16 \end{pmatrix}$","$\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$",A,"The density matrix for a mixed state ensemble is defined as:
+
+$$\rho = \sum_i w_i |\psi_i\rangle \langle \psi_i|$$
+
+where $w_1 = 0.6$ for state $|\uparrow\rangle = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$ and $w_2 = 0.4$ for state $|\downarrow\rangle = \begin{pmatrix} 0 \\ 1 \end{pmatrix}$.
+
+Calculating the weighted sum of outer products:
+
+$$\rho = 0.6 \begin{pmatrix} 1 \\ 0 \end{pmatrix} \begin{pmatrix} 1 & 0 \end{pmatrix} + 0.4 \begin{pmatrix} 0 \\ 1 \end{pmatrix} \begin{pmatrix} 0 & 1 \end{pmatrix}$$
+
+$$\rho = 0.6 \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} + 0.4 \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 0.6 & 0 \\ 0 & 0.4 \end{pmatrix}$$",3.5,Easy,active
+16,MCQ,CSIR NET,Quantum Mechanics,Angular Momentum & Spin,Orbital Angular Momentum,Ladder Operator Commutators,"What is the commutator $[\hat{L}_+, \hat{L}_-]$ between the angular momentum raising and lowering operators?","$2\hbar \hat{L}_z$","$\hbar \hat{L}_z$","$-2\hbar \hat{L}_z$","$\hbar^2 \hat{I}$",A,"The ladder operators are defined as $\hat{L}_+ = \hat{L}_x + i\hat{L}_y$ and $\hat{L}_- = \hat{L}_x - i\hat{L}_y$.
+
+Expanding the commutator $[\hat{L}_+, \hat{L}_-]$:
+
+$$[\hat{L}_+, \hat{L}_-] = [\hat{L}_x + i\hat{L}_y, \hat{L}_x - i\hat{L}_y]$$
+
+$$= [\hat{L}_x, \hat{L}_x] - i[\hat{L}_x, \hat{L}_y] + i[\hat{L}_y, \hat{L}_x] + [\hat{L}_y, \hat{L}_y]$$
+
+Using $[\hat{L}_x, \hat{L}_x] = 0$, $[\hat{L}_y, \hat{L}_y] = 0$, and $[\hat{L}_x, \hat{L}_y] = i\hbar \hat{L}_z$:
+
+$$= 0 - i(i\hbar \hat{L}_z) + i(-i\hbar \hat{L}_z) + 0 = \hbar \hat{L}_z + \hbar \hat{L}_z = 2\hbar \hat{L}_z$$",3.5,Easy,active
+17,MCQ,CSIR NET,Quantum Mechanics,Angular Momentum & Spin,Spin Angular Momentum,General Spin Basis Projection,"A spin-1/2 state is given by $|\psi\rangle = \frac{\sqrt{3}}{2}|\uparrow\rangle + \frac{1}{2}|\downarrow\rangle$, where $|\uparrow\rangle$ and $|\downarrow\rangle$ are eigenstates of $\hat{S}_z$. What is the probability of measuring spin along the $-z$ direction?","$\frac{1}{4}$","$\frac{3}{4}$","$\frac{1}{2}$","$\frac{1}{\sqrt{2}}$",A,"The state vector written in the $S_z$ basis is:
+
+$$|\psi\rangle = \begin{pmatrix} \frac{\sqrt{3}}{2} \\ \frac{1}{2} \end{pmatrix}$$
+
+Measuring spin along the $-z$ direction corresponds to projecting onto the state $|\downarrow\rangle = \begin{pmatrix} 0 \\ 1 \end{pmatrix}$ with eigenvalue $-\frac{\hbar}{2}$.
+
+The probability $P(-\hbar/2)$ is given by the square of the overlap modulus:
+
+$$P(-\hbar/2) = |\langle \downarrow | \psi \rangle|^2 = \left| \begin{pmatrix} 0 & 1 \end{pmatrix} \begin{pmatrix} \frac{\sqrt{3}}{2} \\ \frac{1}{2} \end{pmatrix} \right|^2 = \left|\frac{1}{2}\right|^2 = \frac{1}{4}$$",3.5,Easy,active
+18,MCQ,CSIR NET,Quantum Mechanics,Angular Momentum & Spin,Addition of Angular Momenta,Maximum and Minimum Total Angular Momentum,"Two angular momenta $j_1 = 2$ and $j_2 = 3$ are coupled. What are the maximum ($J_{max}$) and minimum ($J_{min}$) values of the total angular momentum quantum number $J$?","$J_{max} = 5, \quad J_{min} = 1$","$J_{max} = 6, \quad J_{min} = 0$","$J_{max} = 5, \quad J_{min} = 0$","$J_{max} = 6, \quad J_{min} = 1$",A,"According to the addition rule for two angular momenta $j_1$ and $j_2$, the allowed total angular momentum quantum numbers $J$ lie in the range:
+
+$$|j_1 - j_2| \le J \le j_1 + j_2$$
+
+Given $j_1 = 2$ and $j_2 = 3$:
+
+1. Maximum value: $J_{max} = j_1 + j_2 = 2 + 3 = 5$
+2. Minimum value: $J_{min} = |j_1 - j_2| = |2 - 3| = 1$
+
+The allowed integer values for $J$ are $J \in \{1, 2, 3, 4, 5\}$.",3.5,Easy,active
+19,MCQ,CSIR NET,Quantum Mechanics,Angular Momentum & Spin,Spin Angular Momentum,Spin Variance,"For a spin-1/2 particle in the eigenstate $|\uparrow\rangle$ of $\hat{S}_z$, what is the uncertainty $(\Delta S_x)^2 = \langle S_x^2 \rangle - \langle S_x \rangle^2$?","$\frac{\hbar^2}{4}$","$\frac{\hbar^2}{2}$","$\hbar^2$","$0$",A,"1. Calculate $\langle S_x \rangle$:
+Since $|\uparrow\rangle = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$ and $\hat{S}_x = \frac{\hbar}{2} \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$:
+
+$$\hat{S}_x |\uparrow\rangle = \frac{\hbar}{2} \begin{pmatrix} 0 \\ 1 \end{pmatrix} = \frac{\hbar}{2} |\downarrow\rangle$$
+
+$$\langle S_x \rangle = \langle \uparrow | \hat{S}_x | \uparrow \rangle = \frac{\hbar}{2} \langle \uparrow | \downarrow \rangle = 0$$
+
+2. Calculate $\langle S_x^2 \rangle$:
+Since $\hat{S}_x^2 = \left(\frac{\hbar}{2}\sigma_x\right)^2 = \frac{\hbar^2}{4} \sigma_x^2 = \frac{\hbar^2}{4} I$:
+
+$$\langle S_x^2 \rangle = \langle \uparrow | \frac{\hbar^2}{4} I | \uparrow \rangle = \frac{\hbar^2}{4}$$
+
+3. Computing variance:
+
+$$(\Delta S_x)^2 = \langle S_x^2 \rangle - \langle S_x \rangle^2 = \frac{\hbar^2}{4} - 0 = \frac{\hbar^2}{4}$$",3.5,Medium,active
+20,MCQ,CSIR NET,Quantum Mechanics,Angular Momentum & Spin,Orbital Angular Momentum,Rotational Kinetic Energy Operator,"A rigid rotator of moment of inertia $I_0$ is described by the Hamiltonian $H = \frac{\hat{L}^2}{2I_0}$. What are the energy eigenvalues $E_l$ and their corresponding degeneracies $g_l$?","$E_l = \frac{\hbar^2 l(l+1)}{2I_0}, \quad g_l = 2l+1$","$E_l = \frac{\hbar^2 l^2}{2I_0}, \quad g_l = l+1$","$E_l = \frac{\hbar^2 l(l+1)}{I_0}, \quad g_l = 2l+1$","$E_l = \frac{\hbar^2 (l+1/2)^2}{2I_0}, \quad g_l = l$",A,"The operator $\hat{L}^2$ acts on spherical harmonics $Y_l^m(\theta, \phi)$ as:
+
+$$\hat{L}^2 Y_l^m(\theta, \phi) = \hbar^2 l(l+1) Y_l^m(\theta, \phi)$$
+
+Substituting this into the Hamiltonian $H = \frac{\hat{L}^2}{2I_0}$:
+
+$$H Y_l^m(\theta, \phi) = \frac{\hbar^2 l(l+1)}{2I_0} Y_l^m(\theta, \phi)$$
+
+Thus, the energy eigenvalues are $E_l = \frac{\hbar^2 l(l+1)}{2I_0}$.
+
+For each orbital quantum number $l$, the magnetic quantum number $m$ takes $2l+1$ integer values ($m = -l, -l+1, \dots, +l$), so the degeneracy is $g_l = 2l+1$.",3.5,Easy,active
+21,MCQ,CSIR NET,Quantum Mechanics,Angular Momentum & Spin,Spin Angular Momentum,Spin-1/2 Expectation of Squared Operators,"For a spin-1/2 particle in an arbitrary normalized spin state $|\chi\rangle$, what is the expectation value of the operator $\hat{S}_x^2 + \hat{S}_y^2$?","$\frac{\hbar^2}{2}$","$\frac{3\hbar^2}{4}$","$\frac{\hbar^2}{4}$","$\hbar^2$",A,"For a spin-1/2 system ($s=1/2$), the individual component squared operators satisfy:
+
+$$\hat{S}_x^2 = \left(\frac{\hbar}{2}\sigma_x\right)^2 = \frac{\hbar^2}{4} \sigma_x^2 = \frac{\hbar^2}{4} I$$
+
+$$\hat{S}_y^2 = \left(\frac{\hbar}{2}\sigma_y\right)^2 = \frac{\hbar^2}{4} \sigma_y^2 = \frac{\hbar^2}{4} I$$
+
+$$\hat{S}_z^2 = \left(\frac{\hbar}{2}\sigma_z\right)^2 = \frac{\hbar^2}{4} \sigma_z^2 = \frac{\hbar^2}{4} I$$
+
+Summing $\hat{S}_x^2 + \hat{S}_y^2$:
+
+$$\hat{S}_x^2 + \hat{S}_y^2 = \frac{\hbar^2}{4} I + \frac{\hbar^2}{4} I = \frac{\hbar^2}{2} I$$
+
+Taking the expectation value in any normalized state $|\chi\rangle$:
+
+$$\langle \chi | \hat{S}_x^2 + \hat{S}_y^2 | \chi \rangle = \frac{\hbar^2}{2} \langle \chi | \chi \rangle = \frac{\hbar^2}{2}$$
+
+This result holds identically for all normalized spin-1/2 state vectors.",3.5,Easy,active
+22,MCQ,CSIR NET,Quantum Mechanics,Angular Momentum & Spin,Orbital Angular Momentum,Uncertainty Relations,"For a particle in the orbital angular momentum state $|l, m\rangle = |2, 2\rangle$, what is the product of uncertainties $\Delta L_x \cdot \Delta L_y$?","$\hbar^2$","$\frac{\hbar^2}{2}$","$2\hbar^2$","$0$",A,"For any $|l, m\rangle$ eigenstate, $\langle L_x \rangle = 0$ and $\langle L_y \rangle = 0$.
+
+By symmetry:
+
+$$\langle L_x^2 \rangle = \langle L_y^2 \rangle = \frac{1}{2} \left( \langle L^2 \rangle - \langle L_z^2 \rangle \right) = \frac{\hbar^2}{2} [l(l+1) - m^2]$$
+
+For $|l, m\rangle = |2, 2\rangle$:
+
+$$\langle L_x^2 \rangle = \frac{\hbar^2}{2} [2(3) - 2^2] = \frac{\hbar^2}{2} [6 - 4] = \hbar^2$$
+
+Thus, $\Delta L_x = \sqrt{\langle L_x^2 \rangle} = \hbar$ and $\Delta L_y = \sqrt{\langle L_y^2 \rangle} = \hbar$.
+
+Multiplying the two uncertainties:
+
+$$\Delta L_x \cdot \Delta L_y = \hbar \cdot \hbar = \hbar^2$$",3.5,Medium,active
+23,MCQ,CSIR NET,Quantum Mechanics,Angular Momentum & Spin,Addition of Angular Momenta,Singlet State Expectation Values,"Two spin-1/2 particles are in the singlet state $|S=0, M_S=0\rangle = \frac{1}{\sqrt{2}}(|\uparrow\downarrow\rangle - |\downarrow\uparrow\rangle)$. What is the expectation value of the product operator $\hat{S}_{1z} \hat{S}_{2z}$?","$-\frac{\hbar^2}{4}$","$\frac{\hbar^2}{4}$","$0$","$-\frac{3\hbar^2}{4}$",A,"Let $|\psi\rangle = \frac{1}{\sqrt{2}}(|\uparrow\downarrow\rangle - |\downarrow\uparrow\rangle)$.
+
+Evaluating $\hat{S}_{1z} \hat{S}_{2z}$ on each constituent state:
+1. $\hat{S}_{1z} \hat{S}_{2z} |\uparrow\downarrow\rangle = \left(+\frac{\hbar}{2}\right)\left(-\frac{\hbar}{2}\right) |\uparrow\downarrow\rangle = -\frac{\hbar^2}{4} |\uparrow\downarrow\rangle$
+2. $\hat{S}_{1z} \hat{S}_{2z} |\downarrow\uparrow\rangle = \left(-\frac{\hbar}{2}\right)\left(+\frac{\hbar}{2}\right) |\downarrow\uparrow\rangle = -\frac{\hbar^2}{4} |\downarrow\uparrow\rangle$
+
+Thus:
+
+$$\hat{S}_{1z} \hat{S}_{2z} |\psi\rangle = -\frac{\hbar^2}{4} |\psi\rangle$$
+
+Taking the expectation value:
+
+$$\langle \psi | \hat{S}_{1z} \hat{S}_{2z} | \psi \rangle = -\frac{\hbar^2}{4} \langle \psi | \psi \rangle = -\frac{\hbar^2}{4}$$",3.5,Medium,active
+24,MCQ,CSIR NET,Quantum Mechanics,Angular Momentum & Spin,Spin Angular Momentum,Spin Projection Operator,"Let $\hat{P}_+$ be the projection operator onto the spin-up state along the $z$-axis for a spin-1/2 particle. What is the explicit operator expression for $\hat{P}_+$ in terms of the spin operator $\hat{S}_z$?","$\frac{1}{2} I + \frac{1}{\hbar} \hat{S}_z$","$\frac{1}{2} I - \frac{1}{\hbar} \hat{S}_z$","$\frac{1}{\hbar} \hat{S}_z$","$I + \frac{2}{\hbar} \hat{S}_z$",A,"The projection operator onto the $|\uparrow\rangle$ state is $P_+ = |\uparrow\rangle \langle \uparrow|$.
+
+In the $S_z$ matrix basis:
+
+$$P_+ = \begin{pmatrix} 1 \\ 0 \end{pmatrix} \begin{pmatrix} 1 & 0 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$$
+
+Using $\hat{S}_z = \frac{\hbar}{2} \sigma_z = \frac{\hbar}{2} \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$ and $I = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$:
+
+$$\frac{1}{2} I + \frac{1}{\hbar} \hat{S}_z = \frac{1}{2} \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} + \frac{1}{2} \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} = P_+$$",3.5,Easy,active
+25,MCQ,CSIR NET,Quantum Mechanics,Angular Momentum & Spin,Orbital Angular Momentum,Commutation with Position Vector,"What is the scalar product commutator $[\hat{\vec{L}}, r^2]$, where $\hat{\vec{L}} = (\hat{L}_x, \hat{L}_y, \hat{L}_z)$ and $r^2 = x^2 + y^2 + z^2$?","$(0, 0, 0)$ (All three components commute with $r^2$)","$i\hbar \vec{r}$","$2i\hbar \vec{r} \times \vec{p}$","$-i\hbar \vec{r}$",A,"Evaluating the component commutator $[\hat{L}_z, r^2]$:
+
+$$[\hat{L}_z, x^2 + y^2 + z^2] = [\hat{L}_z, x^2] + [\hat{L}_z, y^2] + [\hat{L}_z, z^2]$$
+
+Using $[\hat{L}_z, x] = i\hbar y$, $[\hat{L}_z, y] = -i\hbar x$, and $[\hat{L}_z, z] = 0$:
+
+1. $[\hat{L}_z, x^2] = x[\hat{L}_z, x] + [\hat{L}_z, x]x = x(i\hbar y) + (i\hbar y)x = 2i\hbar x y$
+2. $[\hat{L}_z, y^2] = y[\hat{L}_z, y] + [\hat{L}_z, y]y = y(-i\hbar x) + (-i\hbar x)y = -2i\hbar x y$
+3. $[\hat{L}_z, z^2] = 0$
+
+Summing all terms:
+
+$$[\hat{L}_z, r^2] = 2i\hbar x y - 2i\hbar x y + 0 = 0$$
+
+By spherical rotational symmetry, $[\hat{L}_x, r^2] = 0$ and $[\hat{L}_y, r^2] = 0$ as well. Thus, orbital angular momentum operators commute with any spherically symmetric function $f(r)$.",3.5,Medium,active

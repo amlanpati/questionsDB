@@ -1,0 +1,322 @@
+id,type,tags,subject,chapter,topic,sub_topic,content,option_A,option_B,option_C,option_D,correct_option,explanation,marks,difficulty,status
+1,MCQ,CSIR NET,Quantum Mechanics,Variational Method & WKB Approximation,Variational Method,Ground State Energy Bound,"Let $H$ be a time-independent Hamiltonian with exact ground state energy $E_0$. For any arbitrary trial wave function $|\psi_{trial}\rangle$ in the Hilbert space, what relationship holds between the variational energy expectation value $E_{var} = \frac{\langle \psi_{trial} | H | \psi_{trial} \rangle}{\langle \psi_{trial} | \psi_{trial} \rangle}$ and $E_0$?","$E_{var} \ge E_0$","$E_{var} \le E_0$","$E_{var} = E_0$ strictly","No definitive inequality exists",A,"Expanding $|\psi_{trial}\rangle$ in terms of the complete orthonormal basis of exact Hamiltonian energy eigenstates $\{|\phi_n\rangle\}$ with eigenvalues $E_n$ ($E_0 \le E_1 \le E_2 \dots$):
+
+$$|\psi_{trial}\rangle = \sum_n c_n |\phi_n\rangle$$
+
+The variational energy expectation value is:
+
+$$E_{var} = \frac{\sum_n |c_n|^2 E_n}{\sum_n |c_n|^2}$$
+
+Since $E_n \ge E_0$ for all $n$:
+
+$$E_{var} \ge \frac{\sum_n |c_n|^2 E_0}{\sum_n |c_n|^2} = E_0 \frac{\sum_n |c_n|^2}{\sum_n |c_n|^2} = E_0$$
+
+Thus, the variational principle guarantees that $E_{var}$ provides an upper bound to the true ground state energy $E_0$.",3.5,Easy,active
+2,MCQ,CSIR NET,Quantum Mechanics,Variational Method & WKB Approximation,WKB Approximation,Quantization Condition for Two Turning Points,"In the WKB approximation, what is the Bohr-Sommerfeld quantization condition for a 1D potential $V(x)$ with two classical turning points $x_1$ and $x_2$ bounded by rigid vertical walls at both boundaries?","$\int_{x_1}^{x_2} p(x) dx = n \pi \hbar, \quad n = 1, 2, 3, \dots$","$\int_{x_1}^{x_2} p(x) dx = \left(n + \frac{1}{2}\right) \pi \hbar, \quad n = 0, 1, 2, \dots$","$\int_{x_1}^{x_2} p(x) dx = \left(n + \frac{1}{4}\right) \pi \hbar, \quad n = 0, 1, 2, \dots$","$\int_{x_1}^{x_2} p(x) dx = \left(n - \frac{1}{2}\right) \pi \hbar, \quad n = 1, 2, 3, \dots$",A,"The phase shift contributed at a boundary depends on the potential behavior at the turning points:
+
+1. **Smooth turning point (soft wall):** Adds a phase shift of $\frac{\pi}{4}$.
+2. **Infinitely steep potential (rigid hard wall):** Adds a phase shift of $\frac{\pi}{2}$.
+
+For a potential enclosed between two rigid vertical walls (such as an infinite square well):
+* Phase shift at left wall = $\frac{\pi}{2}$
+* Phase shift at right wall = $\frac{\pi}{2}$
+
+Total phase shift = $\frac{\pi}{2} + \frac{\pi}{2} = \pi$.
+
+The quantization condition is:
+
+$$\frac{1}{\hbar} \int_{x_1}^{x_2} p(x) dx + \pi = (n + 1) \pi \implies \int_{x_1}^{x_2} p(x) dx = n \pi \hbar \quad (n = 1, 2, 3, \dots)$$",3.5,Medium,active
+3,MCQ,CSIR NET,Quantum Mechanics,Variational Method & WKB Approximation,Variational Method,1D Harmonic Oscillator Ground State,"Estimate the ground state energy of a 1D harmonic oscillator $H = \frac{p^2}{2m} + \frac{1}{2}m\omega^2 x^2$ using a Gaussian trial wave function $\psi(x) = A e^{-\alpha x^2}$, where $\alpha$ is a variational parameter. What is the minimized variational energy $E_{var}$?","$\frac{1}{2}\hbar\omega$","$\hbar\omega$","$\frac{1}{4}\hbar\omega$","$\frac{3}{2}\hbar\omega$",A,"1. **Kinetic energy expectation value:**
+   $$\langle T \rangle = \frac{\hbar^2 \alpha}{2m}$$
+
+2. **Potential energy expectation value:**
+   $$\langle V \rangle = \frac{m\omega^2}{8\alpha}$$
+
+3. **Total energy function $E(\alpha)$:**
+   $$E(\alpha) = \langle T \rangle + \langle V \rangle = \frac{\hbar^2 \alpha}{2m} + \frac{m\omega^2}{8\alpha}$$
+
+4. **Minimizing with respect to $\alpha$ ($\frac{dE}{d\alpha} = 0$):**
+   $$\frac{dE}{d\alpha} = \frac{\hbar^2}{2m} - \frac{m\omega^2}{8\alpha^2} = 0 \implies \alpha_{min} = \frac{m\omega}{2\hbar}$$
+
+5. **Evaluating minimized energy:**
+   $$E(\alpha_{min}) = \frac{\hbar^2}{2m}\left(\frac{m\omega}{2\hbar}\right) + \frac{m\omega^2}{8}\left(\frac{2\hbar}{m\omega}\right) = \frac{\hbar\omega}{4} + \frac{\hbar\omega}{4} = \frac{1}{2}\hbar\omega$$
+
+Because the exact ground state eigenfunction of the harmonic oscillator is itself Gaussian, the trial function form matches the exact eigenstate, yielding the exact ground state energy $\frac{1}{2}\hbar\omega$.",3.5,Easy,active
+4,MCQ,CSIR NET,Quantum Mechanics,Variational Method & WKB Approximation,WKB Approximation,Power-Law Potential Energy Scaling,"For a 1D symmetric potential of the form $V(x) = C |x|^k$ (where $C > 0$ and $k > 0$), how do the WKB energy eigenvalues $E_n$ scale with the quantum number $n$ for large $n$?","$E_n \propto n^{\frac{2k}{k+2}}$","$E_n \propto n^{\frac{k}{k+2}}$","$E_n \propto n^{\frac{2}{k+2}}$","$E_n \propto n^k$",A,"For two smooth turning points $x_1 = -x_0$ and $x_2 = +x_0$, where $C x_0^k = E_n \implies x_0 = \left(\frac{E_n}{C}\right)^{1/k}$:
+
+The WKB quantization condition is:
+
+$$\int_{-x_0}^{x_0} \sqrt{2m (E_n - C |x|^k)} \, dx = \left(n + \frac{1}{2}\right) \pi \hbar$$
+
+Substitute $u = \frac{x}{x_0} \implies dx = x_0 du = \left(\frac{E_n}{C}\right)^{1/k} du$:
+
+$$\sqrt{2m E_n} \left(\frac{E_n}{C}\right)^{1/k} \int_{-1}^1 \sqrt{1 - |u|^k} \, du = \left(n + \frac{1}{2}\right) \pi \hbar$$
+
+Group energy terms on the left-hand side:
+
+$$E_n^{\frac{1}{2} + \frac{1}{k}} \propto \left(n + \frac{1}{2}\right) \implies E_n^{\frac{k+2}{2k}} \propto n$$
+
+Raising both sides to the power $\frac{2k}{k+2}$:
+
+$$E_n \propto n^{\frac{2k}{k+2}}$$
+
+* For harmonic oscillator ($k=2$): $E_n \propto n^{\frac{4}{4}} = n^1$.
+* For quartic oscillator ($k=4$): $E_n \propto n^{\frac{8}{6}} = n^{4/3}$.",5.0,Hard,active
+5,MCQ,CSIR NET,Quantum Mechanics,Variational Method & WKB Approximation,WKB Approximation,Validity Condition,"The WKB (Wentzel-Kramers-Brillouin) semi-classical approximation is valid when which of the following physical conditions is satisfied by the local de Broglie wavelength $\lambda(x) = \frac{2\pi\hbar}{p(x)}$?","$\left| \frac{d\lambda(x)}{dx} \right| \ll 1$ (The wavelength changes slowly over one spatial cycle)","$\left| \frac{d\lambda(x)}{dx} \right| \gg 1$","$\lambda(x) \to \infty$","$\frac{dp(x)}{dx} = 0$ everywhere",A,"The WKB approximation assumes that the potential $V(x)$ varies slowly enough that the particle locally behaves like a free wave with a position-dependent momentum $p(x) = \sqrt{2m(E - V(x))}$.
+
+The fractional change in the local de Broglie wavelength $\lambda(x) = \frac{2\pi\hbar}{p(x)}$ over a distance of one wavelength must be much smaller than unity:
+
+$$\left| \frac{d\lambda(x)}{dx} \right| \ll 1$$
+
+Equivalently, in terms of momentum and force $F(x) = -\frac{dV}{dx}$:
+
+$$\hbar m \left| \frac{dV}{dx} \right| \ll p^3(x)$$
+
+This criterion fails near classical turning points where $p(x) \to 0$ ($\lambda \to \infty$), requiring connection formulas (Airy functions) to match wavefunctions across turning boundaries.",3.5,Medium,active
+6,MCQ,CSIR NET,Quantum Mechanics,Variational Method & WKB Approximation,Variational Method,Linear Trial Functions & Excited States,"To estimate the first excited state energy $E_1$ of a symmetric 1D Hamiltonian $H = \frac{p^2}{2m} + V(x)$ (where $V(-x) = V(x)$), which type of trial function should be chosen?","An odd function $\psi_{trial}(-x) = -\psi_{trial}(x)$ so that it is strictly orthogonal to the even ground state","An even function $\psi_{trial}(-x) = \psi_{trial}(x)$","A Gaussian trial function centered at the origin","A trial function that vanishes everywhere except at $x=0$",A,"For a 1D symmetric potential, energy eigenstates alternate in parity:
+* Ground state $|0\rangle$: strictly EVEN parity ($\psi_0(-x) = \psi_0(x)$).
+* First excited state $|1\rangle$: strictly ODD parity ($\psi_1(-x) = -\psi_1(x)$).
+
+To apply the variational method to the first excited state, the trial function $|\psi_{trial}\rangle$ must be orthogonal to the ground state $|0\rangle$. 
+
+By choosing an ODD trial function:
+
+$$\langle 0 | \psi_{trial} \rangle = \int_{-\infty}^\infty \psi_0^*(x) \psi_{trial}(x) dx = 0$$
+
+(since the integrand is the product of an even function and an odd function over a symmetric domain). 
+
+With orthogonality strictly guaranteed, the variational principle yields an upper bound for the first excited state energy: $E_{var} \ge E_1$.",3.5,Medium,active
+7,MCQ,CSIR NET,Quantum Mechanics,Variational Method & WKB Approximation,WKB Approximation,Quantization for Two Soft Turning Points,"What is the standard WKB quantization condition for a 1D potential well $V(x)$ with two smooth (soft) classical turning points $x_1$ and $x_2$?","$\int_{x_1}^{x_2} p(x) dx = \left(n + \frac{1}{2}\right) \pi \hbar, \quad n = 0, 1, 2, \dots$","$\int_{x_1}^{x_2} p(x) dx = n \pi \hbar, \quad n = 1, 2, 3, \dots$","$\int_{x_1}^{x_2} p(x) dx = \left(n + \frac{1}{4}\right) \pi \hbar, \quad n = 0, 1, 2, \dots$","$\int_{x_1}^{x_2} p(x) dx = \left(n + \frac{3}{4}\right) \pi \hbar, \quad n = 0, 1, 2, \dots$",A,"Near a smooth (soft) turning point where $V(x)$ has a non-zero finite slope ($V'(x) \neq 0$), matching WKB solutions across the boundary using Airy connection formulas introduces a phase shift of $\frac{\pi}{4}$ at each turning point.
+
+For two smooth turning points ($x_1$ and $x_2$):
+* Phase shift at left turning point = $\frac{\pi}{4}$
+* Phase shift at right turning point = $\frac{\pi}{4}$
+
+Total accumulated phase shift = $\frac{\pi}{4} + \frac{\pi}{4} = \frac{\pi}{2}$.
+
+The WKB quantization condition is:
+
+$$\frac{1}{\hbar} \int_{x_1}^{x_2} p(x) dx + \frac{\pi}{2} = (n + 1) \pi \implies \int_{x_1}^{x_2} p(x) dx = \left(n + \frac{1}{2}\right) \pi \hbar \quad (n = 0, 1, 2, \dots)$$",3.5,Easy,active
+8,MCQ,CSIR NET,Quantum Mechanics,Variational Method & WKB Approximation,WKB Approximation,Linear Potential Half-Well,"Consider a particle of mass $m$ in a half-well potential $V(x) = F_0 x$ for $x > 0$ and $V(x) = \infty$ for $x \le 0$ (such as a ball bouncing elastically under gravity). What are the WKB energy levels $E_n$?","$\left( \frac{3\pi \hbar F_0}{2\sqrt{2m}} \right)^{2/3} \left(n + \frac{3}{4}\right)^{2/3}, \quad n = 0, 1, 2, \dots$","$\left( \frac{3\pi \hbar F_0}{2\sqrt{2m}} \right)^{2/3} \left(n + \frac{1}{2}\right)^{2/3}, \quad n = 0, 1, 2, \dots$","$\frac{\hbar^2 \pi^2 n^2 F_0}{2m}$","$\left( \frac{\pi \hbar F_0}{\sqrt{2m}} \right)^{2/3} n^{2/3}$",A,"This system has one rigid hard wall at $x_1 = 0$ ($V(0)=\infty$) and one smooth soft turning point at $x_2 = \frac{E}{F_0}$ where $V(x_2) = E$.
+
+1. Phase shift at rigid wall ($x_1 = 0$) = $\frac{\pi}{2}$
+2. Phase shift at soft turning point ($x_2 = \frac{E}{F_0}$) = $\frac{\pi}{4}$
+
+Total phase shift = $\frac{\pi}{2} + \frac{\pi}{4} = \frac{3\pi}{4}$.
+
+The quantization condition is:
+
+$$\int_0^{E/F_0} \sqrt{2m(E - F_0 x)} dx = \left(n + \frac{3}{4}\right) \pi \hbar$$
+
+Evaluating the integral:
+
+$$\sqrt{2m} \int_0^{E/F_0} (E - F_0 x)^{1/2} dx = \sqrt{2m} \left[ -\frac{2}{3F_0} (E - F_0 x)^{3/2} \right]_0^{E/F_0} = \frac{2\sqrt{2m}}{3 F_0} E^{3/2}$$
+
+Setting this equal to $\left(n + \frac{3}{4}\right) \pi \hbar$:
+
+$$\frac{2\sqrt{2m}}{3 F_0} E^{3/2} = \left(n + \frac{3}{4}\right) \pi \hbar \implies E_n = \left( \frac{3\pi \hbar F_0}{2\sqrt{2m}} \right)^{2/3} \left(n + \frac{3}{4}\right)^{2/3}$$",5.0,Hard,active
+9,MCQ,CSIR NET,Quantum Mechanics,Variational Method & WKB Approximation,Variational Method,Delta Function Potential,"A particle of mass $m$ moves under an attractive 1D delta potential $V(x) = -\alpha \delta(x)$, where $\alpha > 0$. Using a Gaussian trial function $\psi(x) = A e^{-b x^2}$, what is the minimized variational estimate for the ground state energy $E_{var}$?","$-\frac{m \alpha^2}{\pi \hbar^2}$","$-\frac{m \alpha^2}{2 \hbar^2}$","$-\frac{2 m \alpha^2}{\pi \hbar^2}$","$-\frac{m \alpha^2}{4 \hbar^2}$",A,"1. **Normalization constant $A$:**
+   $$\int_{-\infty}^\infty |A|^2 e^{-2b x^2} dx = 1 \implies A = \left(\frac{2b}{\pi}\right)^{1/4}$$
+
+2. **Kinetic energy expectation value:**
+   $$\langle T \rangle = \frac{\hbar^2 b}{2m}$$
+
+3. **Potential energy expectation value:**
+   $$\langle V \rangle = -\alpha \int_{-\infty}^\infty |\psi(x)|^2 \delta(x) dx = -\alpha |\psi(0)|^2 = -\alpha A^2 = -\alpha \sqrt{\frac{2b}{\pi}}$$
+
+4. **Total variational energy $E(b)$:**
+   $$E(b) = \frac{\hbar^2 b}{2m} - \alpha \sqrt{\frac{2}{\pi}} b^{1/2}$$
+
+5. **Minimizing with respect to $b$ ($\frac{dE}{db} = 0$):**
+   $$\frac{dE}{db} = \frac{\hbar^2}{2m} - \alpha \sqrt{\frac{2}{\pi}} \frac{1}{2 b^{1/2}} = 0 \implies b^{1/2} = \frac{m \alpha}{\hbar^2} \sqrt{\frac{2}{\pi}}$$
+
+6. **Substituting $b^{1/2}$ back into $E(b)$:**
+   $$E_{var} = \frac{\hbar^2}{2m} \left( \frac{2 m^2 \alpha^2}{\pi \hbar^4} \right) - \alpha \sqrt{\frac{2}{\pi}} \left( \frac{m \alpha}{\hbar^2} \sqrt{\frac{2}{\pi}} \right) = \frac{m \alpha^2}{\pi \hbar^2} - \frac{2 m \alpha^2}{\pi \hbar^2} = -\frac{m \alpha^2}{\pi \hbar^2}$$
+
+(Note: The exact ground state energy for $-\alpha\delta(x)$ is $E_0 = -\frac{m\alpha^2}{2\hbar^2} \approx -0.5 \frac{m\alpha^2}{\hbar^2}$, while $E_{var} = -\frac{m\alpha^2}{\pi\hbar^2} \approx -0.318 \frac{m\alpha^2}{\hbar^2} \ge E_0$).",5.0,Hard,active
+10,MCQ,CSIR NET,Quantum Mechanics,Variational Method & WKB Approximation,WKB Approximation,Barrier Penetration and Transmission,"In the WKB approximation, what is the probability transmission coefficient $T$ for a particle of mass $m$ and energy $E$ tunneling through a smooth potential barrier $V(x) > E$ between classical turning points $x_1$ and $x_2$?","$\exp\left( -\frac{2}{\hbar} \int_{x_1}^{x_2} \sqrt{2m(V(x) - E)} \, dx \right)$","$\exp\left( -\frac{1}{\hbar} \int_{x_1}^{x_2} \sqrt{2m(V(x) - E)} \, dx \right)$","$\exp\left( -\frac{2}{\hbar} \int_{x_1}^{x_2} \sqrt{2m(E - V(x))} \, dx \right)$","$\left( 1 + \frac{1}{\hbar} \int_{x_1}^{x_2} \sqrt{2m(V(x) - E)} \, dx \right)^{-1}$",A,"Inside a classical forbidden region where $V(x) > E$, the momentum $p(x) = \sqrt{2m(E - V(x))}$ becomes imaginary:
+
+$$p(x) = i |p(x)| = i \sqrt{2m(V(x) - E)}$$
+
+The spatial wavefunction decays exponentially inside the barrier according to the WKB factor:
+
+$$\psi(x) \propto \exp\left( -\frac{1}{\hbar} \int_{x_1}^{x_2} \sqrt{2m(V(x) - E)} \, dx \right)$$
+
+The transmission probability $T$ is proportional to the square of the amplitude ratio across the barrier:
+
+$$T \approx |e^{-\gamma}|^2 = e^{-2\gamma}$$
+
+where $\gamma = \frac{1}{\hbar} \int_{x_1}^{x_2} \sqrt{2m(V(x) - E)} \, dx$.
+
+Thus, $T = \exp\left( -\frac{2}{\hbar} \int_{x_1}^{x_2} \sqrt{2m(V(x) - E)} \, dx \right)$.",3.5,Medium,active
+11,MCQ,CSIR NET,Quantum Mechanics,Variational Method & WKB Approximation,Variational Method,Linear Variation Principle & Secular Determinant,"In a linear variational calculation with a trial wavefunction $|\psi\rangle = c_1 |\phi_1\rangle + c_2 |\phi_2\rangle$ using non-orthogonal basis states ($\langle \phi_i | \phi_j \rangle = S_{ij}$), what secular determinant equation determines the variational energy estimates $E$?",$\det(H - E S) = 0$,$\det(H - E I) = 0$,$\det(S - E H) = 0$,$\det(H + E S) = 0$,A,"In the linear variational method (Ritz method), minimizing $E = \frac{\langle \psi | H | \psi \rangle}{\langle \psi | \psi \rangle}$ with respect to expansion coefficients $c_1, c_2$ leads to the matrix eigenvalue problem:
+
+$$\sum_j (H_{ij} - E S_{ij}) c_j = 0$$
+
+where $H_{ij} = \langle \phi_i | H | \phi_j \rangle$ and $S_{ij} = \langle \phi_i | \phi_j \rangle$ is the overlap matrix.
+
+For non-trivial (non-zero) solutions for the coefficients vector $\vec{c}$, the determinant of the system matrix must vanish:
+
+$$\det(H - E S) = 0$$
+
+The roots of this secular polynomial yield the optimal variational energy upper bounds for the ground and excited states.",3.5,Medium,active
+12,MCQ,CSIR NET,Quantum Mechanics,Variational Method & WKB Approximation,WKB Approximation,Quartic Oscillator Energy Scaling,"For a 1D pure quartic oscillator $H = \frac{p^2}{2m} + C x^4$, how do the WKB energy eigenvalues $E_n$ depend on the quantum number $n$ for large $n$?","$E_n \propto \left(n + \frac{1}{2}\right)^{4/3}$","$E_n \propto \left(n + \frac{1}{2}\right)^2$","$E_n \propto \left(n + \frac{1}{2}\right)^{2/3}$","$E_n \propto \left(n + \frac{1}{2}\right)^{3/4}$",A,"For a power-law potential $V(x) = C |x|^k$, the general scaling relationship for WKB energy eigenvalues is:
+
+$$E_n \propto \left(n + \frac{1}{2}\right)^{\frac{2k}{k+2}}$$
+
+For a quartic potential, $k = 4$.
+
+Substituting $k = 4$ into the exponent:
+
+$$\frac{2k}{k+2} = \frac{2(4)}{4 + 2} = \frac{8}{6} = \frac{4}{3}$$
+
+Thus, the energy levels of a pure quartic oscillator scale as:
+
+$$E_n \propto \left(n + \frac{1}{2}\right)^{4/3}$$",3.5,Easy,active
+13,MCQ,CSIR NET,Quantum Mechanics,Variational Method & WKB Approximation,Variational Method,Hydrogen Atom Ground State,"For the Hydrogen atom Hamiltonian $H = -\frac{\hbar^2}{2m} \nabla^2 - \frac{e^2}{4\pi\epsilon_0 r}$, using an exponential trial wavefunction $\psi(r) = A e^{-\beta r}$ where $\beta$ is a variational parameter, what is the minimized energy $E_{var}$?","$E_{var} = -\frac{m e^4}{32 \pi^2 \epsilon_0^2 \hbar^2} = -13.6\text{ eV}$","$E_{var} = -\frac{m e^4}{16 \pi^2 \epsilon_0^2 \hbar^2} = -27.2\text{ eV}$","$E_{var} = -\frac{m e^4}{64 \pi^2 \epsilon_0^2 \hbar^2} = -6.8\text{ eV}$","$E_{var} = 0$",A,"1. **Kinetic energy expectation value:**
+   $$\langle T \rangle = \frac{\hbar^2 \beta^2}{2m}$$
+
+2. **Potential energy expectation value:**
+   $$\langle V \rangle = -\frac{e^2}{4\pi\epsilon_0} \beta$$
+
+3. **Total variational energy $E(\beta)$:**
+   $$E(\beta) = \frac{\hbar^2 \beta^2}{2m} - \frac{e^2}{4\pi\epsilon_0} \beta$$
+
+4. **Minimizing with respect to $\beta$ ($\frac{dE}{d\beta} = 0$):**
+   $$\frac{dE}{d\beta} = \frac{\hbar^2 \beta}{m} - \frac{e^2}{4\pi\epsilon_0} = 0 \implies \beta_{min} = \frac{m e^2}{4\pi\epsilon_0 \hbar^2} = \frac{1}{a_0}$$
+
+5. **Substituting $\beta_{min}$ into $E(\beta)$:**
+   $$E(\beta_{min}) = \frac{\hbar^2}{2m} \left(\frac{1}{a_0^2}\right) - \frac{e^2}{4\pi\epsilon_0 a_0} = -\frac{m e^4}{32 \pi^2 \epsilon_0^2 \hbar^2} = -13.6\text{ eV}$$
+
+Because the true ground-state spatial orbital of the Hydrogen atom is an exponential function ($e^{-r/a_0}$), the trial function matches the exact ground state, producing the exact ground state energy $-13.6\text{ eV}$.",3.5,Easy,active
+14,MCQ,CSIR NET,Quantum Mechanics,Variational Method & WKB Approximation,WKB Approximation,Radial Equation WKB Correction,"When applying the 1D WKB approximation to the radial Schrödinger equation for a 3D spherically symmetric potential, what modification to the centrifugal barrier term $\frac{l(l+1)\hbar^2}{2mr^2}$ is required for correct behavior at the origin (Langer modification)?","Replace $l(l+1)$ with $\left(l + \frac{1}{2}\right)^2$","Replace $l(l+1)$ with $l^2$","Replace $l(l+1)$ with $(l+1)^2$","Replace $l(l+1)$ with $l(l+2)$",A,"When transforming the 3D radial Schrödinger equation to 1D form on the domain $r \in (0, \infty)$, standard WKB approximation breaks down at $r \to 0$ because $r = 0$ acts as a singular boundary.
+
+Langer demonstrated that replacing the centrifugal term $l(l+1)$ with $\left(l + \frac{1}{2}\right)^2$ corrects the boundary behavior:
+
+$$l(l+1) \to \left(l + \frac{1}{2}\right)^2 = l(l+1) + \frac{1}{4}$$
+
+The effective potential used in Langer-modified radial WKB calculations is:
+
+$$V_{eff}(r) = V(r) + \frac{\hbar^2 \left(l + \frac{1}{2}\right)^2}{2m r^2}$$
+
+This modification guarantees exact WKB results for the Hydrogen atom and isotropic 3D harmonic oscillator.",3.5,Medium,active
+15,MCQ,CSIR NET,Quantum Mechanics,Variational Method & WKB Approximation,Variational Method,Quartic Oscillator Energy Estimate,"Consider a 1D particle of mass $m$ in a potential $V(x) = C x^4$. Using a Gaussian trial function $\psi(x) = \left(\frac{2b}{\pi}\right)^{1/4} e^{-b x^2}$, what is the minimized variational estimate for the ground state energy $E_{var}$?","$E_{var} = \frac{3}{8} \left( \frac{6 \hbar^4 C}{m^2} \right)^{1/3}$","$E_{var} = \frac{1}{2} \left( \frac{\hbar^4 C}{m^2} \right)^{1/3}$","$E_{var} = \left( \frac{\hbar^4 C}{m^2} \right)^{1/3}$","$E_{var} = \frac{3}{4} \left( \frac{\hbar^4 C}{m^2} \right)^{1/3}$",A,"1. **Expectation values for $\psi(x) = \left(\frac{2b}{\pi}\right)^{1/4} e^{-b x^2}$:**
+   * $\langle T \rangle = \frac{\hbar^2 b}{2m}$
+   * $\langle x^4 \rangle = \frac{3}{16 b^2} \implies \langle V \rangle = C \langle x^4 \rangle = \frac{3C}{16 b^2}$
+
+2. **Total variational energy function $E(b)$:**
+   $$E(b) = \frac{\hbar^2 b}{2m} + \frac{3C}{16 b^2}$$
+
+3. **Minimizing with respect to $b$ ($\frac{dE}{db} = 0$):**
+   $$\frac{dE}{db} = \frac{\hbar^2}{2m} - \frac{3C}{8 b^3} = 0 \implies b^3 = \frac{3 m C}{4 \hbar^2} \implies b_{min} = \left(\frac{3 m C}{4 \hbar^2}\right)^{1/3}$$
+
+4. **Substituting $b_{min}$ back into $E(b)$:**
+   $$E_{var} = \frac{\hbar^2}{2m} \left(\frac{3 m C}{4 \hbar^2}\right)^{1/3} + \frac{3C}{16} \left(\frac{4 \hbar^2}{3 m C}\right)^{2/3} = \frac{3}{8} \left( \frac{6 \hbar^4 C}{m^2} \right)^{1/3}$$",5.0,Hard,active
+   16,MCQ,CSIR NET,Quantum Mechanics,Variational Method & WKB Approximation,WKB Approximation,Alpha Decay Tunneling Rate,"In Gamow's model of alpha decay, an alpha particle of energy $E$ tunnels through a Coulomb potential barrier $V(r) = \frac{2 Z e^2}{4\pi\epsilon_0 r}$ extending from nuclear radius $R$ to classical turning point $r_c = \frac{2 Z e^2}{4\pi\epsilon_0 E}$. How does the WKB transmission probability $T$ scale with the alpha particle velocity $v$?","$\ln T \propto -\frac{1}{v}$","$\ln T \propto -v$","$\ln T \propto -v^2$","$\ln T \propto -\sqrt{v}$",A,"The Gamow tunneling factor exponent $\gamma$ in the WKB approximation is:
+
+$$\gamma = \frac{1}{\hbar} \int_R^{r_c} \sqrt{2m (V(r) - E)} \, dr$$
+
+Substituting $V(r) = \frac{2 Z e^2}{4\pi\epsilon_0 r}$ and using substitution $r = r_c \cos^2\theta$ (for $r_c \gg R$):
+
+$$\gamma \approx \frac{\pi Z e^2}{2\pi\epsilon_0 \hbar v} = \frac{2\pi Z e^2}{4\pi\epsilon_0 \hbar v}$$
+
+where $v = \sqrt{\frac{2E}{m}}$ is the alpha particle velocity far from the nucleus.
+
+The transmission probability is $T \approx e^{-2\gamma}$:
+
+$$\ln T = -2\gamma = -\frac{4\pi Z e^2}{4\pi\epsilon_0 \hbar v} \implies \ln T \propto -\frac{1}{v}$$
+
+This inverse-velocity scaling explains the Geiger-Nuttall law governing nuclear half-lives.",5.0,Hard,active
+17,MCQ,CSIR NET,Quantum Mechanics,Variational Method & WKB Approximation,Variational Method,Linear Trial Function in Box,"A particle of mass $m$ is in an infinite square well ($0 \le x \le a$). Using a normalized trial function $\psi(x) = A x (a - x)$, what is the variational estimate for the ground state energy $E_{var}$?","$\frac{10 \hbar^2}{2 m a^2} = \frac{5 \hbar^2}{m a^2}$","$\frac{\pi^2 \hbar^2}{2 m a^2}$","$\frac{12 \hbar^2}{2 m a^2} = \frac{6 \hbar^2}{m a^2}$","$\frac{8 \hbar^2}{2 m a^2} = \frac{4 \hbar^2}{m a^2}$",A,"1. **Normalization constant $A$:**
+   $$\int_0^a |A|^2 x^2 (a - x)^2 dx = A^2 \int_0^a (a^2 x^2 - 2a x^3 + x^4) dx = A^2 \frac{a^5}{30} = 1 \implies A = \sqrt{\frac{30}{a^5}}$$
+
+2. **Kinetic energy expectation value:**
+   $$\frac{d\psi}{dx} = A (a - 2x) \implies \left(\frac{d\psi}{dx}\right)^2 = A^2 (a^2 - 4ax + 4x^2)$$
+
+   $$\langle T \rangle = \frac{\hbar^2}{2m} \int_0^a \left(\frac{d\psi}{dx}\right)^2 dx = \frac{\hbar^2}{2m} A^2 \left[ a^2 x - 2a x^2 + \frac{4}{3} x^3 \right]_0^a = \frac{\hbar^2}{2m} \left(\frac{30}{a^5}\right) \left(\frac{a^3}{3}\right) = \frac{5 \hbar^2}{m a^2}$$
+
+3. **Comparison with exact ground state energy:**
+   $$E_0 = \frac{\pi^2 \hbar^2}{2 m a^2} \approx 4.9348 \frac{\hbar^2}{m a^2}$$
+
+   $$E_{var} = 5 \frac{\hbar^2}{m a^2} \approx 5.0 \frac{\hbar^2}{m a^2} \ge E_0$$
+
+The simple polynomial trial function provides an exceptionally close upper bound (within $1.3\%$ error).",3.5,Medium,active
+18,MCQ,CSIR NET,Quantum Mechanics,Variational Method & WKB Approximation,WKB Approximation,Symmetric Potential Level Splitting,"Consider a double-well potential $V(x)$ with two symmetric minima separated by a potential barrier. In the WKB approximation, what is the energy splitting $\Delta E = E_{odd} - E_{even}$ between the ground state symmetric and antisymmetric doublets due to quantum tunneling?","$\frac{\hbar \omega}{\pi} \exp\left(-\frac{1}{\hbar}\int_{-a}^a \sqrt{2m(V(x)-E)}dx\right)$","$\hbar \omega \exp\left(-\frac{2}{\hbar}\int_{-a}^a \sqrt{2m(V(x)-E)}dx\right)$","$0$ strictly","$\frac{2\hbar \omega}{\pi} \exp\left(\frac{1}{\hbar}\int_{-a}^a \sqrt{2m(V(x)-E)}dx\right)$",A,"For a symmetric double well, the classical ground state in either single well is doubly degenerate. Quantum mechanical tunneling through the central barrier lifts this degeneracy, splitting the level into an even parity state ($E_+$) and an odd parity state ($E_-$).
+
+Using WKB wave matching across the barrier between turning points $-a$ and $+a$:
+
+$$\Delta E = E_- - E_+ = \frac{\hbar \omega}{\pi} \exp\left(-\frac{1}{\hbar} \int_{-a}^a \sqrt{2m(V(x) - E)} \, dx \right)$$
+
+where $\omega$ is the classical oscillation frequency inside either well.
+
+This exponential barrier-penetration suppression causes the fine energy splitting observed in double-well systems like the ammonia molecule ($NH_3$).",5.0,Hard,active
+19,MCQ,CSIR NET,Quantum Mechanics,Variational Method & WKB Approximation,Variational Method,Upper Bound Property,"Suppose a trial wave function $\psi_{trial}(x)$ is chosen to approximate the ground state wave function $\psi_0(x)$ of a quantum system. If $\psi_{trial}(x)$ has an overlap error of order $\epsilon$ ($\psi_{trial} = \psi_0 + \epsilon \phi_1$), what is the order of error in the variational energy $E_{var}$ relative to $E_0$?","$O(\epsilon^2)$ (Second order error)","$O(\epsilon)$ (First order error)","$O(\epsilon^3)$","$O(1)$",A,"Let $|\psi_{trial}\rangle = |\psi_0\rangle + \epsilon |\phi\rangle$, where $\langle \psi_0 | \phi \rangle = 0$ and $\langle \phi | \phi \rangle = 1$.
+
+Evaluating the energy expectation value:
+
+$$E_{var} = \frac{\langle \psi_0 + \epsilon \phi | H | \psi_0 + \epsilon \phi \rangle}{\langle \psi_0 + \epsilon \phi | \psi_0 + \epsilon \phi \rangle} = \frac{E_0 + \epsilon^2 \langle \phi | H | \phi \rangle}{1 + \epsilon^2}$$
+
+Using the Taylor expansion $(1 + \epsilon^2)^{-1} \approx 1 - \epsilon^2$:
+
+$$E_{var} \approx (E_0 + \epsilon^2 \langle \phi | H | \phi \rangle)(1 - \epsilon^2) \approx E_0 + \epsilon^2 (\langle \phi | H | \phi \rangle - E_0) + O(\epsilon^4)$$
+
+Because the ground state is a stationary point of the energy functional ($\delta E = 0$), first-order errors in the wavefunction vanish, leaving an error in energy that is strictly second-order in $\epsilon$ ($O(\epsilon^2)$).",3.5,Medium,active
+20,MCQ,CSIR NET,Quantum Mechanics,Variational Method & WKB Approximation,WKB Approximation,Harmonic Oscillator WKB Exactness,"Using the standard WKB quantization condition for two soft turning points $\int_{x_1}^{x_2} p(x) dx = \left(n + \frac{1}{2}\right) \pi \hbar$, what are the calculated energy levels $E_n$ for a 1D harmonic oscillator $V(x) = \frac{1}{2}m\omega^2 x^2$?","$\left(n + \frac{1}{2}\right) \hbar\omega, \quad n = 0, 1, 2, \dots$","$n \hbar\omega, \quad n = 1, 2, 3, \dots$","$\left(n + 1\right) \hbar\omega, \quad n = 0, 1, 2, \dots$","$\left(n + \frac{1}{4}\right) \hbar\omega, \quad n = 0, 1, 2, \dots$",A,"The turning points for energy $E$ are $x_{1,2} = \pm \sqrt{\frac{2E}{m\omega^2}}$.
+
+Evaluating the momentum integral:
+
+$$\int_{-x_0}^{x_0} \sqrt{2m\left(E - \frac{1}{2}m\omega^2 x^2\right)} dx = \sqrt{2mE} \int_{-x_0}^{x_0} \sqrt{1 - \frac{m\omega^2 x^2}{2E}} dx$$
+
+Substitute $u = x \sqrt{\frac{m\omega^2}{2E}} = \frac{x}{x_0}$:
+
+$$= \frac{2E}{\omega} \int_{-1}^1 \sqrt{1 - u^2} du = \frac{2E}{\omega} \left(\frac{\pi}{2}\right) = \frac{\pi E}{\omega}$$
+
+Setting this equal to $\left(n + \frac{1}{2}\right) \pi \hbar$:
+
+$$\frac{\pi E}{\omega} = \left(n + \frac{1}{2}\right) \pi \hbar \implies E_n = \left(n + \frac{1}{2}\right) \hbar\omega$$
+
+The WKB approximation yields the **exact** energy spectrum for the 1D harmonic oscillator across all $n \ge 0$.",3.5,Easy,active
+21,MCQ,CSIR NET,Quantum Mechanics,Variational Method & WKB Approximation,Variational Method,Linear Trial Function for 1D Oscillator,"A 1D harmonic oscillator $H = \frac{p^2}{2m} + \frac{1}{2}m\omega^2 x^2$ is analyzed using a trial function $\psi(x) = \frac{1}{x^2 + a^2}$, where $a$ is a variational parameter. What can be stated about the variational ground state energy estimate $E_{var}(a)$ relative to the true ground state energy $E_0 = \frac{1}{2}\hbar\omega$?","$E_{var}(a) \ge \frac{1}{2}\hbar\omega$ for all real values of $a$","$E_{var}(a) < \frac{1}{2}\hbar\omega$ for sufficiently large $a$","$E_{var}(a) = \frac{1}{2}\hbar\omega$ exactly","The variational integral diverges for all $a$",A,"According to the variational principle, for any normalizable trial wavefunction in the Hilbert space of the Hamiltonian $H$, the energy expectation value $E_{var} = \frac{\langle \psi | H | \psi \rangle}{\langle \psi | \psi \rangle}$ satisfies the fundamental inequality:
+
+$$E_{var} \ge E_0$$
+
+Since $E_0 = \frac{1}{2}\hbar\omega$ is the exact ground state energy of the 1D harmonic oscillator, any trial wavefunction—including the Lorentzian trial function $\psi(x) = \frac{1}{x^2 + a^2}$—will yield a variational energy expectation value strictly greater than or equal to $\frac{1}{2}\hbar\omega$ for all choices of parameter $a$.",3.5,Easy,active
+22,MCQ,CSIR NET,Quantum Mechanics,Variational Method & WKB Approximation,WKB Approximation,Reflection Below Barrier,"For a particle of energy $E$ incident on a potential barrier $V(x)$ where $E < V_{max}$, the WKB approximation predicts that the reflection coefficient $R$ from the barrier is given by:","$R \approx 1 - T$, where $T = \exp\left( -\frac{2}{\hbar} \int_{x_1}^{x_2} \sqrt{2m(V(x) - E)} \, dx \right)$","$R = 0$ strictly","$R = \exp\left( -\frac{2}{\hbar} \int_{x_1}^{x_2} \sqrt{2m(V(x) - E)} \, dx \right)$","$R = 1$ strictly without any tunneling transmission",A,"By probability flux conservation in elastic scattering, the sum of the reflection coefficient $R$ and transmission coefficient $T$ must equal unity:
+
+$$R + T = 1 \implies R = 1 - T$$
+
+Using the WKB tunneling transmission coefficient $T = e^{-2\gamma}$, where $\gamma = \frac{1}{\hbar} \int_{x_1}^{x_2} \sqrt{2m(V(x) - E)} \, dx$:
+
+$$R = 1 - \exp\left( -\frac{2}{\hbar} \int_{x_1}^{x_2} \sqrt{2m(V(x) - E)} \, dx \right)$$
+
+For high or wide barriers ($\gamma \gg 1$), $T \ll 1$, making $R \approx 1$, but quantum mechanics allows a small fraction $T$ to tunnel through.",3.5,Easy,active
+23,MCQ,CSIR NET,Quantum Mechanics,Variational Method & WKB Approximation,Variational Method,Cubic Potential Instability,"If a trial function $\psi(x) = A e^{-b x^2}$ is used to estimate the ground state energy of a system governed by $H = \frac{p^2}{2m} + \frac{1}{2}m\omega^2 x^2 + \lambda x^3$ ($\lambda \neq 0$), why does standard unconstrained variation fail to produce a finite minimum energy $E(b)$?","The potential is unbounded from below as $x \to -\infty$, making the true ground state energy $E_0 = -\infty$","The kinetic energy expectation value diverges","The cubic term expectation value $\langle x^3 \rangle$ is strictly infinite","The trial function cannot be normalized",A,"The potential $V(x) = \frac{1}{2}m\omega^2 x^2 + \lambda x^3$ goes to $-\infty$ as $x \to -\infty$ (or $+\infty$ depending on the sign of $\lambda$).
+
+Because the potential is unbounded from below, the system lacks a true stable ground state (it can tunnel to $-\infty$).
+
+While perturbation theory provides meta-stable bound state energy corrections around the local minimum at $x=0$, the true spectrum of $H$ is continuous from $-\infty$ to $+\infty$.
+
+The variational principle applied to potentials unbounded from below fails because minimizing over all parameter spaces collapses into the infinitely negative potential region.",3.5,Medium,active
+24,MCQ,CSIR NET,Quantum Mechanics,Variational Method & WKB Approximation,WKB Approximation,Connection Formula Phase Shift,"At a smooth classical turning point $x_0$ where $V(x) > E$ for $x > x_0$ and $V(x) < E$ for $x < x_0$, the WKB connection formulas match the oscillatory wave in the allowed region to the decaying wave in the forbidden region. What is the asymptotic form of the WKB wavefunction in the allowed region ($x < x_0$)?","$\frac{C}{\sqrt{p(x)}} \sin\left( \frac{1}{\hbar} \int_x^{x_0} p(x') dx' + \frac{\pi}{4} \right)$","$\frac{C}{\sqrt{p(x)}} \sin\left( \frac{1}{\hbar} \int_x^{x_0} p(x') dx' - \frac{\pi}{4} \right)$","$\frac{C}{\sqrt{p(x)}} \cos\left( \frac{1}{\hbar} \int_x^{x_0} p(x') dx' \right)$","$\frac{C}{p(x)} \sin\left( \frac{1}{\hbar} \int_x^{x_0} p(x') dx' + \frac{\pi}{2} \right)$",A,"Near a smooth turning point $x_0$, $V(x) - E \approx F_0 (x - x_0)$, allowing the Schrödinger equation to be approximated by Airy's differential equation.
+
+Matching the decaying Airy function $\text{Ai}(z)$ in the forbidden region ($x > x_0$) to the WKB semi-classical solutions in the allowed region ($x < x_0$) yields:
+
+$$\psi(x) \approx \frac{C}{\sqrt{p(x)}} \sin\left( \frac{1}{\hbar} \int_x^{x_0} p(x') dx' + \frac{\pi}{4} \right)$$
+
+The characteristic $+\frac{\pi}{4}$ phase shift is a direct mathematical consequence of matching across the turning point using Airy functions.",5.0,Hard,active
+25,MCQ,CSIR NET,Quantum Mechanics,Variational Method & WKB Approximation,Variational Method,Particle in 1D Box Odd State Estimate,"To estimate the first excited state energy $E_1 = \frac{4\pi^2\hbar^2}{2ma^2} = \frac{2\pi^2\hbar^2}{ma^2}$ of an infinite square well extending from $x = -a/2$ to $x = a/2$, a trial function $\psi_{trial}(x) = x \left(\frac{a^2}{4} - x^2\right)$ is chosen. What is the variational energy estimate $E_{var}$?","$\frac{14 \hbar^2}{2 m a^2} = \frac{7 \hbar^2}{m a^2} \approx 21.0 \frac{\hbar^2}{2ma^2}$","$\frac{2\pi^2\hbar^2}{ma^2} \approx 19.74 \frac{\hbar^2}{2ma^2}$","$\frac{10 \hbar^2}{ma^2}$","$\frac{12 \hbar^2}{2ma^2}$",A,"1. **Parity check & Orthogonality:**
+   The well is symmetric on $[-a/2, a/2]$.
+   The trial function $\psi_{trial}(x) = x \left(\frac{a^2}{4} - x^2\right)$ is strictly ODD under $x \to -x$.
+   Since the exact ground state $\psi_0(x)$ is EVEN, $\langle \psi_0 | \psi_{trial} \rangle = 0$.
+   Thus, $E_{var} \ge E_1$.
+
+2. **Evaluating expectation values:**
+   * $\int_{-a/2}^{a/2} |\psi_{trial}(x)|^2 dx = \frac{a^7}{840}$
+   * $\int_{-a/2}^{a/2} \left|\frac{d\psi_{trial}}{dx}\right|^2 dx = \frac{a^5}{120}$
+
+3. **Calculating $E_{var}$:**
+   $$E_{var} = \frac{\frac{\hbar^2}{2m} \int_{-a/2}^{a/2} \left|\frac{d\psi_{trial}}{dx}\right|^2 dx}{\int_{-a/2}^{a/2} |\psi_{trial}(x)|^2 dx} = \frac{\hbar^2}{2m} \frac{a^5/120}{a^7/840} = \frac{\hbar^2}{2m} \frac{840}{120 a^2} = \frac{7 \hbar^2}{m a^2}$$
+
+4. **Comparing with exact first excited state energy $E_1$:**
+   $$E_1 = \frac{2\pi^2 \hbar^2}{m a^2} \approx 19.739 \frac{\hbar^2}{2 m a^2}$$
+   $$E_{var} = \frac{14 \hbar^2}{2 m a^2} = \frac{7 \hbar^2}{m a^2} = 21.0 \frac{\hbar^2}{2 m a^2} \ge E_1$$",5.0,Hard,active

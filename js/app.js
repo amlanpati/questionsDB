@@ -1,9 +1,12 @@
 // Hardcoded map matching folder paths to your standard CSV file names
 const repositoryManifest = {
     "Physics": ["Kinematics", "Thermodynamics"],
+    "Chemistry": [],
+    "Botany": [],
+    "Zoology": ["Body_Fluids_and_Circulation"],
     "Computer_Science": ["Data_Structures"],
-    "Biology": ["Body_Fluids_and_Circulation"],
-    "Indian_Polity": ["Historical_Background"]
+    "Indian_Polity": ["Historical_Background", "Constitutional_Framework"],
+    "Quantum_Mechanics": ["01_Origins_of_Quantum_Physics_and_Wave_Mechanics", "02_One_Dimensional_Bound_and_Unbound_States", "03_Three_Dimensional_Potentials_and_Hydrogen_Atom", "04_Matrix_Mechanics_and_Linear_Vector_Spaces", "05_Angular_Momentum_and_Spin", "06_Time_Independent_Perturbation_Theory", "07_Time_Dependent_Perturbation_Theory_and_Scattering", "08_Variational_Method_and_WKB_Approximation"]
 };
 
 let currentDataset = [];
@@ -242,10 +245,10 @@ function renderCurrentQuestion() {
                 optTextNode.innerHTML = q[`option_${opt}`] || '';
             }
 
-            btn.className = "option-btn w-full text-left bg-gray-900 hover:bg-gray-700 border border-gray-600 rounded-lg p-4 transition flex items-center gap-3";
+            btn.className = "option-btn w-full text-left hover:bg-emerald-500/5 border rounded-lg p-4 transition flex items-center gap-3 cursor-pointer";
             const spanIndicator = btn.querySelector('span');
             if (spanIndicator) {
-                spanIndicator.className = "w-6 h-6 rounded-full bg-gray-700 text-xs font-bold flex items-center justify-center border border-gray-500";
+                spanIndicator.className = "w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center border shrink-0 bg-bubble-state";
             }
         }
     });
@@ -276,13 +279,11 @@ function revealCorrectionState(selected, correct) {
         const indicator = btn.querySelector('span');
 
         if (opt === correct) {
-            btn.classList.replace('bg-gray-900', 'bg-emerald-950/80');
-            btn.classList.replace('border-gray-600', 'border-emerald-500');
-            indicator.classList.replace('bg-gray-700', 'bg-emerald-500');
+            btn.className = "option-btn w-full text-left border rounded-lg p-4 transition flex items-center gap-3 bg-emerald-950/40 border-emerald-500 text-emerald-400 font-medium";
+            indicator.className = "w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center border shrink-0 bg-emerald-500 text-white border-emerald-600 shadow-sm";
         } else if (opt === selected && selected !== correct) {
-            btn.classList.replace('bg-gray-900', 'bg-red-950/80');
-            btn.classList.replace('border-gray-600', 'border-red-500');
-            indicator.classList.replace('bg-gray-700', 'bg-red-500');
+            btn.className = "option-btn w-full text-left border rounded-lg p-4 transition flex items-center gap-3 bg-red-950/40 border-red-500 text-red-400 font-medium";
+            indicator.className = "w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center border shrink-0 bg-red-500 text-white border-red-600 shadow-sm";
         }
     });
 
