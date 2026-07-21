@@ -2,7 +2,7 @@
 const repositoryManifest = {
     "Physics": ["Kinematics", "Thermodynamics"],
     "Chemistry": [],
-    "Botany": ["The_Living_World", "Biological_Classification", "Plant_Kingdom", "Morphology_of_Flowering_Plants", "Anatomy_of_Flowering_Plants"],
+    "Botany": ["The_Living_World", "Biological_Classification", "Plant_Kingdom", "Morphology_of_Flowering_Plants", "Anatomy_of_Flowering_Plants", "Cell_The_Unit_of_Life", "Cell_Cycle_and_Cell_Division", "Photosynthesis_in_Higher_Plants", "Respiration_in_Plants", "Plant_Growth_and_Development"],
     "Zoology": ["Body_Fluids_and_Circulation"],
     "Computer_Science": ["Data_Structures"],
     "Indian_Polity": ["Historical_Background", "Constitutional_Framework"],
