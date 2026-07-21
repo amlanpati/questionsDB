@@ -2,7 +2,7 @@
 const repositoryManifest = {
     "Physics": ["Kinematics", "Thermodynamics"],
     "Chemistry": [],
-    "Botany": ["The_Living_World"],
+    "Botany": ["The_Living_World", "Biological_Classification", "Plant_Kingdom", "Morphology_of_Flowering_Plants", "Anatomy_of_Flowering_Plants"],
     "Zoology": ["Body_Fluids_and_Circulation"],
     "Computer_Science": ["Data_Structures"],
     "Indian_Polity": ["Historical_Background", "Constitutional_Framework"],
