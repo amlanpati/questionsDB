@@ -2,8 +2,8 @@
 const repositoryManifest = {
     "Physics": ["Kinematics", "Thermodynamics"],
     "Chemistry": [],
-    "Botany": ["The_Living_World", "Biological_Classification", "Plant_Kingdom", "Morphology_of_Flowering_Plants", "Anatomy_of_Flowering_Plants", "Cell_The_Unit_of_Life", "Cell_Cycle_and_Cell_Division", "Photosynthesis_in_Higher_Plants", "Respiration_in_Plants", "Plant_Growth_and_Development"],
-    "Zoology": ["Body_Fluids_and_Circulation"],
+    "Botany": ["The_Living_World", "Biological_Classification", "Plant_Kingdom", "Morphology_of_Flowering_Plants", "Anatomy_of_Flowering_Plants", "Cell_The_Unit_of_Life", "Cell_Cycle_and_Cell_Division", "Photosynthesis_in_Higher_Plants", "Respiration_in_Plants", "Plant_Growth_and_Development", "Sexual_Reproduction_in_Flowering_Plants", "Principles_of_Inheritance_and_Variation", "Molecular_Basis_of_Inheritance", "Microbes_in_Human_Welfare", "Biotechnology_Principles_and_Processes", "Biotechnology_and_its_Applications", "Organisms_and_Populations", "Ecosystem"],
+    "Zoology": ["Animal_Kingdom", "Body_Fluids_and_Circulation"],
     "Computer_Science": ["Data_Structures"],
     "Indian_Polity": ["Historical_Background", "Constitutional_Framework"],
     "Quantum_Mechanics": ["01_Origins_of_Quantum_Physics_and_Wave_Mechanics", "02_One_Dimensional_Bound_and_Unbound_States", "03_Three_Dimensional_Potentials_and_Hydrogen_Atom", "04_Matrix_Mechanics_and_Linear_Vector_Spaces", "05_Angular_Momentum_and_Spin", "06_Time_Independent_Perturbation_Theory", "07_Time_Dependent_Perturbation_Theory_and_Scattering", "08_Variational_Method_and_WKB_Approximation"]
@@ -47,7 +47,7 @@ subjectSelect.addEventListener('change', (e) => {
 chapterSelect.addEventListener('change', (e) => {
     const subject = subjectSelect.value;
     const chapter = e.target.value;
-    
+
     if (!subject || !chapter) {
         loadBtn.disabled = true;
         clearSubFilters();
@@ -98,7 +98,7 @@ function populateAdvancedFilters(data) {
         topicSelect.disabled = false;
         topics.forEach(t => {
             const opt = document.createElement('option');
-            opt.value = t; 
+            opt.value = t;
             opt.textContent = t;
             topicSelect.appendChild(opt);
         });
@@ -116,12 +116,12 @@ function populateAdvancedFilters(data) {
         )];
 
         subtopicSelect.innerHTML = '<option value="">All Sub-Topics</option>';
-        
+
         if (subtopics.length > 0 && selectedTopic) {
             subtopicSelect.disabled = false;
             subtopics.forEach(st => {
                 const opt = document.createElement('option');
-                opt.value = st; 
+                opt.value = st;
                 opt.textContent = st;
                 subtopicSelect.appendChild(opt);
             });
@@ -184,7 +184,7 @@ function applyFiltersAndCompile() {
     evaluatedQuestions = filtered;
     activeIndex = 0;
     renderCurrentQuestion();
-    
+
     requestAnimationFrame(() => {
         triggerMathRender();
     });
