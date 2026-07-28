@@ -1,0 +1,306 @@
+id,type,tags,subject,chapter,topic,sub_topic,content,option_A,option_B,option_C,option_D,correct_option,explanation,marks,difficulty,status
+1,MCQ,CSIR NET,Quantum Mechanics,Scattering Theory,Born Approximation,Validity at High Energy,"In the First Born Approximation, how does the total scattering cross-section $\sigma_{total}$ scale with incident particle wave number $k$ (or energy $E$) at high energies ($k \to \infty$) for a soft finite-range potential $V(r)$?","$\sigma_{total} \propto \frac{1}{k^2}$","$\sigma_{total} \propto k^2$","$\sigma_{total} \propto \frac{1}{k}$","$\sigma_{total} \propto \text{constant}$",A,"In the First Born Approximation, the scattering amplitude for a spherically symmetric potential is:
+
+$$f(\theta) = -\frac{2m}{\hbar^2 q} \int_0^\infty r V(r) \sin(qr) \, dr$$
+
+where $q = 2k \sin(\theta/2)$ is the momentum transfer.
+
+At high energies ($k \to \infty$), $q$ becomes very large for almost all non-zero scattering angles $\theta$. The rapidly oscillating factor $\sin(qr)$ suppresses the integral, causing $f(\theta)$ to scale as $f(\theta) \sim \frac{1}{q^2} \sim \frac{1}{k^2 \sin^2(\theta/2)}$.
+
+Integrating $\frac{d\sigma}{d\Omega} = |f(\theta)|^2$ over solid angles yields:
+
+$$\sigma_{total} = \int |f(\theta)|^2 d\Omega \propto \frac{1}{k^2}$$
+
+Thus, at high energies, the Born approximation total cross-section falls off inversely as $k^2$ (or inversely as kinetic energy $E$).",3.5,Medium,active
+2,MCQ,CSIR NET,Quantum Mechanics,Scattering Theory,Partial Wave Analysis,Phase Shift and Potential Well Depth,"For a 3D attractive square well potential $V(r) = -V_0$ ($r \le a$), how does the $s$-wave phase shift $\delta_0$ behave as the well depth $V_0$ is continuously increased from zero at a fixed low energy ($k \to 0$)?","$\delta_0$ increases monotonically from $0$, passing through $\pi/2$ every time a new bound state appears","$\delta_0$ decreases monotonically to negative values","$\delta_0$ remains constant at $0$","$\delta_0$ oscillates symmetrically around $0$",A,"1. **Attractive Potential:** An attractive potential well pulls the radial wave function inward toward the origin, shifting its phase forward ($\delta_0 > 0$).
+
+2. **Levinson's Theorem:** As the well depth $V_0$ increases, $\delta_0(0)$ increases monotonically. According to Levinson's theorem:
+
+$$\delta_0(0) - \delta_0(\infty) = n_0 \pi$$
+
+where $n_0$ is the number of $s$-wave bound states supported by the potential well.
+
+3. Each time $V_0$ becomes deep enough to accommodate a new bound state at zero energy, the zero-energy phase shift $\delta_0$ passes through an odd multiple of $\pi/2$, causing the partial cross-section $\sigma_0 = \frac{4\pi}{k^2}\sin^2\delta_0$ to reach a resonance maximum.",3.5,Medium,active
+3,MCQ,CSIR NET,Quantum Mechanics,Scattering Theory,Lippmann-Schwinger Equation,Scattering Wavefunction Asymptotics,"In formal scattering theory governed by the Lippmann-Schwinger equation $|\psi^{(+)}\rangle = |\phi\rangle + G_0^{(+)} V |\psi^{(+)}\rangle$, what is the spatial asymptotic behavior of the scattering wavefunction $\langle \vec{r} | \psi^{(+)} \rangle$ at very large distances ($r \to \infty$)?","$(2\pi)^{-3/2} \left[ e^{i \vec{k} \cdot \vec{r}} + f(\theta, \phi) \frac{e^{i k r}}{r} \right]$","$(2\pi)^{-3/2} \left[ e^{i \vec{k} \cdot \vec{r}} + f(\theta, \phi) \frac{e^{-i k r}}{r} \right]$","$(2\pi)^{-3/2} f(\theta, \phi) \frac{e^{i k r}}{r}$","$(2\pi)^{-3/2} e^{i \vec{k} \cdot \vec{r}} f(\theta, \phi)$",A,"The Lippmann-Schwinger equation in coordinate representation uses the outgoing free Green's function:
+
+$$G_0^{(+)}(\vec{r}, \vec{r}') = -\frac{m}{2\pi \hbar^2} \frac{e^{i k |\vec{r} - \vec{r}'|}}{|\vec{r} - \vec{r}'|}$$
+
+For $r \gg r'$, we use the far-field expansion $|\vec{r} - \vec{r}'| \approx r - \hat{r} \cdot \vec{r}'$:
+
+$$\langle \vec{r} | \psi^{(+)} \rangle \approx \phi(\vec{r}) - \frac{m}{2\pi \hbar^2} \frac{e^{i k r}}{r} \int e^{-i k \hat{r} \cdot \vec{r}'} V(\vec{r}') \psi^{(+)}(\vec{r}') d^3r'$$
+
+Defining the incident plane wave $\phi(\vec{r}) = (2\pi)^{-3/2} e^{i \vec{k} \cdot \vec{r}}$ and the scattering amplitude $f(\theta, \phi) = -\frac{(2\pi)^2 m}{\hbar^2} \langle \vec{k}' | V | \psi^{(+)} \rangle$:
+
+$$\psi^{(+)}(\vec{r}) \xrightarrow{r \to \infty} (2\pi)^{-3/2} \left[ e^{i \vec{k} \cdot \vec{r}} + f(\theta, \phi) \frac{e^{i k r}}{r} \right]$$
+
+This represents an incident plane wave plus an outgoing spherical scattered wave.",3.5,Easy,active
+4,MCQ,CSIR NET,Quantum Mechanics,Scattering Theory,Partial Wave Analysis,Unitarity Limit for Partial Cross-Section,"What is the maximum possible value (unitarity bound) for the $l$-th partial wave elasticity cross-section $\sigma_l$ for a single partial wave channel at wave number $k$?","$\frac{4\pi}{k^2} (2l+1)$","$\frac{\pi}{k^2} (2l+1)$","$\frac{2\pi}{k^2} (2l+1)$","$\frac{4\pi}{k^2}$",A,"The $l$-th partial wave scattering cross-section is given by:
+
+$$\sigma_l = \frac{4\pi}{k^2} (2l+1) \sin^2 \delta_l$$
+
+where $\delta_l$ is the real phase shift for elastic scattering.
+
+Since the trigonometric term $\sin^2 \delta_l$ is bounded by $1$:
+
+$$\max(\sin^2 \delta_l) = 1 \quad \text{when } \delta_l = \left(n + \frac{1}{2}\right) \pi$$
+
+Therefore, the maximum achievable elastic scattering cross-section for a given partial wave $l$ (known as the unitarity limit or resonant bound) is:
+
+$$\sigma_{l, max} = \frac{4\pi}{k^2} (2l+1)$$",3.5,Easy,active
+5,MCQ,CSIR NET,Quantum Mechanics,Scattering Theory,Rutherford Scattering,Born Approximation for Coulomb Potential,"When applying the First Born Approximation to the screened Coulomb potential $V(r) = \frac{q_1 q_2}{4\pi\epsilon_0 r} e^{-\mu r}$ and taking the unscreened limit ($\mu \to 0$), what is the resulting differential scattering cross-section $\frac{d\sigma}{d\Omega}$?","$\left( \frac{q_1 q_2}{16 \pi \epsilon_0 E} \right)^2 \frac{1}{\sin^4(\theta/2)}$","$\left( \frac{q_1 q_2}{8 \pi \epsilon_0 E} \right)^2 \frac{1}{\sin^2(\theta/2)}$","$\left( \frac{q_1 q_2}{4 \pi \epsilon_0 E} \right)^2 \frac{1}{\cos^4(\theta/2)}$","$\frac{q_1 q_2}{4\pi\epsilon_0 E k^2 \sin^2(\theta/2)}$",A,"For $V(r) = \frac{C}{r} e^{-\mu r}$ where $C = \frac{q_1 q_2}{4\pi\epsilon_0}$:
+
+1. **Born scattering amplitude:**
+   $$f(\theta) = -\frac{2m}{\hbar^2 (q^2 + \mu^2)} C$$
+
+   where momentum transfer $q = 2k \sin(\theta/2)$.
+
+2. **Taking unscreened Coulomb limit ($\mu \to 0$):**
+   $$f(\theta) = -\frac{2m C}{\hbar^2 q^2} = -\frac{2m C}{\hbar^2 \left(4 k^2 \sin^2(\theta/2)\right)}$$
+
+   Using $E = \frac{\hbar^2 k^2}{2m} \implies \hbar^2 k^2 = 2mE$:
+
+   $$f(\theta) = -\frac{2m C}{8 m E \sin^2(\theta/2)} = -\frac{C}{4 E \sin^2(\theta/2)} = -\frac{q_1 q_2}{16 \pi \epsilon_0 E \sin^2(\theta/2)}$$
+
+3. **Differential cross-section $\frac{d\sigma}{d\Omega} = |f(\theta)|^2$:**
+   $$\frac{d\sigma}{d\Omega} = \left( \frac{q_1 q_2}{16 \pi \epsilon_0 E} \right)^2 \frac{1}{\sin^4(\theta/2)}$$
+
+Remarkably, the First Born Approximation reproduces the exact classical Rutherford scattering formula.",5.0,Hard,active
+id,type,tags,subject,chapter,topic,sub_topic,content,option_A,option_B,option_C,option_D,correct_option,explanation,marks,difficulty,status
+6,MCQ,CSIR NET,Quantum Mechanics,Scattering Theory,Identical Particle Scattering,Scattering of Identical Spin-1/2 Fermions,"Two identical spin-1/2 fermions scatter in an unpolarized beam (random mixture of 1/4 singlet and 3/4 triplet spin states). In terms of the spatial scattering amplitude $f(\theta)$, what is the unpolarized differential scattering cross-section $\frac{d\sigma}{d\Omega}$?","$\frac{3}{4}|f(\theta) - f(\pi - \theta)|^2 + \frac{1}{4}|f(\theta) + f(\pi - \theta)|^2$","$|f(\theta) - f(\pi - \theta)|^2$","$|f(\theta) + f(\pi - \theta)|^2$","$\frac{1}{2}|f(\theta)|^2 + \frac{1}{2}|f(\pi - \theta)|^2$",A,"1. **Spin state weights:** An unpolarized beam of spin-1/2 particles consists of 1/4 singlet ($S=0$, antisymmetric spin) and 3/4 triplet ($S=1$, symmetric spin) states.
+
+2. **Symmetry requirements:**
+   * **Singlet state ($S=0$):** Spin part is antisymmetric $\implies$ spatial part must be symmetric: $f_{singlet}(\theta) = f(\theta) + f(\pi - \theta)$.
+   * **Triplet state ($S=1$):** Spin part is symmetric $\implies$ spatial part must be antisymmetric: $f_{triplet}(\theta) = f(\theta) - f(\pi - \theta)$.
+
+3. **Weighted average differential cross-section:**
+   $$\frac{d\sigma}{d\Omega} = \frac{3}{4} |f_{triplet}(\theta)|^2 + \frac{1}{4} |f_{singlet}(\theta)|^2$$
+   $$\frac{d\sigma}{d\Omega} = \frac{3}{4}|f(\theta) - f(\pi - \theta)|^2 + \frac{1}{4}|f(\theta) + f(\pi - \theta)|^2$$",3.5,Medium,active
+7,MCQ,CSIR NET,Quantum Mechanics,Scattering Theory,Partial Wave Analysis,Breit-Wigner Resonance Formula,"Near a low-energy resonance at energy $E_R$ with resonance width $\Gamma$, the partial wave phase shift $\delta_l(E)$ passes through $\pi/2$. What is the Breit-Wigner formula for the resonant partial cross-section $\sigma_l(E)$?","$\frac{4\pi}{k^2} (2l+1) \frac{\Gamma^2/4}{(E - E_R)^2 + \Gamma^2/4}$","$\frac{4\pi}{k^2} (2l+1) \frac{\Gamma}{E - E_R}$","$\frac{2\pi}{k^2} (2l+1) \frac{(E - E_R)^2}{(E - E_R)^2 + \Gamma^2/4}$","$\frac{\pi}{k^2} (2l+1) \frac{\Gamma^2}{(E - E_R)^2 + \Gamma^2}$",A,"Near a sharp resonance energy $E_R$, the phase shift $\delta_l(E)$ varies rapidly, parameterized as:
+
+$$\cot \delta_l(E) = -\frac{E - E_R}{\Gamma / 2}$$
+
+Using the identity $\sin^2 \delta_l = \frac{1}{1 + \cot^2 \delta_l}$:
+
+$$\sin^2 \delta_l = \frac{1}{1 + \left(\frac{E - E_R}{\Gamma / 2}\right)^2} = \frac{\Gamma^2 / 4}{(E - E_R)^2 + \Gamma^2 / 4}$$
+
+Substituting this into the partial wave cross-section formula $\sigma_l = \frac{4\pi}{k^2} (2l+1) \sin^2 \delta_l$ yields the classic Breit-Wigner resonance formula:
+
+$$\sigma_l(E) = \frac{4\pi}{k^2} (2l+1) \frac{\Gamma^2/4}{(E - E_R)^2 + \Gamma^2/4}$$",3.5,Medium,active
+8,MCQ,CSIR NET,Quantum Mechanics,Scattering Theory,Inelastic Scattering,Inelastic Cross-Section Bound,"In the presence of absorption/inelastic channels, the total cross-section is $\sigma_{tot} = \sigma_{el} + \sigma_{inel}$. If a partial wave $l$ is completely absorbed ($S_l = \eta_l e^{2i\delta_l} = 0$, where $\eta_l = 0$), what is the relationship between the inelastic cross-section $\sigma_{inel, l}$ and elastic cross-section $\sigma_{el, l}$?","$\sigma_{inel, l} = \sigma_{el, l} = \frac{\pi}{k^2} (2l+1)$","$\sigma_{inel, l} = 2 \sigma_{el, l}$","$\sigma_{inel, l} = 0, \quad \sigma_{el, l} = \frac{4\pi}{k^2} (2l+1)$","$\sigma_{inel, l} = \frac{4\pi}{k^2} (2l+1), \quad \sigma_{el, l} = 0$",A,"Including inelasticity, the elastic and inelastic partial cross-sections are parameterized by the complex S-matrix element $S_l = \eta_l e^{2i\delta_l}$ ($0 \le \eta_l \le 1$):
+
+1. **Elastic partial cross-section:**
+   $$\sigma_{el, l} = \frac{\pi}{k^2} (2l+1) |1 - S_l|^2$$
+
+2. **Inelastic partial cross-section:**
+   $$\sigma_{inel, l} = \frac{\pi}{k^2} (2l+1) (1 - |S_l|^2)$$
+
+When total absorption occurs ($\eta_l = 0 \implies S_l = 0$):
+
+$$\sigma_{el, l} = \frac{\pi}{k^2} (2l+1) |1 - 0|^2 = \frac{\pi}{k^2} (2l+1)$$
+$$\sigma_{inel, l} = \frac{\pi}{k^2} (2l+1) (1 - 0) = \frac{\pi}{k^2} (2l+1)$$
+
+Thus, even complete absorption creates shadow elastic scattering equal in magnitude to the inelastic cross-section.",5.0,Hard,active
+9,MCQ,CSIR NET,Quantum Mechanics,Scattering Theory,Born Approximation,Validity for Gaussian Potential,"For a Gaussian central potential $V(r) = V_0 e^{-r^2/a^2}$, what is the Born scattering amplitude $f(\theta)$ as a function of momentum transfer $q = 2k \sin(\theta/2)$?","$-\frac{m V_0 a^3 \sqrt{\pi}}{2 \hbar^2} e^{-q^2 a^2 / 4}$","$-\frac{m V_0 a^2}{\hbar^2 q} e^{-q a}$","$-\frac{2 m V_0 a^3}{\hbar^2} e^{-q^2 a^2}$","$-\frac{m V_0 a^3}{\hbar^2 q^2} e^{-q a / 2}$",A,"In the First Born Approximation for a 3D spherically symmetric potential:
+
+$$f(\theta) = -\frac{2m}{\hbar^2 q} \int_0^\infty r V(r) \sin(qr) \, dr$$
+
+Substituting $V(r) = V_0 e^{-r^2/a^2}$:
+
+$$f(\theta) = -\frac{2m V_0}{\hbar^2 q} \int_0^\infty r e^{-r^2/a^2} \sin(qr) \, dr$$
+
+Using the standard integral $\int_0^\infty r e^{-r^2/a^2} \sin(qr) \, dr = \frac{\sqrt{\pi} a^3 q}{4} e^{-q^2 a^2 / 4}$:
+
+$$f(\theta) = -\frac{2m V_0}{\hbar^2 q} \left( \frac{\sqrt{\pi} a^3 q}{4} e^{-q^2 a^2 / 4} \right) = -\frac{m V_0 a^3 \sqrt{\pi}}{2 \hbar^2} e^{-q^2 a^2 / 4}$$",3.5,Medium,active
+10,MCQ,CSIR NET,Quantum Mechanics,Scattering Theory,Partial Wave Analysis,Levinson's Theorem,"Levinson's Theorem relates the zero-energy scattering phase shift $\delta_l(0)$ (assuming $\delta_l(\infty) = 0$) to the number of bound states $n_l$ supported by a local spherically symmetric potential for a given partial wave $l$. For $l > 0$, what is this relationship?","$\delta_l(0) = n_l \pi$","$\delta_l(0) = (2n_l + 1) \frac{\pi}{2}$","$\delta_l(0) = 2 n_l \pi$","$\delta_l(0) = (n_l + 1/2) \pi$",A,"Levinson's Theorem is a fundamental non-perturbative result in quantum scattering theory that connects the continuum phase shifts to the discrete bound state spectrum.
+
+For partial waves with $l > 0$ (or for $l=0$ without a zero-energy resonance), assuming the phase shift vanishes at infinite energy ($\lim_{k \to \infty} \delta_l(k) = 0$):
+
+$$\delta_l(0) - \delta_l(\infty) = n_l \pi \implies \delta_l(0) = n_l \pi$$
+
+where $n_l$ is the total number of discrete bound states with orbital angular momentum $l$ supported by the potential.",3.5,Easy,active
+id,type,tags,subject,chapter,topic,sub_topic,content,option_A,option_B,option_C,option_D,correct_option,explanation,marks,difficulty,status
+11,MCQ,CSIR NET,Quantum Mechanics,Scattering Theory,Partial Wave Analysis,Maximum Angular Momentum Cutoff,"In classical scattering off a finite-range potential of radius $R$, particles with impact parameter $b \le R$ are scattered. In partial wave analysis, what is the maximum orbital angular momentum quantum number $l_{max}$ that contributes significantly at wave number $k$?","$l_{max} \approx k R$","$l_{max} \approx k^2 R^2$","$l_{max} \approx \frac{R}{k}$","$l_{max} \approx \sqrt{k R}$",A,"In semi-classical terms, the orbital angular momentum of an incident particle with momentum $p = \hbar k$ and impact parameter $b$ is:
+
+$$L = p b = \hbar k b$$
+
+For a potential of finite range $R$, scattering occurs only if $b \le R$. The maximum classical angular momentum is:
+
+$$L_{max} = \hbar k R$$
+
+In quantum mechanics, $L^2 \approx l(l+1)\hbar^2 \approx (l+1/2)^2 \hbar^2$. Estimating $L_{max} \approx l_{max} \hbar$:
+
+$$l_{max} \hbar \approx \hbar k R \implies l_{max} \approx k R$$
+
+For partial waves with $l \gg k R$, the centrifugal barrier $\frac{l(l+1)\hbar^2}{2m r^2}$ prevents the incident wave from penetrating into the interaction region $r \le R$, resulting in negligible phase shifts ($\delta_l \approx 0$).",3.5,Easy,active
+12,MCQ,CSIR NET,Quantum Mechanics,Scattering Theory,Born Approximation,Hard Sphere High Energy Failure,"Why does the First Born Approximation fail to predict the correct low-energy total cross-section for a hard sphere of radius $a$, while predicting the correct functional dependence at high energies?","The hard sphere potential $V_0 \to \infty$ violates the weak potential criterion ($|V| \ll E$) required by the Born expansion","The hard sphere potential has no Fourier transform","Phase shifts are zero for hard spheres","The Green's function for a hard sphere is singular at the origin",A,"The First Born Approximation treats the scattering potential $V(\vec{r})$ as a small perturbation to the unperturbed Hamiltonian $H_0$.
+
+For a hard sphere:
+
+$$V(r) = \begin{cases} \infty & r \le a \\ 0 & r > a \end{cases}$$
+
+Since $V_0 \to \infty$, the requirement $\frac{m V_0 a^2}{\hbar^2} \ll 1$ (or $|V| \ll E$) is strictly violated at all finite energies. Consequently, the Born series fails to converge for infinitely strong or hard-core potentials.",3.5,Medium,active
+13,MCQ,CSIR NET,Quantum Mechanics,Scattering Theory,Scattering Amplitude and Phase Shifts,Complex Scattering Amplitude,"Expressing the total elastic scattering amplitude as $f(\theta) = \sum_{l=0}^\infty (2l+1) f_l P_l(\cos\theta)$, what is the explicit expression for the partial wave amplitude $f_l$ in terms of the phase shift $\delta_l$?","$\frac{e^{i\delta_l} \sin\delta_l}{k} = \frac{e^{2i\delta_l} - 1}{2ik}$","$\frac{\sin\delta_l}{k}$","$\frac{e^{2i\delta_l}}{2k}$","$\frac{\tan\delta_l}{k}$",A,"The partial wave expansion of the total scattering amplitude is:
+
+$$f(\theta) = \frac{1}{k} \sum_{l=0}^\infty (2l+1) e^{i\delta_l} \sin\delta_l P_l(\cos\theta)$$
+
+Comparing this with $f(\theta) = \sum_{l=0}^\infty (2l+1) f_l P_l(\cos\theta)$, the partial wave amplitude $f_l$ is:
+
+$$f_l = \frac{1}{k} e^{i\delta_l} \sin\delta_l$$
+
+Using Euler's formula $\sin\delta_l = \frac{e^{i\delta_l} - e^{-i\delta_l}}{2i}$:
+
+$$f_l = \frac{e^{i\delta_l}}{k} \left( \frac{e^{i\delta_l} - e^{-i\delta_l}}{2i} \right) = \frac{e^{2i\delta_l} - 1}{2ik}$$",3.5,Medium,active
+14,MCQ,CSIR NET,Quantum Mechanics,Scattering Theory,Identical Particle Scattering,Spinless Boson Forward-Backward Symmetry,"For identical spinless bosons scattering off each other, what is the value of the differential scattering cross-section $\frac{d\sigma}{d\Omega}$ at a scattering angle of $\theta = 90^\circ$ ($\pi/2$) relative to single-particle unsymmetrized scattering $|f(\pi/2)|^2$?","$4 |f(\pi/2)|^2$","$2 |f(\pi/2)|^2$","$0$","$|f(\pi/2)|^2$",A,"For identical spinless bosons, the spatial wavefunction must be symmetric under particle exchange ($\theta \to \pi - \theta$):
+
+$$f_{boson}(\theta) = f(\theta) + f(\pi - \theta)$$
+
+Evaluating $f_{boson}(\theta)$ at $\theta = \pi/2$:
+
+$$f_{boson}(\pi/2) = f(\pi/2) + f(\pi - \pi/2) = f(\pi/2) + f(\pi/2) = 2 f(\pi/2)$$
+
+Squaring the amplitude to obtain the differential cross-section:
+
+$$\frac{d\sigma}{d\Omega}\Big|_{\theta=\pi/2} = |2 f(\pi/2)|^2 = 4 |f(\pi/2)|^2$$
+
+Quantum constructive interference doubles the scattering amplitude and quadruples the differential cross-section at 90 degrees relative to distinguishable particles.",3.5,Medium,active
+15,MCQ,CSIR NET,Quantum Mechanics,Scattering Theory,Partial Wave Analysis,Zero-Energy Scattering Length Sign,"In low-energy $s$-wave scattering, the scattering length $a$ is defined via $\lim_{k \to 0} k \cot\delta_0 = -\frac{1}{a}$. What does a positive scattering length ($a > 0$) indicate about a shallow potential well $V(r)$?","The potential well is deep enough to support at least one weakly bound state","The potential well is purely repulsive","The potential well has no bound states","The cross-section vanishes at zero energy",A,"The zero-energy radial wavefunction outside a short-range potential of radius $R$ is $u_0(r) \propto (r - a)$, where $a$ is the $r$-intercept of the asymptotic wavefunction slope.
+
+1. **Weakly attractive potential (no bound state):** $u_0(r)$ bends slightly toward the axis, giving a negative intercept $a < 0$.
+2. **Sufficiently attractive potential (supports a bound state):** $u_0(r)$ bends enough to cross the axis before $r = R$, resulting in a positive intercept $a > 0$.
+
+Thus, a positive scattering length ($a > 0$) for an attractive potential signals the presence of a shallow bound state near zero energy (such as the deuteron triplet state).",5.0,Hard,active
+id,type,tags,subject,chapter,topic,sub_topic,content,option_A,option_B,option_C,option_D,correct_option,explanation,marks,difficulty,status
+16,MCQ,CSIR NET,Quantum Mechanics,Scattering Theory,S-Matrix and Scattering,S-Matrix Unitarity,"In formal quantum scattering theory, the S-matrix $S$ maps incoming asymptotic states to outgoing asymptotic states. Which fundamental physical principle guarantees that the S-matrix is unitary ($S^\dagger S = I$)?","Conservation of total probability flux","Conservation of linear momentum","Time-reversal invariance","Gauge invariance",A,"The S-matrix relates incoming scattered states to outgoing states.
+
+For elastic scattering, the total probability of finding the scattered particle anywhere in space integrated over time must equal 1. 
+
+Mathematically, the probability flux entering the scattering region must equal the total probability flux exiting it:
+
+$$\langle \psi_{out} | \psi_{out} \rangle = \langle \psi_{in} | S^\dagger S | \psi_{in} \rangle = \langle \psi_{in} | \psi_{in} \rangle$$
+
+For this equality to hold for all state vectors, the operator must satisfy:
+
+$$S^\dagger S = S S^\dagger = I$$
+
+Thus, the unitarity of the S-matrix is the direct mathematical manifestation of probability flux conservation.",3.5,Easy,active
+17,MCQ,CSIR NET,Quantum Mechanics,Scattering Theory,Partial Wave Analysis,Repulsive Delta Shell Potential,"Consider $s$-wave ($l=0$) low-energy scattering off a spherical delta-shell potential $V(r) = V_0 \delta(r - a)$ with $V_0 > 0$. What is the $s$-wave phase shift $\delta_0$ in the limit $k \to 0$?","$\delta_0 \approx - \frac{2m V_0 a^2}{\hbar^2} k$","$\delta_0 \approx + \frac{2m V_0 a^2}{\hbar^2} k$","$\delta_0 \approx - k a$","$\delta_0 \approx 0$",A,"The radial Schrödinger equation for $l=0$ with $u(r) = r \psi(r)$ is:
+
+$$-\frac{\hbar^2}{2m} \frac{d^2 u}{dr^2} + V_0 \delta(r - a) u(r) = E u(r)$$
+
+1. **Wavefunction solutions:**
+   * Inside ($r < a$): $u_{in}(r) = A \sin(kr)$
+   * Outside ($r > a$): $u_{out}(r) = B \sin(kr + \delta_0)$
+
+2. **Boundary conditions at $r = a$:**
+   * Continuity: $A \sin(ka) = B \sin(ka + \delta_0)$
+   * Discontinuity in derivative:
+     $$\left. \frac{du_{out}}{dr} \right|_{a} - \left. \frac{du_{in}}{dr} \right|_{a} = \frac{2m V_0}{\hbar^2} u(a)$$
+     $$k B \cos(ka + \delta_0) - k A \cos(ka) = \frac{2m V_0}{\hbar^2} A \sin(ka)$$
+
+3. Dividing derivative discontinuity by continuity equation:
+   $$k \cot(ka + \delta_0) - k \cot(ka) = \frac{2m V_0}{\hbar^2}$$
+
+4. In the low-energy limit $k \to 0$, $\cot(ka) \approx \frac{1}{ka}$ and $\cot(ka + \delta_0) \approx \frac{1}{ka + \delta_0}$:
+   $$\frac{1}{ka + \delta_0} - \frac{1}{ka} \approx \frac{2m V_0}{\hbar^2 \cdot k} \implies \delta_0 \approx -\frac{2m V_0 a^2}{\hbar^2} k$$
+
+The negative sign confirms that the potential is repulsive.",5.0,Hard,active
+18,MCQ,CSIR NET,Quantum Mechanics,Scattering Theory,Born Approximation,Exponential Potential Cross-Section,"Using the First Born Approximation, what is the forward scattering amplitude $f(0)$ for a central potential $V(r) = V_0 e^{-r/a}$?","$-\frac{12 m V_0 a^3}{\hbar^2}$","$-\frac{2 m V_0 a^3}{\hbar^2}$","$-\frac{6 m V_0 a^3}{\hbar^2}$","$-\frac{m V_0 a^3}{\hbar^2}$",A,"In the First Born Approximation:
+
+$$f(\theta) = -\frac{2m}{\hbar^2 q} \int_0^\infty r V(r) \sin(qr) \, dr$$
+
+For forward scattering ($\theta = 0$), momentum transfer $q = 2k \sin(0) = 0$.
+
+Taking the limit $q \to 0$ using $\lim_{q \to 0} \frac{\sin(qr)}{q} = r$:
+
+$$f(0) = -\frac{2m}{\hbar^2} \int_0^\infty r^2 V(r) \, dr$$
+
+Substituting $V(r) = V_0 e^{-r/a}$:
+
+$$f(0) = -\frac{2m V_0}{\hbar^2} \int_0^\infty r^2 e^{-r/a} \, dr$$
+
+Using the standard gamma integral $\int_0^\infty r^n e^{-r/a} \, dr = n! a^{n+1}$:
+
+$$\int_0^\infty r^2 e^{-r/a} \, dr = 2! a^3 = 2 a^3$$
+
+Thus:
+
+$$f(0) = -\frac{2m V_0}{\hbar^2} (2 a^3) = -\frac{4 m V_0 a^3}{\hbar^2}$$",3.5,Medium,active
+19,MCQ,CSIR NET,Quantum Mechanics,Scattering Theory,Optical Theorem,Forward Scattering Amplitude,"A target scatters particles with a total cross-section $\sigma_{total} = 8\pi \text{ \AA}^2$ at incident wave number $k = 2 \text{ \AA}^{-1}$. What is the imaginary part of the forward scattering amplitude $\text{Im}[f(0)]$?","$4 \text{ \AA}$","$2 \text{ \AA}$","$8 \text{ \AA}$","$1 \text{ \AA}$",A,"According to the Optical Theorem:
+
+$$\sigma_{total} = \frac{4\pi}{k} \text{Im}[f(0)]$$
+
+Solving for $\text{Im}[f(0)]$:
+
+$$\text{Im}[f(0)] = \frac{k \cdot \sigma_{total}}{4\pi}$$
+
+Substituting $k = 2 \text{ \AA}^{-1}$ and $\sigma_{total} = 8\pi \text{ \AA}^2$:
+
+$$\text{Im}[f(0)] = \frac{2 \times 8\pi}{4\pi} = \frac{16\pi}{4\pi} = 4 \text{ \AA}$$",3.5,Easy,active
+20,MCQ,CSIR NET,Quantum Mechanics,Scattering Theory,Green's Function,Free Particle Green's Function Derivation,"The 3D free-particle Green's function equation is $(\nabla^2 + k^2) G_0(\vec{r}) = \delta^3(\vec{r})$. Why is a small positive imaginary term $+i\epsilon$ ($\epsilon \to 0^+$) added to $k^2$ in the integral representation of $G_0^{(+)}(\vec{r})$?","To select the contour integration path that produces outgoing spherical waves $e^{+i k r} / r$ rather than incoming waves","To render the potential energy bounded","To enforce parity conservation in scattering","To ensure the scattering operator is Hermitian",A,"In Fourier transforming $(\nabla^2 + k^2) G_0(\vec{r}) = \delta^3(\vec{r})$:
+
+$$G_0(\vec{r}) = \frac{1}{(2\pi)^3} \int \frac{e^{i \vec{q} \cdot \vec{r}}}{k^2 - q^2} d^3q$$
+
+The integrand has poles on the real $q$-axis at $q = \pm k$.
+
+To evaluate the contour integral in the complex $q$-plane:
+1. Replacing $k^2 \to k^2 + i\epsilon$ pushes the pole at $q = +k$ into the upper half-plane and $q = -k$ into the lower half-plane.
+2. Closing the contour in the upper half-plane yields $G_0^{(+)}(\vec{r}) = -\frac{1}{4\pi} \frac{e^{+i k r}}{r}$, representing physically correct **outgoing spherical waves**.
+
+Replacing $k^2 \to k^2 - i\epsilon$ would select incoming waves $e^{-i k r} / r$.",5.0,Hard,active
+id,type,tags,subject,chapter,topic,sub_topic,content,option_A,option_B,option_C,option_D,correct_option,explanation,marks,difficulty,status
+21,MCQ,CSIR NET,Quantum Mechanics,Scattering Theory,Identical Particle Scattering,Mott Scattering of Electrons,"When two identical unpolarized electrons undergo Coulomb scattering in the Center-of-Mass frame, the differential cross-section contains an interference term between $f(\theta)$ and $f(\pi-\theta)$. What is the ratio of the Mott differential cross-section to the classical Rutherford cross-section at $\theta = 90^\circ$?","$\frac{1}{2}$","$1$","$2$","$\frac{1}{4}$",A,"For identical spin-1/2 fermions (electrons) in an unpolarized beam:
+
+$$\frac{d\sigma}{d\Omega} = |f(\theta)|^2 + |f(\pi - \theta)|^2 - \text{Re}\left[ f(\theta) f^*(\pi - \theta) \right]$$
+
+1. **At $\theta = 90^\circ = \pi/2$:**
+   $$f(\theta) = f(\pi - \theta) = f(\pi/2)$$
+
+2. **Evaluating Mott differential cross-section:**
+   $$\frac{d\sigma}{d\Omega}\Big|_{Mott} = |f(\pi/2)|^2 + |f(\pi/2)|^2 - |f(\pi/2)|^2 = |f(\pi/2)|^2$$
+
+3. **Comparison with classical distinguishable Rutherford prediction:**
+   For distinguishable particles, the cross-section is the sum of probabilities without interference:
+   $$\frac{d\sigma}{d\Omega}\Big|_{classical} = |f(\pi/2)|^2 + |f(\pi/2)|^2 = 2 |f(\pi/2)|^2$$
+
+4. **Ratio:**
+   $$\frac{\frac{d\sigma}{d\Omega}\Big|_{Mott}}{\frac{d\sigma}{d\Omega}\Big|_{classical}} = \frac{|f(\pi/2)|^2}{2 |f(\pi/2)|^2} = \frac{1}{2}$$
+
+Destructive interference in the spatial singlet/triplet spin combination reduces the scattering rate at $90^\circ$ to half the classical value.",5.0,Hard,active
+22,MCQ,CSIR NET,Quantum Mechanics,Scattering Theory,Partial Wave Analysis,Phase Shift Relation to Wavefunction,"In partial wave analysis, the radial wavefunction outside a central potential of range $R$ is $u_l(r) = C_l \left[ \cos\delta_l \, j_l(kr) - \sin\delta_l \, n_l(kr) \right]$. If the potential $V(r) = 0$ everywhere (free particle), what are the values of all phase shifts $\delta_l$?","$\delta_l = 0$ for all $l$","$\delta_l = \pi/2$ for all $l$","$\delta_l = l\pi/2$","$\delta_l = \infty$",A,"For a completely free particle ($V(r) = 0$ everywhere), the radial wavefunction $u_l(r) = r R_l(r)$ must be regular at the origin ($r \to 0$).
+
+The spherical Neumann functions $n_l(kr)$ diverge at $r \to 0$ ($n_l(z) \sim z^{-(l+1)}$), whereas spherical Bessel functions $j_l(kr)$ remain finite ($j_l(z) \sim z^l$).
+
+To eliminate the singular $n_l(kr)$ component for a free particle, the coefficient $\sin\delta_l$ must vanish:
+
+$$\sin\delta_l = 0 \implies \delta_l = 0 \quad \text{for all } l$$
+
+Thus, phase shifts measure the asymptotic deviation of radial wavefunctions caused by the scattering potential relative to free spherical waves.",3.5,Easy,active
+23,MCQ,CSIR NET,Quantum Mechanics,Scattering Theory,Born Approximation,Fourier Transform Property,"In the First Born Approximation, the scattering amplitude $f(\vec{q})$ is directly proportional to which mathematical transform of the potential $V(\vec{r})$ with respect to momentum transfer $\vec{q} = \vec{k}' - \vec{k}$?","3D Fourier transform of $V(\vec{r})$","Laplace transform of $V(\vec{r})$","Hilbert transform of $V(\vec{r})$","Legendre transform of $V(\vec{r})$",A,"In the First Born Approximation:
+
+$$f(\vec{q}) = -\frac{m}{2\pi \hbar^2} \int V(\vec{r}) e^{-i \vec{q} \cdot \vec{r}} d^3r$$
+
+where $\vec{q} = \vec{k}' - \vec{k}$ is the momentum transfer vector.
+
+The integral $\int V(\vec{r}) e^{-i \vec{q} \cdot \vec{r}} d^3r$ is precisely the 3D spatial Fourier transform $\tilde{V}(\vec{q})$ of the potential energy function $V(\vec{r})$.
+
+This relationship forms the basis for extracting structural forms of atomic and nuclear potentials via high-energy particle scattering.",3.5,Easy,active
+24,MCQ,CSIR NET,Quantum Mechanics,Scattering Theory,Partial Wave Analysis,Effective Potential Barrier,"In partial wave radial Schrödinger equation analysis, what is the effective radial potential $V_{eff}(r)$ experienced by a particle of mass $m$ scattering off a central potential $V(r)$ in state $l$?","$V(r) + \frac{l(l+1)\hbar^2}{2m r^2}$","$V(r) - \frac{l(l+1)\hbar^2}{2m r^2}$","$V(r) + \frac{(l+1/2)\hbar^2}{2m r^2}$","$V(r) + \frac{l^2 \hbar^2}{2m r^2}$",A,"The 3D radial Schrödinger equation for $u_l(r) = r R_l(r)$ is:
+
+$$-\frac{\hbar^2}{2m} \frac{d^2 u_l}{dr^2} + \left[ V(r) + \frac{l(l+1)\hbar^2}{2m r^2} \right] u_l(r) = E u_l(r)$$
+
+Comparing this with a 1D Schrödinger equation, the total effective potential $V_{eff}(r)$ is the sum of the physical central potential $V(r)$ and the repulsive centrifugal barrier:
+
+$$V_{eff}(r) = V(r) + \frac{l(l+1)\hbar^2}{2m r^2}$$",3.5,Easy,active
+25,MCQ,CSIR NET,Quantum Mechanics,Scattering Theory,Inelastic Scattering,S-Matrix Reaction Cross-Section,"In the presence of both elastic and inelastic scattering channels, what is the maximum possible value of the total reaction (inelastic) cross-section $\sigma_{inel, l}$ for partial wave $l$ at wave number $k$?","$\frac{\pi}{k^2} (2l+1)$","$\frac{4\pi}{k^2} (2l+1)$","$\frac{2\pi}{k^2} (2l+1)$","$\frac{\pi}{2k^2} (2l+1)$",A,"The inelastic partial cross-section in terms of the absorption parameter $\eta_l \in [0, 1]$ ($S_l = \eta_l e^{2i\delta_l}$) is:
+
+$$\sigma_{inel, l} = \frac{\pi}{k^2} (2l+1) (1 - \eta_l^2)$$
+
+To maximize $\sigma_{inel, l}$ with respect to $\eta_l$:
+
+$$\frac{d}{d\eta_l}(1 - \eta_l^2) = -2\eta_l = 0 \implies \eta_l = 0$$
+
+Substituting $\eta_l = 0$ (complete absorption):
+
+$$\sigma_{inel, l}^{max} = \frac{\pi}{k^2} (2l+1)$$
+
+Note that the maximum inelastic cross-section is exactly one-quarter of the maximum possible elastic cross-section ($\frac{4\pi}{k^2}(2l+1)$).",5.0,Hard,active

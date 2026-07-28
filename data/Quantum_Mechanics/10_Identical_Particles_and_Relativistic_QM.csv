@@ -1,0 +1,301 @@
+id,type,tags,subject,chapter,topic,sub_topic,content,option_A,option_B,option_C,option_D,correct_option,explanation,marks,difficulty,status
+1,MCQ,CSIR NET,Quantum Mechanics,Identical Particles & Relativistic Quantum Mechanics,Identical Particles,Slater Determinant,"For a system of $N$ non-interacting identical spin-1/2 fermions occupying single-particle orthonormal states $\psi_1, \psi_2, \dots, \psi_N$, how is the normalized total antisymmetric wavefunction constructed?","A Slater determinant normalized by $\frac{1}{\sqrt{N!}}$","A direct product $\prod_{i=1}^N \psi_i(x_i)$","A symmetric linear combination normalized by $\frac{1}{\sqrt{N!}}$","A permanent normalized by $\frac{1}{N!}$",A,"By the Pauli exclusion principle, the total wavefunction of a system of identical fermions must be totally antisymmetric under the exchange of any pair of particles.
+
+For $N$ fermions occupying single-particle states $\{\psi_j\}$, this total spatial-spin wavefunction is represented by a Slater determinant:
+
+$$\Psi(1, 2, \dots, N) = \frac{1}{\sqrt{N!}} \begin{pmatrix} 
+\psi_1(1) & \psi_2(1) & \dots & \psi_N(1) \\
+\psi_1(2) & \psi_2(2) & \dots & \psi_N(2) \\
+\vdots & \vdots & \ddots & \vdots \\
+\psi_1(N) & \psi_2(N) & \dots & \psi_N(N)
+\end{pmatrix}$$
+
+Exchanging any two particle labels corresponds to swapping two rows of the determinant, which multiplies the wavefunction by $-1$. If two fermions occupy the same quantum state ($\psi_i = \psi_j$), two columns become identical, causing the determinant (and wavefunction) to vanish identically.",3.5,Easy,active
+2,MCQ,CSIR NET,Quantum Mechanics,Identical Particles & Relativistic Quantum Mechanics,Relativistic Quantum Mechanics,Klein-Gordon Equation Density Problem,"The relativistic Klein-Gordon equation for a free spin-0 particle of mass $m$ is $\left( \frac{1}{c^2} \frac{\partial^2}{\partial t^2} - \nabla^2 + \frac{m^2 c^2}{\hbar^2} \right) \psi = 0$. What major conceptual difficulty led to its temporary rejection as a single-particle quantum mechanical equation?","The conserved probability density $\rho = \frac{i\hbar}{2mc^2} \left( \psi^* \frac{\partial \psi}{\partial t} - \psi \frac{\partial \psi^*}{\partial t} \right)$ can take negative values","It predicts non-conservation of total angular momentum","It cannot describe particles in a magnetic field","It is not Lorentz invariant",A,"1. **Second-order in time:** Because the Klein-Gordon equation contains a second-time derivative ($\frac{\partial^2 \psi}{\partial t^2}$), the continuity equation $\frac{\partial \rho}{\partial t} + \vec{\nabla} \cdot \vec{j} = 0$ yields a probability density expression involving time derivatives:
+
+$$\rho = \frac{i\hbar}{2mc^2} \left( \psi^* \frac{\partial \psi}{\partial t} - \psi \frac{\partial \psi^*}{\partial t} \right)$$
+
+2. **Negative probability density:** Because $\psi$ and $\frac{\partial \psi}{\partial t}$ can be specified independently as initial conditions, $\rho$ can be negative, which violates the fundamental statistical interpretation of probability ($\rho \ge 0$).
+
+This issue was later resolved by reinterpreting $\rho$ as a charge density in quantum field theory rather than a single-particle probability density.",3.5,Medium,active
+3,MCQ,CSIR NET,Quantum Mechanics,Identical Particles & Relativistic Quantum Mechanics,Relativistic Quantum Mechanics,Dirac Matrices Algebra,"The Dirac equation for a relativistic free electron is $i\hbar \frac{\partial \psi}{\partial t} = \left( c \vec{\alpha} \cdot \vec{p} + \beta m c^2 \right) \psi$. What algebraic anti-commutation relations must the $4 \times 4$ Dirac matrices $\alpha_i$ ($i=1, 2, 3$) and $\beta$ satisfy?","$\{\alpha_i, \alpha_j\} = 2\delta_{ij} I, \quad \{\alpha_i, \beta\} = 0, \quad \beta^2 = I$","$[\alpha_i, \alpha_j] = 2i\epsilon_{ijk} \beta, \quad \beta^2 = 0$","$\{\alpha_i, \alpha_j\} = 0, \quad [\alpha_i, \beta] = 2\delta_{ij} I$","$\alpha_i^2 = -I, \quad \beta^2 = -I$",A,"To ensure that the linear Dirac Hamiltonian $H = c \vec{\alpha} \cdot \vec{p} + \beta m c^2$ satisfies the relativistic energy-momentum relation $E^2 = p^2 c^2 + m^2 c^4$, squaring $H$ yields:
+
+$$H^2 = c^2 \sum_{i,j} \frac{1}{2}\{\alpha_i, \alpha_j\} p_i p_j + m c^3 \sum_i \{\alpha_i, \beta\} p_i + \beta^2 m^2 c^4$$
+
+Comparing this with $H^2 = (p_1^2 + p_2^2 + p_3^2)c^2 + m^2 c^4 I$ requires:
+
+1. $\{\alpha_i, \alpha_j\} = \alpha_i \alpha_j + \alpha_j \alpha_i = 2 \delta_{ij} I$
+2. $\{\alpha_i, \beta\} = \alpha_i \beta + \beta \alpha_i = 0$
+3. $\beta^2 = I$
+
+These anti-commutation relations dictate that $\alpha_i$ and $\beta$ must be Hermitian, traceless, even-dimensional matrices of minimum dimension $4 \times 4$.",3.5,Medium,active
+4,MCQ,CSIR NET,Quantum Mechanics,Identical Particles & Relativistic Quantum Mechanics,Identical Particles,Two-Particle Exchange Degeneracy,"Two non-interacting identical particles of mass $m$ are in a 1D infinite square well ($0 \le x \le a$). If one particle is in state $n=1$ and the other is in state $n=2$, what is the spatial wavefunction $\psi(x_1, x_2)$ if the particles are identical spinless bosons?","$\frac{\sqrt{2}}{a} \left[ \sin\left(\frac{\pi x_1}{a}\right) \sin\left(\frac{2\pi x_2}{a}\right) + \sin\left(\frac{2\pi x_1}{a}\right) \sin\left(\frac{\pi x_2}{a}\right) \right]$","$\frac{\sqrt{2}}{a} \left[ \sin\left(\frac{\pi x_1}{a}\right) \sin\left(\frac{2\pi x_2}{a}\right) - \sin\left(\frac{2\pi x_1}{a}\right) \sin\left(\frac{\pi x_2}{a}\right) \right]$","$\frac{2}{a} \sin\left(\frac{\pi x_1}{a}\right) \sin\left(\frac{2\pi x_2}{a}\right)$","$\frac{1}{a} \left[ \sin\left(\frac{\pi x_1}{a}\right) + \sin\left(\frac{2\pi x_2}{a}\right) \right]$",A,"1. **Single-particle states:**
+   $$\phi_1(x) = \sqrt{\frac{2}{a}} \sin\left(\frac{\pi x}{a}\right), \quad \phi_2(x) = \sqrt{\frac{2}{a}} \sin\left(\frac{2\pi x}{a}\right)$$
+
+2. **Symmetrization for identical bosons:**
+   Identical bosons require a symmetric spatial wavefunction under exchange $x_1 \leftrightarrow x_2$:
+
+   $$\psi_{boson}(x_1, x_2) = \frac{1}{\sqrt{2}} \left[ \phi_1(x_1)\phi_2(x_2) + \phi_2(x_1)\phi_1(x_2) \right]$$
+
+3. Substituting the single-particle wavefunctions:
+
+   $$\psi_{boson}(x_1, x_2) = \frac{1}{\sqrt{2}} \left(\frac{2}{a}\right) \left[ \sin\left(\frac{\pi x_1}{a}\right) \sin\left(\frac{2\pi x_2}{a}\right) + \sin\left(\frac{2\pi x_1}{a}\right) \sin\left(\frac{\pi x_2}{a}\right) \right]$$
+
+   $$\psi_{boson}(x_1, x_2) = \frac{\sqrt{2}}{a} \left[ \sin\left(\frac{\pi x_1}{a}\right) \sin\left(\frac{2\pi x_2}{a}\right) + \sin\left(\frac{2\pi x_1}{a}\right) \sin\left(\frac{\pi x_2}{a}\right) \right]$$",3.5,Easy,active
+5,MCQ,CSIR NET,Quantum Mechanics,Identical Particles & Relativistic Quantum Mechanics,Relativistic Quantum Mechanics,Dirac Covariant Gamma Matrices,"The Dirac gamma matrices are defined as $\gamma^0 = \beta$ and $\gamma^i = \beta \alpha_i$ ($i=1, 2, 3$). What is the fundamental Clifford algebra anti-commutation relation satisfied by $\gamma^\mu$ and $\gamma^\nu$ ($\mu, \nu = 0, 1, 2, 3$) in Minkowski spacetime with metric $g^{\mu\nu} = \text{diag}(1, -1, -1, -1)$?","$\{\gamma^\mu, \gamma^\nu\} = 2 g^{\mu\nu} I$","$[\gamma^\mu, \gamma^\nu] = 2 g^{\mu\nu} I$","$\{\gamma^\mu, \gamma^\nu\} = g^{\mu\nu} I$","$\gamma^\mu \gamma^\nu = -g^{\mu\nu} I$",A,"The Dirac equation in covariant form is $(i\hbar \gamma^\mu \partial_\mu - mc) \psi = 0$.
+
+Using $\gamma^0 = \beta$ and $\gamma^i = \beta \alpha_i$:
+
+1. $(\gamma^0)^2 = \beta^2 = I = g^{00} I$
+2. $(\gamma^i)^2 = \beta \alpha_i \beta \alpha_i = -\beta^2 \alpha_i^2 = -I = g^{ii} I$ (for $i=1,2,3$)
+3. For $\mu \neq \nu$:
+   * $\{\gamma^0, \gamma^i\} = \beta (\beta \alpha_i) + (\beta \alpha_i) \beta = \alpha_i - \alpha_i = 0$
+   * $\{\gamma^i, \gamma^j\} = \beta \alpha_i \beta \alpha_j + \beta \alpha_j \beta \alpha_i = -\alpha_i \alpha_j - \alpha_j \alpha_i = -\{\alpha_i, \alpha_j\} = 0$
+
+Combining these results into a single covariant tensor expression gives the Clifford algebra relation:
+
+$$\{\gamma^\mu, \gamma^\nu\} = \gamma^\mu \gamma^\nu + \gamma^\nu \gamma^\mu = 2 g^{\mu\nu} I$$",5.0,Hard,active
+id,type,tags,subject,chapter,topic,sub_topic,content,option_A,option_B,option_C,option_D,correct_option,explanation,marks,difficulty,status
+6,MCQ,CSIR NET,Quantum Mechanics,Identical Particles & Relativistic Quantum Mechanics,Identical Particles,Para-Helium vs Ortho-Helium,"In a Helium atom ($Z=2$), what distinguishes Ortho-helium from Para-helium regarding their total electron spin configuration and spatial wavefunctions?","Ortho-helium is in a spin-triplet state ($S=1$) with an antisymmetric spatial wavefunction; Para-helium is in a spin-singlet state ($S=0$) with a symmetric spatial wavefunction","Ortho-helium is in a spin-singlet state ($S=0$) with a symmetric spatial wavefunction; Para-helium is in a spin-triplet state ($S=1$) with an antisymmetric spatial wavefunction","Ortho-helium has lower ground state energy than Para-helium","Para-helium lacks a ground state",A,"1. **Total Wavefunction Requirement:** By the Pauli exclusion principle, the total wavefunction $\Psi_{total} = \psi_{spatial} \otimes \chi_{spin}$ for two identical electrons must be antisymmetric under particle exchange.
+
+2. **Para-helium ($S=0$, Spin Singlet):**
+   * The spin wavefunction $\chi_{singlet}$ is **antisymmetric**.
+   * To keep $\Psi_{total}$ antisymmetric, the spatial wavefunction $\psi_{spatial}$ must be **symmetric**.
+   * Ground state ($1s^2$) exists only as Para-helium because an antisymmetric spatial state for identical $1s$ orbitals vanishes identically.
+
+3. **Ortho-helium ($S=1$, Spin Triplet):**
+   * The spin wavefunction $\chi_{triplet}$ is **symmetric**.
+   * Consequently, the spatial wavefunction $\psi_{spatial}$ must be **antisymmetric**.
+   * Due to spatial antisymmetry, electrons in Ortho-helium avoid each other more effectively (Fermi hole), resulting in lower electrostatic repulsion and lower energy levels than corresponding Para-helium excited states.",3.5,Medium,active
+7,MCQ,CSIR NET,Quantum Mechanics,Identical Particles & Relativistic Quantum Mechanics,Relativistic Quantum Mechanics,Zitterbewegung,"In the Dirac theory of the electron, what physical phenomenon is represented by the term 'Zitterbewegung' (trembling motion)?","A high-frequency oscillation of the position operator resulting from interference between positive and negative energy state components","The precession of electron spin in an external magnetic field","The quantum fluctuation of the vacuum polarization near a high-Z nucleus","The relativistic correction to the kinetic energy",A,"1. **Velocity Operator in Dirac Theory:** The velocity operator $\vec{v} = \frac{1}{i\hbar}[\vec{r}, H_D] = c \vec{\alpha}$.
+
+2. **Time Evolution:** Calculating $\vec{r}(t)$ using Heisenberg equations of motion yields:
+
+$$\vec{r}(t) = \vec{r}(0) + \vec{p} c^2 H_D^{-1} t + \frac{i\hbar c}{2} \left( \vec{\alpha}(0) - c\vec{p} H_D^{-1} \right) H_D^{-1} e^{-2i H_D t / \hbar}$$
+
+3. **Interpretation:** Beside the classical linear motion ($\vec{p} c^2 H_D^{-1} t$), there exists a rapid oscillatory term with frequency $\omega \approx \frac{2 m c^2}{\hbar} \approx 1.5 \times 10^{21} \text{ s}^{-1}$ and amplitude on the order of the Compton wavelength $\lambda_c = \frac{\hbar}{m c} \approx 3.86 \times 10^{-13} \text{ m}$.
+
+This 'Zitterbewegung' arises from interference between positive-energy ($E > 0$) electron states and negative-energy ($E < 0$) positron states.",3.5,Medium,active
+8,MCQ,CSIR NET,Quantum Mechanics,Identical Particles & Relativistic Quantum Mechanics,Relativistic Quantum Mechanics,Dirac Electron Spin-Orbit Interaction,"How does the spin-orbit coupling term $H_{SO}$ naturally emerge in the non-relativistic limit of the Dirac equation for an electron in a central electrostatic potential $V(r)$?","Via the Foldy-Wouthuysen transformation, yielding $H_{SO} = \frac{1}{2 m^2 c^2} \frac{1}{r} \frac{dV}{dr} \vec{L} \cdot \vec{S}$","By manually inserting the Landé g-factor into Schrödinger's equation","By replacing $\vec{p} \to \vec{p} - q\vec{A}$ in the Klein-Gordon equation","Through first-order time-dependent perturbation theory",A,"The 4-component Dirac equation can be systematically decoupled into 2-component non-relativistic equations up to order $(v/c)^2$ using the **Foldy-Wouthuysen transformation** (or large/small component expansion).
+
+Expanding $H_D = c \vec{\alpha} \cdot \vec{p} + \beta m c^2 + V(r)$:
+
+1. **Zeroth-order:** Non-relativistic Schrödinger equation $E_{NR} = \frac{p^2}{2m} + V(r)$.
+2. **Second-order relativistic corrections ($1/m^2 c^2$):**
+   * Relativistic mass correction: $H_{rel} = -\frac{p^4}{8 m^3 c^2}$
+   * Darwin term: $H_{Darwin} = \frac{\hbar^2}{8 m^2 c^2} \nabla^2 V(r)$
+   * **Spin-Orbit coupling:** $H_{SO} = \frac{1}{2 m^2 c^2} \frac{1}{r} \frac{dV}{dr} \vec{L} \cdot \vec{S}$
+
+The factor of $1/2$ (Thomas precession) is automatically included in Dirac theory without extra ad-hoc assumptions.",3.5,Easy,active
+9,MCQ,CSIR NET,Quantum Mechanics,Identical Particles & Relativistic Quantum Mechanics,Identical Particles,Spatial Exchange Integral,"Consider two identical non-interacting particles in spatial states $\psi_a(x)$ and $\psi_b(x)$. The expectation value of the Coulomb repulsion $V(|x_1 - x_2|)$ includes a direct integral $J$ and an exchange integral $K$. What is the sign of $K$ for a positive potential $V > 0$, and how does exchange interaction affect singlet vs triplet energies?","$K > 0$; singlet energy is $J + K$, while triplet energy is $J - K$","$K < 0$; singlet energy is $J - K$, while triplet energy is $J + K$","$K = 0$; singlet and triplet states remain strictly degenerate","$K > 0$; singlet energy is $J - K$, while triplet energy is $J + K$",A,"1. **Definitions:**
+   * Direct integral: $J = \iint |\psi_a(x_1)|^2 V(|x_1 - x_2|) |\psi_b(x_2)|^2 dx_1 dx_2 > 0$
+   * Exchange integral: $K = \iint \psi_a^*(x_1) \psi_b^*(x_2) V(|x_1 - x_2|) \psi_a(x_2) \psi_b(x_1) dx_1 dx_2 > 0$
+
+2. **Energy calculations:**
+   * **Singlet state (Symmetric spatial):**
+     $$E_{singlet} = E_a + E_b + J + K$$
+   * **Triplet state (Antisymmetric spatial):**
+     $$E_{triplet} = E_a + E_b + J - K$$
+
+3. **Physical Effect:**
+   Since $K > 0$, $E_{triplet} < E_{singlet}$. The spatial antisymmetry of the triplet state reduces the probability of finding electrons close together ($\psi(x, x) = 0$), lowering their mutual Coulomb repulsion energy by $2K$.",3.5,Medium,active
+10,MCQ,CSIR NET,Quantum Mechanics,Identical Particles & Relativistic Quantum Mechanics,Relativistic Quantum Mechanics,Klein Paradox,"The Klein Paradox occurs when a relativistic electron of energy $E < V_0$ is incident on a steep electrostatic step barrier $V(x) = V_0 \Theta(x)$ in the Dirac theory. Under what condition for barrier height $V_0$ does the reflection coefficient $R$ paradoxically exceed unity ($R > 1$)?","$V_0 - E > m c^2$ (when barrier height exceeds $E + m c^2$)","$V_0 < E$","$V_0 = m c^2$","$V_0 - E < \frac{1}{2} m c^2$",A,"1. **Transmitted Wave in Dirac Theory:** Inside the barrier ($x > 0$), the relativistic dispersion relation gives $p_x = \sqrt{\frac{(E - V_0)^2 - m^2 c^4}{c^2}}$.
+
+2. **When $V_0 > E + m c^2$:** $E - V_0 < -m c^2$, making $p_x$ real rather than imaginary! The transmitted wave inside the barrier propagates as a **negative-energy state** (or oppositely charged positron state).
+
+3. **Flux Conservation:** The group velocity inside the barrier points opposite to momentum, reversing the direction of the transmitted probability current $j_{trans} < 0$.
+
+4. **Result:**
+   $$R = 1 - \frac{j_{trans}}{j_{inc}} > 1$$
+
+This apparent violation ($R > 1$) represents spontaneous electron-positron pair creation at the strong barrier boundary.",5.0,Hard,active
+id,type,tags,subject,chapter,topic,sub_topic,content,option_A,option_B,option_C,option_D,correct_option,explanation,marks,difficulty,status
+11,MCQ,CSIR NET,Quantum Mechanics,Identical Particles & Relativistic Quantum Mechanics,Relativistic Quantum Mechanics,Dirac Electron Magnetic Moment,"The Dirac equation for an electron in an external electromagnetic field $\vec{A}$ automatically predicts an intrinsic magnetic dipole moment $\vec{\mu} = g \left( \frac{q}{2m} \right) \vec{S}$. What is the value of the Landé $g$-factor predicted strictly by the tree-level Dirac theory?","$2$","$1$","$\frac{1}{2}$","$4$",A,"Coupling the Dirac equation $i\hbar \frac{\partial \psi}{\partial t} = \left[ c \vec{\alpha} \cdot (\vec{p} - q\vec{A}) + \beta m c^2 + q\Phi \right] \psi$ to an external magnetic field $\vec{B} = \vec{\nabla} \times \vec{A}$ and taking the non-relativistic Pauli limit ($E \approx mc^2 + E_{NR}$) yields:
+
+$$H_{NR} = \frac{(\vec{p} - q\vec{A})^2}{2m} - \frac{q\hbar}{2m} \vec{\sigma} \cdot \vec{B} + q\Phi$$
+
+The magnetic interaction term is $-\vec{\mu} \cdot \vec{B}$, where:
+
+$$\vec{\mu} = \frac{q\hbar}{2m} \vec{\sigma} = \frac{q}{m} \vec{S} = 2 \left(\frac{q}{2m}\right) \vec{S}$$
+
+Comparing this with $\vec{\mu} = g \left(\frac{q}{2m}\right) \vec{S}$ gives $g = 2$.
+
+This exact prediction of $g=2$ for spin-1/2 fermions was one of the greatest early triumphs of relativistic quantum mechanics (quantum electrodynamics corrections later add anomalous magnetic moment contributions $(g-2)/2 \approx \alpha / 2\pi$).",3.5,Easy,active
+12,MCQ,CSIR NET,Quantum Mechanics,Identical Particles & Relativistic Quantum Mechanics,Identical Particles,Fermionic Ground State Energy in 3D Box,"Three non-interacting, identical spin-1/2 fermions of mass $m$ are placed in a 3D cubic box of side length $a$. What is the ground state energy of this 3-particle system?","$\frac{11 \pi^2 \hbar^2}{2 m a^2}$","$\frac{9 \pi^2 \hbar^2}{2 m a^2}$","$\frac{12 \pi^2 \hbar^2}{2 m a^2}$","$\frac{14 \pi^2 \hbar^2}{2 m a^2}$",A,"1. **Single-particle energy levels in 3D box:**
+   $$E(n_x, n_y, n_z) = \frac{\pi^2 \hbar^2}{2m a^2} (n_x^2 + n_y^2 + n_z^2)$$
+
+2. **Lowest spatial energy level $(1,1,1)$:**
+   $$E(1,1,1) = \frac{\pi^2 \hbar^2}{2m a^2} (1^2 + 1^2 + 1^2) = 3 \left( \frac{\pi^2 \hbar^2}{2m a^2} \right)$$
+
+   Because spin $S=1/2$ particles have $2S+1 = 2$ spin states ($\uparrow, \downarrow$), at most **2 fermions** can occupy this lowest spatial state $(1,1,1)$.
+
+3. **Next lowest spatial energy level $(2,1,1)$ or $(1,2,1)$ or $(1,1,2)$:**
+   $$E(2,1,1) = \frac{\pi^2 \hbar^2}{2m a^2} (2^2 + 1^2 + 1^2) = 6 \left( \frac{\pi^2 \hbar^2}{2m a^2} \right)$$
+
+   The 3rd fermion must occupy this second spatial state.
+
+4. **Total ground state energy:**
+   $$E_{total} = 2 \times E(1,1,1) + 1 \times E(2,1,1) = 2 \left(3 \frac{\pi^2 \hbar^2}{2m a^2}\right) + 1 \left(6 \frac{\pi^2 \hbar^2}{2m a^2}\right)$$
+   $$E_{total} = (6 + 6) \frac{\pi^2 \hbar^2}{2m a^2} = 12 \left( \frac{\pi^2 \hbar^2}{2m a^2} \right) = \frac{6 \pi^2 \hbar^2}{m a^2} = \frac{12 \pi^2 \hbar^2}{2 m a^2}$$",3.5,Medium,active
+13,MCQ,CSIR NET,Quantum Mechanics,Identical Particles & Relativistic Quantum Mechanics,Relativistic Quantum Mechanics,Darwin Term Origin,"In the relativistic fine-structure corrections to the hydrogen atom, what physical mechanism gives rise to the Darwin term $H_{Darwin} = \frac{\pi \hbar^2 e^2}{2 m^2 c^2 (4\pi\epsilon_0)} \delta^3(\vec{r})$?","Rapid spatial fluctuations (Zitterbewegung) smearing out the Coulomb potential over a region of Compton wavelength size","Relativistic variation of electron mass with velocity","Direct magnetic interaction between electron spin and orbital angular momentum","Vacuum polarization from electron-positron virtual pairs",A,"1. In Dirac theory, Zitterbewegung causes the electron's effective position to fluctuate rapidly over a characteristic scale $\delta r \sim \lambda_c = \frac{\hbar}{mc}$.
+
+2. Because of this spatial smearing, the electron does not experience the point-like potential $V(\vec{r})$, but rather an average potential:
+
+$$\langle V(\vec{r} + \delta\vec{r}) \rangle \approx V(\vec{r}) + \frac{1}{6} \langle (\delta r)^2 \rangle \nabla^2 V(\vec{r})$$
+
+3. For a Coulomb potential $V(r) = -\frac{e^2}{4\pi\epsilon_0 r}$, using Poisson's equation $\nabla^2 V(r) = \frac{e^2}{\epsilon_0} \delta^3(\vec{r})$ yields a contact interaction localized strictly at the origin ($r=0$).
+
+Consequently, the Darwin term produces an energy shift **only for $s$-states ($l=0$)**, since only $s$-wavefunctions have non-zero probability density at the origin ($\psi(0) \neq 0$).",3.5,Medium,active
+14,MCQ,CSIR NET,Quantum Mechanics,Identical Particles & Relativistic Quantum Mechanics,Identical Particles,Symmetric Spin States for Two Spin-1/2 Particles,"Two identical spin-1/2 particles form a system. Which of the following correctly lists all 3 basis states of the symmetric triplet spin state ($S=1$)?","$\{ |\uparrow\uparrow\rangle, \; \frac{1}{\sqrt{2}}(|\uparrow\downarrow\rangle + |\downarrow\uparrow\rangle), \; |\downarrow\downarrow\rangle \}$","$\{ |\uparrow\uparrow\rangle, \; \frac{1}{\sqrt{2}}(|\uparrow\downarrow\rangle - |\downarrow\uparrow\rangle), \; |\downarrow\downarrow\rangle \}$","$\{ \frac{1}{\sqrt{2}}(|\uparrow\downarrow\rangle + |\downarrow\uparrow\rangle) \}$","$\{ |\uparrow\uparrow\rangle, \; |\downarrow\downarrow\rangle \}$",A,"Adding two spin-1/2 angular momenta ($1/2 \otimes 1/2 = 1 \oplus 0$) produces:
+
+1. **Triplet State ($S=1$, 3-fold degenerate, SYMMETRIC under exchange):**
+   * $M_S = +1$: $|\uparrow\uparrow\rangle$
+   * $M_S = 0$: $\frac{1}{\sqrt{2}} ( |\uparrow\downarrow\rangle + |\downarrow\uparrow\rangle )$
+   * $M_S = -1$: $|\downarrow\downarrow\rangle$
+
+2. **Singlet State ($S=0$, 1-fold non-degenerate, ANTISYMMETRIC under exchange):**
+   * $M_S = 0$: $\frac{1}{\sqrt{2}} ( |\uparrow\downarrow\rangle - |\downarrow\uparrow\rangle )$
+
+Exchanging particle 1 and particle 2 leaves all three triplet states invariant ($+1$), making them spatially symmetric in spin space.",3.5,Easy,active
+15,MCQ,CSIR NET,Quantum Mechanics,Identical Particles & Relativistic Quantum Mechanics,Relativistic Quantum Mechanics,Plane Wave Solutions of Dirac Equation,"A free relativistic electron of momentum $\vec{p}$ described by the Dirac equation $H \psi = E \psi$ has 4 energy eigenvalues. What are these eigenvalues and their degeneracy?","Two positive eigenvalues $+E_p = +\sqrt{p^2 c^2 + m^2 c^4}$ and two negative eigenvalues $-E_p = -\sqrt{p^2 c^2 + m^2 c^4}$","Four positive eigenvalues $+E_p$","Two eigenvalues $+E_p$ and two $0$ eigenvalues","One $+E_p$, one $-E_p$, and two $0$ eigenvalues",A,"The $4 \times 4$ matrix equation for free-particle Dirac bispinors $(c \vec{\alpha} \cdot \vec{p} + \beta m c^2) u = E u$ yields the characteristic equation:
+
+$$\det(c \vec{\alpha} \cdot \vec{p} + \beta m c^2 - E I_{4\times 4}) = (E^2 - p^2 c^2 - m^2 c^4)^2 = 0$$
+
+This gives two double-fold degenerate roots:
+
+1. **$E = +E_p = +\sqrt{p^2 c^2 + m^2 c^4}$ (2 spin states for electron)**
+2. **$E = -E_p = -\sqrt{p^2 c^2 + m^2 c^4}$ (2 spin states for positron / hole theory)**
+
+The existence of these two negative-energy solutions directly led Dirac to postulate the Dirac Sea and predict the existence of antimatter (positrons).",3.5,Easy,active
+id,type,tags,subject,chapter,topic,sub_topic,content,option_A,option_B,option_C,option_D,correct_option,explanation,marks,difficulty,status
+16,MCQ,CSIR NET,Quantum Mechanics,Identical Particles & Relativistic Quantum Mechanics,Relativistic Quantum Mechanics,Charge Conjugation Operator,"In Dirac relativistic quantum mechanics, what is the action of the charge conjugation operator $C$ on a Dirac bispinor wavefunction $\psi$ describing an electron of charge $-e$ and momentum $\vec{p}$?","It maps $\psi$ to a positron state of charge $+e$, same mass $m$, and opposite internal quantum numbers","It reverses the sign of space coordinates $\vec{r} \to -\vec{r}$","It transforms positive energy solutions into zero energy states","It leaves the electric charge unchanged while flipping the mass $m \to -m$",A,"Charge conjugation $C$ is a discrete symmetry operation that maps a particle state into its corresponding antiparticle state.
+
+Mathematically, for a Dirac spinor $\psi$:
+
+$$C \psi = i \gamma^2 \psi^*$$
+
+Applying this transformation to the Dirac equation coupled to an electromagnetic potential $A_\mu = (\Phi/c, -\vec{A})$ flips the sign of the electromagnetic coupling constant:
+
+$$(i\hbar \gamma^\mu \partial_\mu - q \gamma^\mu A_\mu - mc) \psi = 0 \xrightarrow{C} (i\hbar \gamma^\mu \partial_\mu + q \gamma^\mu A_\mu - mc) \psi_C = 0$$
+
+Thus, charge conjugation replaces the charge $-e$ with $+e$ while keeping the mass $m$ and momentum $\vec{p}$ invariant.",3.5,Medium,active
+17,MCQ,CSIR NET,Quantum Mechanics,Identical Particles & Relativistic Quantum Mechanics,Identical Particles,Fermionic Pressure and Energy,"Consider a system of $N$ non-interacting spin-1/2 fermions of mass $m$ confined in a 1D box of length $L$ at $T = 0 \text{ K}$. What is the total Fermi ground state energy $E_{total}$ as a function of $N$ (for large even $N$)?","$\frac{\pi^2 \hbar^2 N^3}{24 m L^2}$","$\frac{\pi^2 \hbar^2 N^2}{8 m L^2}$","$\frac{\pi^2 \hbar^2 N}{2 m L^2}$","$\frac{\pi^2 \hbar^2 N^3}{12 m L^2}$",A,"1. **Occupancy:** Spin-1/2 fermions have 2 spin states ($\uparrow, \downarrow$).
+   The $N$ fermions fill the lowest $N/2$ spatial energy levels ($n = 1, 2, \dots, N/2$).
+
+2. **Single-particle energy:**
+   $$E_n = \frac{\pi^2 \hbar^2 n^2}{2 m L^2}$$
+
+3. **Total energy calculation:**
+   $$E_{total} = 2 \sum_{n=1}^{N/2} E_n = 2 \left( \frac{\pi^2 \hbar^2}{2 m L^2} \right) \sum_{n=1}^{N/2} n^2$$
+
+4. Using the sum formula $\sum_{n=1}^k n^2 \approx \frac{k^3}{3}$ for $k = N/2$:
+
+   $$E_{total} \approx \frac{\pi^2 \hbar^2}{m L^2} \left( \frac{(N/2)^3}{3} \right) = \frac{\pi^2 \hbar^2}{m L^2} \left( \frac{N^3}{24} \right) = \frac{\pi^2 \hbar^2 N^3}{24 m L^2}$$",3.5,Medium,active
+18,MCQ,CSIR NET,Quantum Mechanics,Identical Particles & Relativistic Quantum Mechanics,Relativistic Quantum Mechanics,Fine Structure Formula for Hydrogen,"Including relativistic kinetic energy correction, spin-orbit coupling, and the Darwin term, what is the fine-structure energy correction $\Delta E_{FS}$ for the Hydrogen atom in a state $|n, l, j\rangle$?","$-\frac{\alpha^2 E_n^{(0)}}{n} \left( \frac{1}{j + 1/2} - \frac{3}{4n} \right)$","$+\frac{\alpha^2 E_n^{(0)}}{n} \left( \frac{1}{j + 1/2} - \frac{3}{4n} \right)$","$-\frac{\alpha^2 E_n^{(0)}}{2n^2} \left( \frac{1}{l + 1/2} \right)$","$-\frac{\alpha^2 E_n^{(0)}}{n^2} \left( \frac{1}{j + 1} - \frac{1}{n} \right)$",A,"Summing all three relativistic fine-structure perturbations:
+1. Relativistic kinetic correction: $\Delta E_{rel} = -\frac{E_n^{(0)} \alpha^2}{n^2} \left( \frac{n}{l + 1/2} - \frac{3}{4} \right)$
+2. Spin-orbit coupling ($l \neq 0$) + Darwin term ($l = 0$): $\Delta E_{SO+D} = \frac{E_n^{(0)} \alpha^2}{n^2} \left( \frac{j(j+1) - l(l+1) - 3/4}{2 l (l + 1/2) (l + 1)} \right)$
+
+Combining both terms reduces remarkably to a formula that depends strictly on the total angular momentum quantum number $j$ (and not separately on orbital angular momentum $l$):
+
+$$\Delta E_{FS} = -\frac{\alpha^2 E_n^{(0)}}{n} \left( \frac{1}{j + 1/2} - \frac{3}{4n} \right)$$
+
+where $\alpha \approx \frac{1}{137}$ is the fine-structure constant and $E_n^{(0)} = -\frac{13.6\text{ eV}}{n^2}$.",5.0,Hard,active
+19,MCQ,CSIR NET,Quantum Mechanics,Identical Particles & Relativistic Quantum Mechanics,Identical Particles,Bose-Einstein Condensation Criterion,"For a system of $N$ non-interacting identical bosons, under what condition does Bose-Einstein Condensation (BEC) occur in a 3D thermodynamic system?","When the thermal de Broglie wavelength $\lambda_{th} = \sqrt{\frac{2\pi\hbar^2}{m k_B T}}$ exceeds the average inter-particle spacing ($n \lambda_{th}^3 \ge 2.612$)","When all particles have anti-parallel spins","When the temperature approaches $T \to \infty$","When the chemical potential $\mu > 0$",A,"1. **Thermal wavelength:** $\lambda_{th} = \sqrt{\frac{2\pi\hbar^2}{m k_B T}}$.
+
+2. **Phase space density:** The maximum density of particles that can be accommodated in excited quantum states is governed by the Riemann zeta function $\zeta(3/2) \approx 2.612$:
+
+$$n_{excited}^{max} = \frac{\zeta(3/2)}{\lambda_{th}^3} \approx \frac{2.612}{\lambda_{th}^3}$$
+
+3. **BEC Threshold:** When the spatial particle density $n = N/V$ satisfies:
+
+$$n \lambda_{th}^3 \ge 2.612$$
+
+the excited states saturate, forcing a macroscopic fraction of the total boson population to occupy the single ground state quantum level ($p = 0$).",3.5,Medium,active
+20,MCQ,CSIR NET,Quantum Mechanics,Identical Particles & Relativistic Quantum Mechanics,Relativistic Quantum Mechanics,Helicity and Chirality,"For a ultra-relativistic spin-1/2 fermion ($E \gg mc^2$ or $m \to 0$), how is the helicity operator $h = \frac{\vec{S} \cdot \vec{p}}{|\vec{p}|}$ related to the chirality operator $\gamma^5 = i \gamma^0 \gamma^1 \gamma^2 \gamma^3$?","Helicity eigenstates coincide with chirality eigenstates (helicity operator equals chirality operator)","Helicity and chirality are strictly orthogonal operators","Helicity is time-dependent while chirality is conserved","Chirality applies only to bosons",A,"1. **Helicity:** The projection of spin along the direction of motion: $h = \frac{\vec{\Sigma} \cdot \vec{p}}{2 p}$.
+
+2. **Chirality ($\gamma^5$):** The Lorentz-invariant projection operator $\gamma^5 = i \gamma^0 \gamma^1 \gamma^2 \gamma^3$.
+
+3. **Massless / Ultra-relativistic limit:**
+   For a Dirac bispinor satisfying $(c \vec{\alpha} \cdot \vec{p} + \beta m c^2)\psi = E\psi$:
+   When $m \to 0$, $E = c p$.
+   The Dirac equation simplifies to $\vec{\alpha} \cdot \hat{p} \psi = \psi$.
+
+   Since $\gamma^5 = \begin{pmatrix} 0 & I \\ I & 0 \end{pmatrix}$ and $\vec{\alpha} = \begin{pmatrix} 0 & \vec{\sigma} \\ \vec{\sigma} & 0 \end{pmatrix}$, operating on massless state vectors shows that chirality eigenstates are simultaneous eigenstates of helicity with identical eigenvalues ($\pm 1$).",5.0,Hard,active
+   id,type,tags,subject,chapter,topic,sub_topic,content,option_A,option_B,option_C,option_D,correct_option,explanation,marks,difficulty,status
+21,MCQ,CSIR NET,Quantum Mechanics,Identical Particles & Relativistic Quantum Mechanics,Identical Particles,Total Degeneracy for Non-Interacting Bosons,"Three non-interacting identical spinless bosons are placed in a 1D infinite square well of length $a$. How many distinct 3-particle quantum states have a total energy $E = \frac{14 \pi^2 \hbar^2}{2 m a^2}$?","$3$","$6$","$1$","$4$",A,"1. **Single-particle energy formula:**
+   $$E_n = n^2 E_1 \quad \text{where } E_1 = \frac{\pi^2 \hbar^2}{2 m a^2}$$
+
+   Total energy $E_{total} = (n_1^2 + n_2^2 + n_3^2) E_1 = 14 E_1$.
+
+2. **Finding positive integer triples $(n_1, n_2, n_3)$:**
+   We require $n_1^2 + n_2^2 + n_3^2 = 14$.
+
+   Checking combinations of squares ($1, 4, 9, 16 \dots$):
+   $1^2 + 2^2 + 3^2 = 1 + 4 + 9 = 14$.
+
+   The set of spatial quantum numbers occupying the well is $\{1, 2, 3\}$.
+
+3. **Symmetrized wavefunction for identical bosons:**
+   Because all three particles are identical bosons, the single total spatial wavefunction must be fully symmetric under all permutations:
+
+   $$\Psi(x_1, x_2, x_3) = \frac{1}{\sqrt{3!}} \sum_{P} P \left[ \phi_1(x_1) \phi_2(x_2) \phi_3(x_3) \right]$$
+
+   Permuting the particles among the fixed set of quantum numbers $\{1, 2, 3\}$ yields **exactly 1 distinct physical quantum state**.
+
+4. **Additional energy combinations?**
+   Check if any other triples $(n_1, n_2, n_3)$ sum to 14:
+   * With repeated numbers: $n^2 + n^2 + m^2 = 2n^2 + m^2 = 14 \implies m^2 = 14 - 2n^2$.
+     * $n=1 \implies m^2 = 12$ (not an integer)
+     * $n=2 \implies m^2 = 6$ (not an integer)
+   * $3n^2 = 14$ (not an integer)
+
+   Thus, $\{1, 2, 3\}$ is the only valid set of quantum numbers, yielding a total degeneracy of **1**.",3.5,Medium,active
+22,MCQ,CSIR NET,Quantum Mechanics,Identical Particles & Relativistic Quantum Mechanics,Relativistic Quantum Mechanics,Klein-Gordon Field Equation Operator,"Which non-relativistic operator replacement in the relativistic energy-momentum relation $E^2 = p^2 c^2 + m^2 c^4$ directly yields the Klein-Gordon equation?","$E \to i\hbar \frac{\partial}{\partial t}, \quad \vec{p} \to -i\hbar \vec{\nabla}$","$E \to \hbar \frac{\partial}{\partial t}, \quad \vec{p} \to \hbar \vec{\nabla}$","$E \to -\hbar^2 \frac{\partial^2}{\partial t^2}, \quad \vec{p} \to -\hbar^2 \nabla^2$","$E \to i\hbar \vec{\nabla} \cdot \vec{v}, \quad \vec{p} \to -i\hbar \frac{\partial}{\partial x}$",A,"Starting from the special relativistic energy-momentum relation:
+
+$$E^2 = c^2 p^2 + m^2 c^4$$
+
+Promoting energy $E$ and momentum $\vec{p}$ to differential operators acting on a scalar field $\psi(\vec{r}, t)$:
+
+$$E \to i\hbar \frac{\partial}{\partial t} \implies E^2 \to -\hbar^2 \frac{\partial^2}{\partial t^2}$$
+$$\vec{p} \to -i\hbar \vec{\nabla} \implies p^2 \to -\hbar^2 \nabla^2$$
+
+Substituting these into the energy equation:
+
+$$-\hbar^2 \frac{\partial^2 \psi}{\partial t^2} = -c^2 \hbar^2 \nabla^2 \psi + m^2 c^4 \psi$$
+
+Dividing through by $\hbar^2 c^2$ and rearranging:
+
+$$\left( \frac{1}{c^2} \frac{\partial^2}{\partial t^2} - \nabla^2 + \frac{m^2 c^2}{\hbar^2} \right) \psi = 0$$
+
+This is the Klein-Gordon equation for a spin-0 relativistic field.",3.5,Easy,active
+23,MCQ,CSIR NET,Quantum Mechanics,Identical Particles & Relativistic Quantum Mechanics,Identical Particles,Symmetric vs Antisymmetric Pressure,"At $T = 0 \text{ K}$, consider two gas samples of equal density and particle mass: one composed of non-interacting identical bosons and the other of non-interacting identical fermions. How do their ground-state pressures compare?","The Fermi gas exerts a non-zero degeneracy pressure due to the Pauli exclusion principle, while the Bose gas exerts zero pressure","The Bose gas exerts higher pressure due to Bose-Einstein condensation","Both gases exert identical non-zero pressure","The Fermi gas has zero pressure while the Bose gas has infinite pressure",A,"1. **Ideal Bose Gas at $T = 0 \text{ K}$:** All bosons condense into the single-particle ground state ($p=0$, zero kinetic energy). Consequently, the internal energy $E_{ground} \to 0$ (ignoring zero-point box confinement energy for large $V$), yielding **zero thermodynamic pressure** ($P = -\frac{\partial E}{\partial V} = 0$).
+
+2. **Ideal Fermi Gas at $T = 0 \text{ K}$:** Due to the Pauli exclusion principle, only two fermions (spin $\uparrow, \downarrow$) can occupy each spatial state. Fermions fill all energy levels up to the Fermi energy $E_F \propto n^{2/3}$.
+
+The total ground state energy is $E_{total} = \frac{3}{5} N E_F$, producing a non-zero **Fermi degeneracy pressure**:
+
+$$P = -\frac{\partial E_{total}}{\partial V} = \frac{2}{5} n E_F > 0$$
+
+This degeneracy pressure prevents white dwarfs and neutron stars from collapsing under gravity.",3.5,Easy,active
+24,MCQ,CSIR NET,Quantum Mechanics,Identical Particles & Relativistic Quantum Mechanics,Relativistic Quantum Mechanics,Dirac Equation Bilinear Covariants,"From a Dirac bispinor $\psi$ and its Dirac adjoint $\bar{\psi} = \psi^\dagger \gamma^0$, how many linearly independent bilinear covariant quantities $\bar{\psi} \Gamma_A \psi$ can be constructed using combinations of $4 \times 4$ gamma matrices?","$16$","$4$","$8$","$32$",A,"The space of $4 \times 4$ complex matrices is 16-dimensional.
+
+The complete set of 16 linearly independent matrices $\Gamma_A$ used to construct Lorentz-covariant bilinear forms $\bar{\psi} \Gamma_A \psi$ consists of:
+
+1. **Scalar ($1$ component):** $I$ ($\bar{\psi} \psi$)
+2. **Vector ($4$ components):** $\gamma^\mu$ ($\bar{\psi} \gamma^\mu \psi$)
+3. **Tensor ($6$ components):** $\sigma^{\mu\nu} = \frac{i}{2}[\gamma^\mu, \gamma^\nu]$ ($\bar{\psi} \sigma^{\mu\nu} \psi$)
+4. **Axial Vector ($4$ components):** $\gamma^\mu \gamma^5$ ($\bar{\psi} \gamma^\mu \gamma^5 \psi$)
+5. **Pseudoscalar ($1$ component):** $\gamma^5$ ($\bar{\psi} \gamma^5 \psi$)
+
+Total independent bilinear covariants = $1 + 4 + 6 + 4 + 1 = 16$.",3.5,Medium,active
+25,MCQ,CSIR NET,Quantum Mechanics,Identical Particles & Relativistic Quantum Mechanics,Identical Particles,Total Wavefunction for Three Spin-1/2 Fermions,"Can three identical spin-1/2 fermions (such as electrons) all occupy the exact same spatial orbital $\phi(\vec{r})$ in an atom?","No, because the maximum number of spin states for $S=1/2$ is $2$, forcing at least two electrons to share a spin state, which violates the Pauli exclusion principle","Yes, if their total spin is $S = 3/2$","Yes, if they are in an excited state","Yes, provided their orbital angular momentum $l > 0$",A,"1. **Total Wavefunction:** $\Psi_{total} = \psi_{spatial} \otimes \chi_{spin}$ must be totally antisymmetric under any particle exchange.
+
+2. **Spatial Part:** If all 3 fermions occupy the exact same spatial state $\phi(\vec{r})$, the spatial wavefunction is $\psi_{spatial} = \phi(\vec{r}_1)\phi(\vec{r}_2)\phi(\vec{r}_3)$, which is **completely symmetric**.
+
+3. **Spin Part:** For $\Psi_{total}$ to be antisymmetric, the 3-particle spin wavefunction $\chi_{spin}$ must be **completely antisymmetric**.
+
+4. **Spin Dimension Bound:** For spin $s = 1/2$, there are only 2 single-particle spin states ($m_s = +1/2, -1/2$).
+
+By linear algebra, it is impossible to construct a completely antisymmetric tensor of rank 3 from a 2-dimensional vector space. Thus, no completely antisymmetric spin wavefunction exists for 3 spin-1/2 particles.
+
+Therefore, at most **2 electrons** (one spin-up, one spin-down) can occupy any single spatial orbital.",3.5,Easy,active
