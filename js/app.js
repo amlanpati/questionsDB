@@ -8,7 +8,8 @@ const repositoryManifest = {
     "Computer_Science": ["01_Computer_Fundamentals_and_Software_Concepts", "02_Number_Systems_and_Internal_Storage_Encoding"],
     "Indian_Polity": ["Historical_Background", "Constitutional_Framework"],
     "Quantum_Mechanics": ["01_Origins_of_Quantum_Physics_and_Wave_Mechanics", "02_One_Dimensional_Bound_and_Unbound_States", "03_Three_Dimensional_Potentials_and_Hydrogen_Atom", "04_Matrix_Mechanics_and_Linear_Vector_Spaces", "05_Angular_Momentum_and_Spin", "06_Time_Independent_Perturbation_Theory", "07_Time_Dependent_Perturbation_Theory_and_Scattering", "08_Variational_Method_and_WKB_Approximation", "09_Scattering_Theory", "10_Identical_Particles_and_Relativistic_QM"],
-    "Classical_Mechanics": ["01_Newtonian_Dynamics_and_Non_Inertial_Frames"]
+    "Classical_Mechanics": ["01_Newtonian_Dynamics_and_Non_Inertial_Frames"],
+    "General_Mathematics" : ["Number_Systems_And_Basic_Arithmetic"]
 };
 
 let currentDataset = [];
