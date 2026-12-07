@@ -11,7 +11,7 @@ const repositoryManifest = {
     "Classical_Mechanics": ["01_Newtonian_Dynamics_and_Non_Inertial_Frames"],
     "General_Mathematics" : ["Number_Systems_And_Basic_Arithmetic", "Powers_And_Roots", "Commercial_Math_I", "Commercial_Math_II", "Ratio_And_Proportion", "Time_Work_And_Motion", "Statistics"],
     "OAVS_TGT_Chemistry": ["01_Periodic_Classification_of_Elements", "02_Acids_Bases_and_Salts"],
-    "OAVS_PGT_CS": ["01_Computer_Systems_Architecture"]
+    "OAVS_PGT_Computer_Science": ["01_Computer_Systems_Architecture"]
 };
 
 let currentDataset = [];
